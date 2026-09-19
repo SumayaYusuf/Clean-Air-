@@ -52,6 +52,9 @@ const featuredEvents = filteredEvents.slice(
 
 <div class="section-container featured-card-section">
   <h2 class="section-heading">{title}</h2>
+	{featuredEvents.length === 0 && (
+		<p class="cac-empty">[Placeholder: events for Clear Air Childcare.]</p>
+	)}
 
   <div class="cards-container">
     {
@@ -110,3 +113,15 @@ const featuredEvents = filteredEvents.slice(
     createMobileSlider(cards, bars);
   }
 </script>
+
+<style>
+	.cac-empty {
+		padding: 32px 24px;
+		background-color: #E3F5F7;
+		border: 1px dashed #9CCBD3;
+		border-radius: 16px;
+		color: #0E5A66;
+		font-size: 16px;
+		line-height: 24px;
+	}
+</style>
