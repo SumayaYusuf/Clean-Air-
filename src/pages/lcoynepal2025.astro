@@ -1,26 +1,25 @@
 ---
-import '../styles/global.css';
-import Footer from '@components/Footer.astro';
-import Header from '@components/Header.astro';
-import LcoyBlogComponent from '@components/LcoyBlogComponent.astro';
-import BaseLayout from '../layouts/Layout.astro';
+// The Nepal event microsite that lived at this route has been removed in the
+// Clear Air Childcare rebrand. The route is kept as a marked placeholder.
+import "../styles/global.css";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import BaseLayout from "../layouts/Layout.astro";
 ---
 
-<BaseLayout title="Clear Air Childcare">
+<BaseLayout title="Placeholder | Clear Air Childcare">
   <main class="main-container">
-    <!-- header section  -->
-
     <section class="header-section">
       <Header logoColor="#0E5A66" />
-
-      <!-- a mini navbar -->
-      <div class="mini-nav">
-        <a href="/">Home</a>
-      </div>
+      <Breadcrumbs data={[{ label: "Placeholder", href: "/lcoynepal2025" }]} />
     </section>
 
-    <section class="blog-section">
-      <LcoyBlogComponent />
+    <section class="placeholder-section">
+      <p class="cac-empty">
+        [Placeholder: page content. The previous Nepal event content has been
+        removed.]
+      </p>
     </section>
 
     <section class="footer-section">
@@ -30,8 +29,23 @@ import BaseLayout from '../layouts/Layout.astro';
 </BaseLayout>
 
 <style>
-  .header-section {
+  section {
     padding: 0px 48px;
+  }
+
+  .placeholder-section {
+    max-width: 1280px;
+    margin: 24px auto 80px;
+  }
+
+  .cac-empty {
+    padding: 32px 24px;
+    background-color: #E3F5F7;
+    border: 1px dashed #9CCBD3;
+    border-radius: 16px;
+    color: #0E5A66;
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .footer-section {
@@ -40,7 +54,7 @@ import BaseLayout from '../layouts/Layout.astro';
   }
 
   @media screen and (max-width: 768px) {
-    .header-section {
+    section {
       padding: 0px;
     }
   }

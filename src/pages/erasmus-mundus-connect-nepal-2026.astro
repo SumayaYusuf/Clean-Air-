@@ -1,64 +1,25 @@
 ---
+// The Nepal event microsite that lived at this route has been removed in the
+// Clear Air Childcare rebrand. The route is kept as a marked placeholder.
 import "../styles/global.css";
-import BaseLayout from "../layouts/Layout.astro";
-import Header from "../components/Header.astro";
-import HeroSection from "../components/ErasmusMundusConnect/HeroSection.astro";
-import AboutSection from "../components/ErasmusMundusConnect/AboutSection.astro";
-import ScholarshipBenefitSection from "../components/ErasmusMundusConnect/ScholarshipBenefitSection.astro";
-import WhatYouWillLearnSection from "../components/ErasmusMundusConnect/WhatYouWillLearnSection.astro";
-import WhoShouldAttendSection from "../components/ErasmusMundusConnect/WhoShouldAttendSection.astro";
-import SpeakersSection from "../components/ErasmusMundusConnect/SpeakersSection.astro";
-import LastEditionImpactSection from "../components/ErasmusMundusConnect/LastEditionImpactSection.astro";
-import PartnershipSection from "../components/ErasmusMundusConnect/PartnershipSection.astro";
-import FAQSection from "../components/ErasmusMundusConnect/FAQSection.astro";
+import Breadcrumbs from "@components/Breadcrumbs.astro";
 import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import BaseLayout from "../layouts/Layout.astro";
 ---
 
-<BaseLayout title="Erasmus Mundus Connect Nepal 2026">
+<BaseLayout title="Placeholder | Clear Air Childcare">
   <main class="main-container">
     <section class="header-section">
       <Header logoColor="#0E5A66" />
-      <div class="mini-nav">
-        <a href="/">Home</a>
-        <a href="/">/</a>
-        <a href="/">Erasmus Mundus Connect</a>
-      </div>
+      <Breadcrumbs data={[{ label: "Placeholder", href: "/erasmus-mundus-connect-nepal-2026" }]} />
     </section>
 
-    <section class="hero-section">
-      <HeroSection />
-    </section>
-
-    <section class="about-section">
-      <AboutSection />
-    </section>
-
-    <section class="scholarship-section">
-      <ScholarshipBenefitSection />
-    </section>
-
-    <section class="learn-section">
-      <WhatYouWillLearnSection />
-    </section>
-
-    <section class="attend-section">
-      <WhoShouldAttendSection />
-    </section>
-
-    <section class="speakers-section">
-      <SpeakersSection />
-    </section>
-
-    <section class="impact-section">
-      <LastEditionImpactSection />
-    </section>
-
-    <section class="partnership-section">
-      <PartnershipSection />
-    </section>
-
-    <section class="faq-section">
-      <FAQSection />
+    <section class="placeholder-section">
+      <p class="cac-empty">
+        [Placeholder: page content. The previous Nepal event content has been
+        removed.]
+      </p>
     </section>
 
     <section class="footer-section">
@@ -68,31 +29,23 @@ import Footer from "../components/Footer.astro";
 </BaseLayout>
 
 <style>
-  .main-container {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  section {
+    padding: 0px 48px;
   }
 
-  .hero-section,
-  .about-section,
-  .scholarship-section,
-  .learn-section,
-  .attend-section,
-  .speakers-section,
-  .impact-section,
-  .partnership-section,
-  .faq-section {
-    width: 100%;
-    margin: 0 auto;
+  .placeholder-section {
+    max-width: 1280px;
+    margin: 24px auto 80px;
   }
 
-  .learn-section {
+  .cac-empty {
+    padding: 32px 24px;
     background-color: #E3F5F7;
-  }
-
-  .impact-section {
-    background-color: #E3F5F7;
+    border: 1px dashed #9CCBD3;
+    border-radius: 16px;
+    color: #0E5A66;
+    font-size: 16px;
+    line-height: 24px;
   }
 
   .footer-section {
@@ -100,55 +53,9 @@ import Footer from "../components/Footer.astro";
     color: white;
   }
 
-  @media screen and (max-width: 1280px) {
-    .hero-section,
-    .about-section,
-    .scholarship-section,
-    .learn-section,
-    .attend-section,
-    .speakers-section,
-    .impact-section,
-    .partnership-section,
-    .faq-section,
-    .header-section {
-      padding: 0px 48px;
-    }
-  }
-
-  @media screen and (max-width: 1024px) {
-    .header-section,
-    .hero-section,
-    .about-section,
-    .scholarship-section,
-    .learn-section,
-    .attend-section,
-    .speakers-section,
-    .impact-section,
-    .partnership-section,
-    .faq-section {
-      padding: 0px 32px;
-    }
-  }
-
   @media screen and (max-width: 768px) {
-    .main-container {
-      padding: 0;
-    }
-
-    .header-section {
+    section {
       padding: 0px;
-    }
-
-    .hero-section,
-    .about-section,
-    .scholarship-section,
-    .learn-section,
-    .attend-section,
-    .speakers-section,
-    .impact-section,
-    .partnership-section,
-    .faq-section {
-      padding: 0 24px;
     }
   }
 </style>
