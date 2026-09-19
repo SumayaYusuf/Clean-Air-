@@ -12,7 +12,7 @@ const lang = getLangFromUrl(Astro.url);
 const {
   title,
   description = 'Research-based information and resources to help licensed childcare providers prepare for wildfire smoke.',
-  ogImage = 'https://clearairchildcare.org/og-image.png',
+  ogImage = '/og-image.png',
   ogUrl,
 } = Astro.props;
 
@@ -25,7 +25,7 @@ function stripHtml(html: string): string {
 }
 
 const cleanDescription = stripHtml(description);
-const siteUrl = Astro.site || 'https://clearairchildcare.org';
+const siteUrl = Astro.site || 'http://localhost:4321';
 // Construct full URL properly for SSR - use pathname + search + hash to ensure correct URL
 const pathname = Astro.url.pathname;
 const search = Astro.url.search;

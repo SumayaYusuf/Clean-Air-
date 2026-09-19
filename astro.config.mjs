@@ -7,7 +7,8 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://clearairchildcare.org',
+  // TODO: switch to 'https://clearairchildcare.org' once the domain is registered.
+  site: 'http://localhost:4321',
   output: 'server',
   env: {
     schema: {
@@ -34,9 +35,9 @@ export default defineConfig({
     net0Integration,
     sitemap({
       customSitemaps: [
-        'https://clearairchildcare.org/blogs/sitemap.xml',
-        'https://clearairchildcare.org/opportunities/sitemap.xml',
-        'https://clearairchildcare.org/events/sitemap.xml',
+        'http://localhost:4321/blogs/sitemap.xml',
+        'http://localhost:4321/opportunities/sitemap.xml',
+        'http://localhost:4321/events/sitemap.xml',
       ],
     }),
     [icon()],
