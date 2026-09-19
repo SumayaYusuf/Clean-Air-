@@ -1,4 +1,4 @@
-name: Deploy NCH Website
+name: Deploy Clear Air Childcare Website
 
 on:
   push:

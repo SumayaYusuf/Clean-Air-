@@ -7,7 +7,7 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://nepalclimatehub.org',
+  site: 'https://clearairchildcare.org',
   output: 'server',
   env: {
     schema: {
@@ -17,7 +17,7 @@ export default defineConfig({
       API_BASE_URL: envField.string({
         context: 'client',
         access: 'public',
-        default: 'https://api.cms.nepalclimatehub.org',
+        default: 'https://api.cms.clearairchildcare.org',
       }),
       // Secrets: read at runtime from the Worker env. Set with `wrangler secret put`,
       // and mirror them in `.dev.vars` for local dev. Read via `getSecret('NAME')`.
@@ -34,9 +34,9 @@ export default defineConfig({
     net0Integration,
     sitemap({
       customSitemaps: [
-        'https://nepalclimatehub.org/blogs/sitemap.xml',
-        'https://nepalclimatehub.org/opportunities/sitemap.xml',
-        'https://nepalclimatehub.org/events/sitemap.xml',
+        'https://clearairchildcare.org/blogs/sitemap.xml',
+        'https://clearairchildcare.org/opportunities/sitemap.xml',
+        'https://clearairchildcare.org/events/sitemap.xml',
       ],
     }),
     [icon()],
