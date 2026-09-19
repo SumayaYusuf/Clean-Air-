@@ -1,0 +1,28 @@
+.section-container {
+  margin: 0px auto 83px auto;
+  position: relative;
+  padding: 0;
+}
+
+.card-wrapper {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px 16px;
+  margin-bottom: 57px;
+}
+
+/* .resourse-card-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 16px;
+  margin-bottom: 57px;
+} */
+
+/* Load more button styles removed - using pagination now */
+
+@media screen and (max-width: 768px) {
+  .section-container {
+    margin: 0px 24px 64px; /* 24px from screen edge to align with header and filter */
+  }
+}

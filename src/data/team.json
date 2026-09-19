@@ -1,0 +1,170 @@
+{
+  "description": "We are a passionate, multidisciplinary team from seven provinces of Nepal, and outside.",
+  "categories": [
+    {
+      "name": "Leadership",
+      "members": [
+        {
+          "name": "Monica Neupane",
+          "title": "Executive Director",
+          "bio": "Monica is a climate activist and founder of Mulin Ventures - a sustainability startup. She has trained 30+ teachers, reached 2,500+ students in climate education, and led major events including Nepal's first Local Conference of Youth and the Climate Action Simulation. She won the 2023 LOF Youth Award and spoke at TEDxKamalPokhari on climate and mental health.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/monika.jpg",
+          "linkedIn": "https://www.linkedin.com/in/monica-neupane-554658198/"
+        },
+        {
+          "name": "Samridhi Tuladhar",
+          "title": "President",
+          "bio": "Samridhi is a communications professional with 5+ years of experience in research, writing, and advocacy. As Sr. Editorial Associate at ICIMOD, she shaped narratives on climate resilience, sustainable livelihoods, and regional cooperation. An economics and political science graduate, she's passionate about climate communications and environmental governance.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/samriddhi.jpg",
+          "linkedIn": "https://www.linkedin.com/in/samridhituladhar/"
+        },
+        {
+          "name": "Dipika Khadka",
+          "title": "Programme Manager",
+          "bio": "Dipika Khadka is pursuing a Master's Degree in Environmental Science and is passionate about geospatial science and climate action. She served as Content and Media Coordinator at NYCA and believes meaningful storytelling drives action. Dipika thrives on connecting with people, learning from diverse perspectives, and blending science and creativity to inspire awareness and community-driven climate solutions.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/7.png",
+          "linkedIn": "https://www.linkedin.com/in/dipika-khadka-312550301/"
+        },
+        {
+          "name": "Yadav Singh Dhami",
+          "title": "Operations Manager",
+          "bio": "Yadav Singh Dhami is a postgraduate in rural development, co-author of studies on climate vulnerability in Western Nepal, and a contributor on climate resilience and governance. Former MEAL intern at The Small World, he is an independent researcher with field experience in impact assessment, FGD facilitation, and stakeholder coordination. Yadav is actively involved in youth leadership and passionate about bridging data, storytelling, and community empowerment.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/Yadav.png",
+          "linkedIn": "https://www.linkedin.com/in/yadavdhami/"
+        },
+        {
+          "name": "Er. Saroj Dahal",
+          "title": "Chief Technology Officer",
+          "bio": "Saroj is a seasoned software engineer since 2017 and has led government tech projects and startups like Investiaa and EasyUnsub as a Project Lead. Currently, he is pursuing a Master's degree in Artificial Intelligence at Kathmandu University, furthering his expertise in AI technologies and their applications to drive innovation and technological advancements.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/saroj.jpg",
+          "linkedIn": "https://www.linkedin.com/in/isarojdahal/"
+        }
+      ]
+    },
+    {
+      "name": "Climate Communication",
+      "members": [
+        {
+          "name": "Rashika Pandit",
+          "title": "Scientific Writer",
+          "bio": "Rashika is an Environmental Engineer and Climatebase Fellow with experience in climate change and waste management projects. She is currently leading a project, supported by the Young Scientist Program Grant (2024/2025) from the Nepal Academy of Science and Technology (NAST), that focuses on reducing food waste. She is passionate about sustainability, climate policy and mitigation, and pollution control.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/rashika%20p.jpg",
+          "linkedIn": "https://np.linkedin.com/in/rashika-pandit"
+        }
+      ]
+    },
+    {
+      "name": "Tech Team",
+      "members": [
+        {
+          "name": "Mukesh Kumar Chaudhary",
+          "title": "Sr. Software Engineer",
+          "bio": "Mukesh is a software engineer passionate about building software that solves real-world problems and improves lives. He enjoys learning new technologies and sharing his knowledge on software development, productivity, and life. Mukesh is also very keen on open source and is a member of the Nepal Open Source Klub.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/mukush.jpg",
+          "linkedIn": "https://www.linkedin.com/in/mukezhz/"
+        },
+        {
+          "name": "Nischal Tamang",
+          "title": "Software Engineer",
+          "bio": "Nischal is a Software Engineer focused on building scalable, real-world applications and leading teams to deliver high-impact solutions. An 11-time hackathon winner, he thrives in fast-paced environments, turning complex ideas into practical products. With a strong problem-solving mindset and leadership experience, he is driven to create innovative systems and continuously push his technical boundaries.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/nischal.jpg",
+          "linkedIn": "https://www.linkedin.com/in/nischal-tamang-08407b261/"
+        },
+        {
+          "name": "Nikita Budhathoki",
+          "title": "Creative Director",
+          "bio": "Nikita Budhathoki is a product designer with a background in Computer Science and Information Technology. She has been actively involved in community-based initiatives that connect her to social and environmental issues. Alongside her design work, she explores traditional art forms like mandala and thanka to express cultural and personal narratives. Nikita is passionate about using design and creativity to raise awareness and inspire action on climate and sustainability.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/nikki.jpg",
+          "linkedIn": "https://www.linkedin.com/in/nikita-budhathoki/"
+        },
+        {
+          "name": "Nirmal Pandey",
+          "title": "AI Engineer",
+          "bio": "Nirmal Pandey is a Data Engineer with the City of Ottawa and an AI & Machine Learning graduate from Lambton College, Canada. He has experience in software engineering, data engineering, and AI-driven solutions. Passionate about technology for social impact, he contributes technical expertise to climate resilience, sustainable development, and data-informed decision-making initiatives.",
+          "image": "https://ik.imagekit.io/mbccqjudb/Volunteers/Nirmal%20Pandey.png",
+          "linkedIn": "https://www.linkedin.com/in/nirmalpandey/"
+        },
+        {
+          "name": "Jyoti Sapkota",
+          "title": "UI/UX Designer",
+          "bio": "Jyoti Sapkota is an emerging UI/UX Designer from Nepal with a background in Electronics and Communication Engineering. Passionate about knowledge sharing, she has actively contributed to mentoring and community initiatives, including Women Leaders in Technology (WLiT), and has engaged in various speaking sessions on design awareness and personal development.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/5.png",
+          "linkedIn": "https://www.linkedin.com/in/jyoti-sapkota-61282b1bb"
+        },
+        {
+          "name": "Neha Shrestha",
+          "title": "Senior UI/UX Designer",
+          "bio": "Neha Shrestha is a UI/UX Designer with a Bachelor's degree in Computer Science. She began her career as a Frontend Developer before transitioning into design, driven by her passion for creating user-friendly and visually engaging digital experiences. Neha blends creativity with technical expertise to craft intuitive, meaningful designs and enjoys continuous learning, problem-solving, and making a positive impact through design.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/1.png",
+          "linkedIn": "http://www.linkedin.com/in/neha215shrestha"
+        },
+        {
+          "name": "Sajan Thapa",
+          "title": "Software Engineer",
+          "bio": "Sajan Thapa is a Software Engineer who enjoys learning, collaborating, and creating impactful solutions. He values curiosity, teamwork, and continuous growth.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/8.png",
+          "linkedIn": "https://www.linkedin.com/in/sajan-thapa-297280293/"
+        }
+      ]
+    },
+    {
+      "name": "Board",
+      "members": [
+        {
+          "name": "Gayatri Bhattarai",
+          "title": "Digital Community Manager",
+          "bio": "Gayatri is a final-year forestry student and president of SAFE-Nepal, a youth coalition for environmental health and biodiversity conservation. For the past three years, she has been working on conservation projects promoting climate justice and sustainable practices. Gayatri is inspired by nature and committed to collective action for a greener future.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/gayatri.jpg",
+          "linkedIn": "https://www.linkedin.com/in/gayatri-bhattarai-6996b4320/"
+        },
+        {
+          "name": "Monika Bhatt",
+          "title": "Social Media Manager",
+          "bio": "Monika Bhatt is an Agriculture undergraduate interning at the National Plant Pathology Research Center. She leads a NAST Young Scientist Research Grant (2024/2025) on automated nutrient analysis of Ganoderma lucidum grown on different agro-waste substrates. Passionate about writing, communication, hiking, and climate change mitigation, Monika blends scientific curiosity with creativity to advance sustainable agricultural innovation.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/4.png",
+          "linkedIn": "https://www.linkedin.com/in/monika-bhatt-609ab5255"
+        },
+        {
+          "name": "Iesha Bhandari",
+          "title": "Finance Manager",
+          "bio": "Iesha is an alumni of Women LEAD Nepal, graduating in 2021, and a fellow of Authentic Leadership Institute Nepal. She is currently studying law at Nepal Law Campus and has been working on women empowerment initiatives. Iesha is also passionate about climate justice and advocates for a sustainable and equitable future.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/iyesha.jpg",
+          "linkedIn": "https://www.linkedin.com/in/iesha-bhandari-8b2368306/"
+        }
+      ]
+    },
+    {
+      "name": "Advisors",
+      "members": [
+        {
+          "name": "Bibek Pant",
+          "title": "Founder",
+          "bio": "Bibek is an Erasmus Mundus Scholar pursuing a Master's in Geospatial Technologies. With two years of experience building and mentoring technical communities, he was honored with the South Asia Gold Ambassador award by Microsoft in 2023. He was also a fellow at Authentic Leadership Institute Nepal (2023), a Climatebase fellow (2024), and is passionate about climate action!",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/Bibek.jpeg",
+          "linkedIn": "https://www.linkedin.com/in/pantbibek21/"
+        },
+        {
+          "name": "Elaine Shum",
+          "title": "Design",
+          "bio": "A seasoned New York design leader in digital products and brand experiences. Elaine is passionate about influencing human behaviors and sustainable outcomes. Inspired by regenerative travel in the Himalayas to contribute to this Nepal community climate initiative.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/elaine.jpg",
+          "linkedIn": "https://www.linkedin.com/in/shumelaine"
+        },
+        {
+          "name": "Manon Jacquin",
+          "title": "Product",
+          "bio": "A technical product manager skilled in building community and database products. Manon has a background in international law and French diplomacy at the UN, giving her a global perspective. An avid nature lover and hiker, her passion for the outdoors led her to this climate initiative.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/manon.jpg",
+          "linkedIn": "https://ca.linkedin.com/in/manon-jacquin-mj"
+        },
+        {
+          "name": "Tara Marathe",
+          "title": "Communication",
+          "bio": "An experienced San Francisco Bay Area chief of staff and leader in communications and project management with a background in environmental science. Inspired by the power of science and collective action to build a sustainable future.",
+          "image": "https://ik.imagekit.io/mbccqjudb/NCH%20Team/Tara.jpg",
+          "linkedIn": "https://www.linkedin.com/in/tara-marathe"
+        }
+      ]
+    }
+  ]
+}

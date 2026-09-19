@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { fetchAllResources } from '../api';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import ResourceFilter from '../components/ResourceFilter';
+import CardFilterSection from '../layouts/CardFilterSection.astro';
+import BaseLayout from '../layouts/Layout.astro';
+
+// Fetch resources from API
+let apiResources: any[] = [];
+
+try {
+  const response = await fetchAllResources();
+  apiResources = response.data || [];
+} catch (error) {
+  console.error('Error fetching resources:', error);
+  // Fallback to empty array if API fails
+  apiResources = [];
+}
+
+// Transform API data to match the expected Resource interface
+const resources = apiResources.map((resource) => ({
+  id: Number.parseInt(resource.id, 10),
+  title: resource.title,
+  description: resource.overview,
+  href: resource.link,
+  type: resource.type,
+  level: resource.level,
+  bannerImageUrl: resource.bannerImageUrl,
+}));
+---
+
+<BaseLayout title="Nepal Climate Hub">
+  <main class="main-container">
+    <section class="header-section">
+      <Header logoColor="#1A1B1E" />
+      <div class="mini-nav">
+        <a href="/">Home</a>
+      </div>
+    </section>
+
+    <div class="resource-wrapper">
+      <section class="filter-section">
+        <CardFilterSection heading="Climate Resources" type="resource" filter={false} />
+      </section>
+
+      <section class="resource-cards-section">
+        <ResourceFilter client:load resources={resources} />
+      </section>
+    </div>
+
+    <section class="footer-section">
+      <Footer />
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  section {
+    padding: 0px 48px;
+  }
+
+  .resource-wrapper {
+    background-color: #ffffff;
+  }
+
+  .footer-section {
+    background-color: #1a1b1e;
+    color: white;
+  }
+
+  @media screen and (max-width: 768px) {
+    section {
+      padding: 0px;
+    }
+
+    .resource-cards-section {
+      padding: 0;
+    }
+  }
+</style>

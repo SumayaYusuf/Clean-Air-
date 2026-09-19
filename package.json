@@ -1,0 +1,47 @@
+{
+  "name": "nepal-climate-hub",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev --host",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "npm run build && wrangler dev",
+    "astro": "astro",
+    "deploy": "npm run build && wrangler deploy",
+    "cf-typegen": "wrangler types"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.9",
+    "@astrojs/cloudflare": "^12.6.13",
+    "@astrojs/node": "^9.5.5",
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.3",
+    "@iconify-json/hugeicons": "^1.2.31",
+    "@iconify-json/mdi": "^1.2.3",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "astro": "^5.18.2",
+    "astro-icon": "^1.1.5",
+    "dotenv": "^16.6.1",
+    "nuqs": "^2.9.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^6.30.4",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "1.9.4",
+    "@tgwf/co2": "^0.15.0",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.18.1",
+    "lefthook": "^1.13.6",
+    "wrangler": "^4.131.0"
+  },
+  "engines": {
+    "node": ">=18.20.6"
+  },
+  "packageManager": "pnpm@10.11.1+sha512.e519b9f7639869dc8d5c3c5dfef73b3f091094b0a006d7317353c72b124e80e1afd429732e28705ad6bfa1ee879c1fce46c128ccebd3192101f43dd67c667912"
+}
