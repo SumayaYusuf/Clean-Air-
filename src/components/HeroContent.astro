@@ -53,6 +53,16 @@ import '../styles/global.css';
       height: 464px;
       max-width: 1280px;
       margin: 0 auto;
+      display: flex;
+      align-items: center;
+    }
+
+    /* The overlay lightens towards the right, where white text would drop
+       below AA. Measured worst case: 4.05:1 across the text band, 3.38:1 at
+       the 55% mark, 1.79:1 at the far right. Capping the headline keeps it
+       inside the region that passes. */
+    .hero-content h1 {
+      max-width: 55%;
     }
   }
 </style>

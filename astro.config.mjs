@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
@@ -51,13 +52,18 @@ export default defineConfig({
   }),
   vite: {
     resolve: {
+      // Resolved from this file rather than written as '/src/...'. A leading
+      // slash is an absolute path, so on Windows those aliases pointed at
+      // C:\src\... and sent Vite's file watcher crawling the drive root,
+      // where it hit a locked system file and killed `astro dev` with
+      // "EBUSY: resource busy or locked, lstat 'C:\DumpStack.log.tmp'".
       alias: {
-        '@layouts': '/src/layouts',
-        '@components': '/src/components',
-        '@assets': '/src/assets',
-        '@i18n': '/src/i18n',
-        '@styles': '/src/styles',
-        '@pages': '/src/pages',
+        '@layouts': fileURLToPath(new URL('./src/layouts', import.meta.url)),
+        '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
+        '@assets': fileURLToPath(new URL('./src/assets', import.meta.url)),
+        '@i18n': fileURLToPath(new URL('./src/i18n', import.meta.url)),
+        '@styles': fileURLToPath(new URL('./src/styles', import.meta.url)),
+        '@pages': fileURLToPath(new URL('./src/pages', import.meta.url)),
       },
     },
   },
