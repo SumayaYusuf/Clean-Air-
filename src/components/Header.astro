@@ -1,523 +1,573 @@
 ---
 import { Icon } from "astro-icon/components";
-const { logoColor } = Astro.props;
-// Only the icon has been supplied so far. The official light/dark lockups
-// (icon + wordmark) still need to replace this icon + text pairing.
+// Only the icon has been supplied so far. The official dark lockup
+// (icon + white wordmark as one SVG) still needs to replace this pairing.
 import brandIcon from "../assets/brand/clear-air-childcare-icon.svg";
+
 export interface Props {
-  logoColor: string;
+  /**
+   * "overlay" floats the bar over the homepage hero (translucent frosted glass).
+   * "solid" is the default for every other page, where the bar sits on a white
+   * background and needs an opaque tint to keep the white text readable.
+   */
+  variant?: "overlay" | "solid";
+  logoColor?: string;
 }
+
+const { variant = "solid" } = Astro.props;
+
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const menu = [
+  {
+    label: "Connect",
+    items: [
+      { href: "/organizations", title: "Organizations", desc: "Groups working on air quality" },
+      { href: "/climate-champions", title: "Climate Champions", desc: "People to know" },
+      { href: "/events", title: "Events", desc: "Trainings and gatherings" },
+      { href: "/opportunities", title: "Opportunities", desc: "Funding and openings" },
+    ],
+  },
+  {
+    label: "Learn",
+    items: [
+      { href: "/resources", title: "Resources", desc: "Guides, tools and reading" },
+      { href: "/action-steps", title: "Action Steps", desc: "What to do before smoke season" },
+      { href: "/news", title: "News", desc: "Recent updates" },
+      { href: "/blogs", title: "Blogs", desc: "Longer reads" },
+    ],
+  },
+  {
+    label: "Join",
+    items: [
+      { href: "/volunteer", title: "Volunteer", desc: "Give your time" },
+      { href: "/contribute", title: "Contribute", desc: "Share a resource" },
+      { href: "/donate", title: "Donate", desc: "Support the work" },
+    ],
+  },
+];
+
+const plainLinks = [
+  { href: "/our-work", label: "Our Work" },
+  { href: "/about", label: "About" },
+];
+
+const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.href));
 ---
 
-<!-- header section begins  -->
-<header class="section-container">
-  <div class="logo-wrapper">
-    <a class="logo" style={`color: ${logoColor};`} href="/">
-      <img src={brandIcon.src} alt="" aria-hidden="true" class="logo-icon" />
-      <span class="logo-wordmark">Clear Air Childcare</span>
-    </a>
-  </div>
+<div class={`cac-header cac-header--${variant}`} data-cac-header>
+  <div class="cac-header__container">
+    <div class="cac-bar" data-cac-bar>
+      <a class="cac-logo" href="/">
+        <img src={brandIcon.src} alt="" aria-hidden="true" class="cac-logo__icon" />
+        <span class="cac-logo__word">Clear Air<br />Childcare</span>
+      </a>
 
-  <!-- main nagivation bar -->
-  <nav>
-    <ul class="main-menu">
-      <li class="menu-heading">
-        <a href="#"
-          >Connect <span class="dropdown-icon"><Icon name="dropdown" /></span
-          ></a
-        >
-        <ul class="sub-menu">
-          <li><a href="/organizations">Organizations</a></li>
-          <li><a href="/climate-champions">Climate Champions</a></li>
-          <li><a href="/events">Events</a></li>
-          <li><a href="/opportunities">Opportunities</a></li>
+      <nav class="cac-nav" aria-label="Main">
+        <ul class="cac-nav__list">
+          {
+            menu.map((group) => (
+              <li class="cac-nav__item cac-nav__item--has-menu">
+                <button
+                  type="button"
+                  class={`cac-link cac-link--toggle${groupActive(group.items) ? " is-active" : ""}`}
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                >
+                  <span class="cac-link__text">{group.label}</span>
+                  <Icon name="dropdown" class="cac-chev" aria-hidden="true" />
+                </button>
+                <div class="cac-menu" role="menu">
+                  {group.items.map((item) => (
+                    <a class="cac-menu__item" href={item.href} role="menuitem">
+                      <span class="cac-menu__title">{item.title}</span>
+                      <span class="cac-menu__desc">{item.desc}</span>
+                    </a>
+                  ))}
+                </div>
+              </li>
+            ))
+          }
+          {
+            plainLinks.map((link) => (
+              <li class="cac-nav__item">
+                <a
+                  class={`cac-link${isActive(link.href) ? " is-active" : ""}`}
+                  href={link.href}
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                >
+                  <span class="cac-link__text">{link.label}</span>
+                </a>
+              </li>
+            ))
+          }
         </ul>
-      </li>
+      </nav>
 
-      <li class="menu-heading">
-        <a href="#"
-          >Learn <span class="dropdown-icon"><Icon name="dropdown" /></span></a
-        >
-        <ul class="sub-menu">
-          <li><a href="/resources">Resources</a></li>
-          <li><a href="/action-steps">Action Steps</a></li>
-          <li><a href="/news">News</a></li>
-          <li><a href="/blogs">Blogs</a></li>
-        </ul>
-      </li>
+      <a class="cac-cta" href="/resources">Get resources</a>
 
-      <li class="menu-heading">
-        <a href="#"
-          >Join <span class="dropdown-icon"><Icon name="dropdown" /></span></a
-        >
-        <ul class="sub-menu">
-          <li><a href="/volunteer">Volunteer</a></li>
-          <li><a href="/contribute">Contribute</a></li>
-          <li><a href="/donate">Donate</a></li>
-          <!-- <li><a href="/fellowship">Fellowship</a></li> -->
-        </ul>
-      </li>
-
-      <li class="menu-heading desktop-only">
-        <a href="/our-work">Our Work</a>
-      </li>
-
-      <li class="menu-heading"><a href="/about">About</a></li>
-    </ul>
-
-    <!-- bottom horizontal navigation for mobile device -->
-    <div class="bottom-nav">
-      <span>CLEARAIRCHILDCARE.ORG</span>
-      <ul>
-        <li><a href="/our-work">Our Work</a></li>
-        <li><a href="/about">About</a></li>
-      </ul>
+      <button type="button" class="cac-burger" aria-expanded="false" aria-controls="cac-panel">
+        <Icon name="hugeicons:energy" class="cac-burger__icon" aria-hidden="true" />
+        <span>Menu</span>
+      </button>
     </div>
+  </div>
+</div>
 
-    <!-- cross icon for mobile layout -->
-    <div class="cross-icon"><Icon name="cross" /></div>
+<div class="cac-panel" id="cac-panel" hidden>
+  <div class="cac-panel__head">
+    <span class="cac-panel__title">Clear Air Childcare</span>
+    <button type="button" class="cac-panel__close" aria-label="Close menu">
+      <Icon name="cross" aria-hidden="true" />
+    </button>
+  </div>
+  <nav class="cac-panel__nav" aria-label="Mobile">
+    {
+      menu.map((group) => (
+        <section class="cac-panel__group">
+          <h2 class="cac-panel__grouptitle">{group.label}</h2>
+          {group.items.map((item) => (
+            <a class="cac-panel__link" href={item.href}>
+              {item.title}
+            </a>
+          ))}
+        </section>
+      ))
+    }
+    <section class="cac-panel__group">
+      {plainLinks.map((link) => <a class="cac-panel__link" href={link.href}>{link.label}</a>)}
+    </section>
   </nav>
+  <a class="cac-panel__cta" href="/resources">Get resources</a>
+</div>
 
-  <!-- menu button for mobile device -->
-  <button class="header-cta"
-    ><a href="#"
-      ><Icon name="hugeicons:energy" class="energy-icon" /> Action Menu</a
-    ></button
-  >
-</header>
-
-<!-- script to toggle menu in mobile device -->
 <script>
-  const menuButton = document.querySelector(".header-cta"); // menu button
-  const nav = document.querySelector("nav"); // navigation menu bar
-  const crossIcon = document.querySelector(".cross-icon"); // icon to close menu modal
+  const header = document.querySelector("[data-cac-header]");
+  const burger = document.querySelector<HTMLButtonElement>(".cac-burger");
+  const panel = document.getElementById("cac-panel");
+  const closeBtn = document.querySelector<HTMLButtonElement>(".cac-panel__close");
 
-  menuButton?.addEventListener("click", () => {
-    nav?.classList.toggle("active"); //active class provides style for mobile layout
+  // Sticky: swap to the opaque tint once the page has scrolled past 40px.
+  const onScroll = () => {
+    if (!header) return;
+    header.classList.toggle("is-stuck", window.scrollY > 40);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const setPanel = (open: boolean) => {
+    if (!panel || !burger) return;
+    panel.hidden = !open;
+    burger.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  };
+  burger?.addEventListener("click", () => setPanel(panel?.hidden ?? true));
+  closeBtn?.addEventListener("click", () => setPanel(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setPanel(false);
   });
 
-  crossIcon?.addEventListener("click", () => {
-    nav?.classList.remove("active");
+  // Desktop dropdowns: hover opens them via CSS, click/keyboard via aria-expanded.
+  document.querySelectorAll<HTMLButtonElement>(".cac-link--toggle").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") === "true";
+      document
+        .querySelectorAll(".cac-link--toggle")
+        .forEach((b) => b.setAttribute("aria-expanded", "false"));
+      btn.setAttribute("aria-expanded", String(!open));
+    });
   });
-
+  document.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    if (!t.closest(".cac-nav__item--has-menu")) {
+      document
+        .querySelectorAll(".cac-link--toggle")
+        .forEach((b) => b.setAttribute("aria-expanded", "false"));
+    }
+  });
 </script>
 
-<!-- CSS styles for header component -->
 <style>
-  header {
-    height: 88px;
+  /* ---------------------------------------------------------------- shell */
+  .cac-header {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease,
+      top 200ms ease;
+  }
+
+  /* Every page except the homepage renders the bar over white, so it needs the
+     opaque tint from the start or the white text would be unreadable. */
+  .cac-header--solid {
+    position: relative;
+    top: 0;
+    padding: 20px 0;
+  }
+
+  .cac-header__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .cac-bar {
+    height: 72px;
+    padding: 0 20px;
+    border-radius: 24px;
     display: flex;
     flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-    /* logo and nav must never touch */
-    gap: 32px;
-    margin: 18px 24px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-    color: #0E5A66;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(14, 90, 102, 0.35);
+    -webkit-backdrop-filter: blur(14px) saturate(120%);
+    backdrop-filter: blur(14px) saturate(120%);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
   }
 
-  /* mobile menu button */
-  .header-cta {
-    display: block;
-    text-align: center;
-    border: none;
-    border-radius: 16px;
-    align-self: center;
-    margin-bottom: 8px;
+  .cac-header--solid .cac-bar {
+    background: rgba(14, 90, 102, 0.92);
   }
 
-  .header-cta a {
-    font-family: Roboto, sans-serif;
-    display: inline-block;
-    padding: 8px 16px 8px 24px;
-    width: 100%;
-    border-radius: 16px;
-    text-decoration: none;
-    font-size: 14px;
-    color: #0E5A66;
-    background-color: #E3F5F7;
-    transition: all 0.3s ease;
-    font-weight: 400;
-    position: relative;
-  }
-
-  .header-cta a:hover {
-    background-color: #0E5A66;
-    color: white;
-  }
-
-  /* hide the navigation menu for mobile */
-  nav {
+  /* sticky state */
+  .cac-header.is-stuck {
     position: fixed;
-    top: 0;
-    right: -100%;
-    height: 100vh;
-    width: 100%;
-    z-index: 12;
-    background-color: #E3F5F7;
-    padding: 44px 24px;
-    transform: translateX(100%);
-    transition: transform 1s ease;
-    overflow-y: auto;
+    top: 12px;
   }
 
-  /* set active class for displaying menu */
-  nav.active {
-    transform: translateX(-100%);
+  .cac-header.is-stuck .cac-bar {
+    background: rgba(14, 90, 102, 0.92);
+    box-shadow: 0 8px 24px rgba(14, 90, 102, 0.28);
   }
 
-  nav li {
-    list-style: none;
-  }
-
-  /* menu sub-headings */
-  nav .menu-heading > a {
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    color: #0E5A66;
-    display: block;
-    margin: 32px 0px 16px;
-    cursor: default;
-  }
-
-  nav .sub-menu a {
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 32px;
-    line-height: 40px;
-    color: #0E5A66;
-  }
-
-  /* bottom horizontal links */
-  .bottom-nav {
-    margin-top: 32px;
-    margin-bottom: 8px;
-  }
-
-  .bottom-nav span {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 16px;
-  }
-
-  .bottom-nav li a {
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 32px;
-    line-height: 40px;
-    color: #0E5A66;
-  }
-
-  .cross-icon {
-    position: absolute;
-    right: 18px;
-    top: 40px;
-    font-size: 36px;
-    z-index: 12;
-    cursor: pointer;
-  }
-
-  /* Visible focus ring, legible on both the photo and white pills */
-  header a:focus-visible,
-  header button:focus-visible {
-    outline: 3px solid #FFFFFF;
-    outline-offset: 2px;
-    border-radius: 4px;
-    box-shadow: 0 0 0 6px rgba(14, 90, 102, 0.85);
-  }
-
-  .main-menu li.menu-heading > a:focus-visible {
-    outline-color: #0E5A66;
-    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9);
-  }
-
-  .dropdown-icon {
-    display: none;
-  }
-
-  nav .menu-heading:last-of-type {
-    display: none;
-  }
-
-  .energy-icon {
-    display: block;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    left: 8px;
-  }
-
-  .logo-wrapper {
-    height: auto;
-    margin-bottom: 8px;
-    flex: none;
-  }
-
-  .logo {
+  /* ----------------------------------------------------------------- logo */
+  .cac-logo {
     display: inline-flex;
     align-items: center;
-    gap: 12px; /* clear space around the icon */
-    padding: 4px;
+    gap: 12px;
     text-decoration: none;
-  }
-
-  .logo-icon {
-    height: 48px;
-    width: auto;
-    min-height: 32px; /* never render the mark smaller than this */
-    object-fit: contain;
     flex: none;
   }
 
-  /* Two-line wordmark, matching the supplied lockup's stacked shape. */
-  .logo-wordmark {
+  .cac-logo__icon {
+    height: 48px;
+    width: auto;
+    display: block;
+  }
+
+  .cac-logo__word {
     font-family: Roboto, Arial, Helvetica, sans-serif;
     font-weight: 700;
     font-size: 15px;
     line-height: 1.15;
-    color: currentColor;
-    max-width: 7ch;
+    color: #ffffff;
+    white-space: nowrap;
   }
 
-  /* media queries for desktop */
+  /* ------------------------------------------------------------------ nav */
+  .cac-nav {
+    flex: 1 1 auto;
+    display: flex;
+    justify-content: flex-end;
+  }
 
+  .cac-nav__list {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cac-nav__item {
+    position: relative;
+    list-style: none;
+  }
+
+  /* Every link is the same 40px box whether or not it carries a chevron. */
+  .cac-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    border-radius: 999px;
+    color: #ffffff;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      font-weight 150ms ease;
+  }
+
+  .cac-link:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .cac-link.is-active {
+    background: rgba(255, 255, 255, 0.22);
+    font-weight: 600;
+  }
+
+  .cac-link:focus-visible,
+  .cac-cta:focus-visible,
+  .cac-burger:focus-visible,
+  .cac-logo:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 2px;
+  }
+
+  /* The chevron is absolutely sized so it cannot alter the 40px link box. */
+  .cac-chev {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    transition: transform 150ms ease;
+  }
+
+  .cac-nav__item--has-menu:hover .cac-chev,
+  .cac-link--toggle[aria-expanded="true"] .cac-chev {
+    transform: rotate(180deg);
+  }
+
+  /* -------------------------------------------------------------- dropdown */
+  .cac-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    min-width: 260px;
+    padding: 8px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(14, 90, 102, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 150ms ease,
+      transform 150ms ease,
+      visibility 150ms;
+    z-index: 40;
+  }
+
+  /* hover bridge so the pointer can travel from the link to the card */
+  .cac-nav__item--has-menu::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 10px;
+  }
+
+  .cac-nav__item--has-menu:hover .cac-menu,
+  .cac-nav__item--has-menu:focus-within .cac-menu,
+  .cac-link--toggle[aria-expanded="true"] + .cac-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .cac-menu__item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  .cac-menu__item:hover {
+    background: #e3f5f7;
+  }
+
+  .cac-menu__title {
+    display: block;
+    color: #0e5a66;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .cac-menu__desc {
+    display: block;
+    color: #5b6a6d;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  /* ------------------------------------------------------------------ cta */
+  .cac-cta {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0e5a66;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cac-cta:hover {
+    background: #e3f5f7;
+  }
+
+  /* --------------------------------------------------------------- burger */
+  .cac-burger {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0e5a66;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cac-burger__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ---------------------------------------------------------------- panel */
+  .cac-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: #0e5a66;
+    padding: 20px 24px 32px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cac-panel[hidden] {
+    display: none;
+  }
+
+  .cac-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .cac-panel__title {
+    color: #ffffff;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .cac-panel__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .cac-panel__nav {
+    flex: 1 1 auto;
+  }
+
+  .cac-panel__group {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .cac-panel__grouptitle {
+    margin: 8px 0 2px;
+    color: rgba(255, 255, 255, 0.72);
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cac-panel__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: #ffffff;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .cac-panel__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 24px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0e5a66;
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* ----------------------------------------------------------- responsive */
   @media screen and (min-width: 768px) {
-    header {
-      margin: 24px auto 32px;
-    }
-
-    /* hide the mobile menu button */
-    .header-cta {
-      display: none;
-    }
-
-    .cross-icon {
-      display: none;
-    }
-
-    /* display the deskop menu */
-    nav {
-      position: relative;
-      inset: 0;
-      transform: none;
-      height: 100%;
-      padding: 0;
-      z-index: 0;
-      background-color: transparent;
-      overflow-y: unset;
-    }
-
-    /* horizontal menu bar */
-    nav .main-menu {
-      height: 100%;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Nav pills: white box, deep teal label -> 7.86:1 */
-    .main-menu li.menu-heading {
-      background-color: #FFFFFF;
-      border-radius: 20px;
-      position: relative; /* to position submenu */
-      transition: all 0.3s ease;
-    }
-
-    .main-menu li.menu-heading > a {
-      color: #0E5A66;
-    }
-
-    /* Hover: aqua tint, label stays deep teal -> 6.98:1 */
-    .main-menu li.menu-heading:hover,
-    .main-menu li.menu-heading:focus-within {
-      background-color: #E3F5F7;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-    }
-
-    .main-menu li.menu-heading:hover > a,
-    .main-menu li.menu-heading:focus-within > a {
-      color: #0E5A66;
-    }
-
-    nav .menu-heading a {
-      margin: 0;
-      font-size: 14px;
-      line-height: 20px;
-      padding: 8px 16px;
-      border-radius: 16px;
-      font-weight: 400;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    nav .menu-heading a::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.2),
-        transparent
-      );
-      transition: left 0.5s ease;
-    }
-
-    nav .menu-heading a:hover::before {
-      left: 100%;
-    }
-
-    nav .menu-heading a:last-child {
-      cursor: pointer;
-    }
-
-    nav .menu-heading:last-of-type {
-      display: block;
-    }
-
-    .dropdown-icon {
-      font-size: 20px;
-      display: inline-block;
-      float: right;
-      transition: transform 0.2s ease;
-    }
-
-    .menu-heading:hover .dropdown-icon {
-      transform: rotate(180deg);
-    }
-
-    /* Enhanced submenu animations with fall down and wrap up effect */
-    .sub-menu {
-      position: absolute;
-      width: 150px;
-      min-width: fit-content;
-      text-align: center;
-      top: 50px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-20px) rotateX(-90deg);
-      transform-origin: top center;
-      background-color: white;
-      box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-      z-index: 100;
-      border-radius: 8px;
-      border: 1px solid #0E5A66;
-      opacity: 0;
-      visibility: hidden;
-      transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-      pointer-events: none;
-      backface-visibility: hidden;
-      perspective: 1000px;
-    }
-
-    .menu-heading:hover > .sub-menu {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(-50%) translateY(0) rotateX(0deg);
-      pointer-events: auto;
-    }
-
-    /* Add delay when closing (wrap up effect) */
-    .menu-heading:not(:hover) > .sub-menu {
-      transition: all 0.2s ease-in;
-      transform: translateX(-50%) translateY(-10px) rotateX(-90deg);
-    }
-
-    .menu-heading:hover > .sub-menu::before {
-      position: absolute;
-      inset: 0;
-      top: -50px;
-      content: "";
-      width: 100%;
-      height: 55px;
-    }
-
-    header {
-      position: relative;
-      z-index: 200;
-    }
-
-    .sub-menu li {
-      border-radius: none;
-      text-align: left;
-      opacity: 0;
-      transform: translateY(-15px);
-      transition: all 0.2s ease;
-    }
-
-    .menu-heading:hover .sub-menu li {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Staggered fall down animation */
-    .menu-heading:hover .sub-menu li:nth-child(1) {
-      transition-delay: 0.1s;
-    }
-    .menu-heading:hover .sub-menu li:nth-child(2) {
-      transition-delay: 0.15s;
-    }
-    .menu-heading:hover .sub-menu li:nth-child(3) {
-      transition-delay: 0.2s;
-    }
-    .menu-heading:hover .sub-menu li:nth-child(4) {
-      transition-delay: 0.25s;
-    }
-
-    /* Wrap up animation (reverse stagger when closing) */
-    .menu-heading:not(:hover) .sub-menu li {
-      transition-delay: 0s;
-      transform: translateY(-10px);
-      opacity: 0;
-    }
-
-    .sub-menu li a {
-      display: block;
-      width: 100%;
-      border-radius: 0;
-      padding: 8px 16px;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .sub-menu li a:hover {
-      text-decoration: underline;
-    }
-
-    .bottom-nav {
-      display: none;
-    }
-
-    .logo-wrapper {
-      height: auto;
-      margin-bottom: 8px;
-    }
-
-    .logo-icon {
-      height: 64px;
-    }
-
-    .logo-wordmark {
-      font-size: 20px;
+    .cac-header__container {
+      padding: 0 48px;
     }
   }
-  @media screen and (max-width: 768px) {
-    .desktop-only {
+
+  @media screen and (max-width: 899px) {
+    .cac-nav,
+    .cac-cta {
       display: none;
     }
 
-    .mini-nav {
-      margin: -10px 12px 12px;
+    .cac-burger {
+      display: inline-flex;
+    }
+  }
+
+  @media screen and (min-width: 900px) {
+    .cac-panel {
+      display: none !important;
     }
   }
 </style>

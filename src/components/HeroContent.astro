@@ -19,10 +19,16 @@ import '../styles/global.css';
 <style>
   /* Sits inside .hero-inner, which supplies the shared 1280px container and
      its gutters, so the headline aligns with the logo's left edge. */
+  /* Clears the absolutely-positioned frosted header bar above. */
   .hero-content {
-    /* clears the header divider by 48-64px */
-    padding-top: 56px;
-    padding-bottom: 48px;
+    padding-top: 108px;
+    padding-bottom: 56px;
+  }
+
+  @media screen and (min-width: 768px) {
+    .hero-content {
+      padding-top: 120px;
+    }
   }
 
   .hero-content h1 {
