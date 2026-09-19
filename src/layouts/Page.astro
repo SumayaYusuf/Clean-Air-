@@ -96,9 +96,12 @@ const { title } = Astro.props;
   .hero-section {
     position: relative;
     width: 100%;
-    min-height: 640px;
+    /* 60vh on desktop, held between 560px and 640px */
+    min-height: clamp(560px, 60vh, 640px);
     display: flex;
     flex-direction: column;
+    /* content starts at the top, not vertically centred */
+    justify-content: flex-start;
     /* shows through while the photo loads */
     background-color: #0E5A66;
     overflow: hidden;
@@ -128,14 +131,34 @@ const { title } = Astro.props;
     );
   }
 
-  /* z-index 2: every piece of hero content sits above the overlay */
+  /* z-index 2: every piece of hero content sits above the overlay.
+     This is the one shared container for the header and the headline, so
+     both align to the same left edge. The photo and overlay stay full width. */
   .hero-inner {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
-    flex: 1;
+    align-items: stretch;
     width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* The header brings its own container on every other page; inside the hero
+     the shared wrapper above owns the width, so neutralise its margins here
+     only. Other pages are untouched. */
+  .hero-inner :global(header.section-container) {
+    max-width: none;
+    width: 100%;
+    margin: 24px 0 0;
+  }
+
+  @media screen and (min-width: 768px) {
+    .hero-inner {
+      padding: 0 48px;
+    }
   }
 
   .fact-section {

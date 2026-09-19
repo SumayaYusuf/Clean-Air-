@@ -107,8 +107,11 @@ export interface Props {
   header {
     height: 88px;
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
+    /* logo and nav must never touch */
+    gap: 32px;
     margin: 18px 24px;
     padding-bottom: 8px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.5);
@@ -251,6 +254,7 @@ export interface Props {
   .logo-wrapper {
     height: auto;
     margin-bottom: 8px;
+    flex: none;
   }
 
   .logo {
@@ -262,20 +266,21 @@ export interface Props {
   }
 
   .logo-icon {
-    width: 40px;
-    min-width: 32px; /* never render the mark smaller than this */
-    height: auto;
+    height: 48px;
+    width: auto;
+    min-height: 32px; /* never render the mark smaller than this */
     object-fit: contain;
     flex: none;
   }
 
+  /* Two-line wordmark, matching the supplied lockup's stacked shape. */
   .logo-wordmark {
     font-family: Roboto, Arial, Helvetica, sans-serif;
     font-weight: 700;
-    font-size: 18px;
-    line-height: 1.2;
+    font-size: 15px;
+    line-height: 1.15;
     color: currentColor;
-    white-space: nowrap;
+    max-width: 7ch;
   }
 
   /* media queries for desktop */
@@ -499,11 +504,11 @@ export interface Props {
     }
 
     .logo-icon {
-      width: 52px;
+      height: 64px;
     }
 
     .logo-wordmark {
-      font-size: 22px;
+      font-size: 20px;
     }
   }
   @media screen and (max-width: 768px) {

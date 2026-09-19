@@ -2,35 +2,62 @@
 import '../styles/global.css';
 ---
 
-<div class="hero-content section-container">
+<div class="hero-content">
   <h1>
-    <span class="first-keyword">Knowledge</span>
-    <br /> + &nbsp;<span class="second-keyword">Action</span> = <br /> Clear Air for
-    Childcare
+    <span class="line line-one">
+      <span class="first-keyword">Knowledge</span>
+    </span>
+    <span class="line line-two">
+      <span class="operator">+</span>
+      <span class="second-keyword">Action</span>
+      <span class="operator">=</span>
+    </span>
+    <span class="line line-three">Clear Air for Childcare</span>
   </h1>
 </div>
 
 <style>
+  /* Sits inside .hero-inner, which supplies the shared 1280px container and
+     its gutters, so the headline aligns with the logo's left edge. */
   .hero-content {
-    margin: auto 24px;
+    /* clears the header divider by 48-64px */
+    padding-top: 56px;
+    padding-bottom: 48px;
   }
 
   .hero-content h1 {
-    /* well above the 24px bold minimum for text sitting on the overlay */
-    font-size: 40px;
-    line-height: 1.35;
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    line-height: 1.18;
     color: #FFFFFF;
     font-family: Roboto, Arial, Helvetica, sans-serif;
     font-weight: 700;
+    margin: 0;
   }
 
-  /* Each sticker sizes to its own text; no fixed width. */
+  .line {
+    display: block;
+  }
+
+  /* "+", the Action sticker and "=" stay together on one line */
+  .line-two {
+    display: flex;
+    align-items: center;
+    gap: 0.22em;
+    flex-wrap: nowrap;
+    margin: 0.12em 0;
+  }
+
+  .operator {
+    display: inline-block;
+  }
+
+  /* Each sticker sizes to its own text; padding scales with the font. */
   .first-keyword,
   .second-keyword {
     display: inline-block;
     width: auto;
-    padding: 4px 16px;
-    border-radius: 4px;
+    padding: 0.08em 0.28em;
+    border-radius: 0.08em;
   }
 
   /* "Knowledge": white box, deep teal text -> 7.86:1 */
@@ -38,7 +65,6 @@ import '../styles/global.css';
     color: #0E5A66;
     background-color: #FFFFFF;
     transform: rotate(-3deg);
-    margin-bottom: 8px;
   }
 
   /* "Action": brand teal box, white text -> 3.05:1, AA for large bold text */
@@ -48,21 +74,10 @@ import '../styles/global.css';
     transform: rotate(6deg);
   }
 
-  @media screen and (min-width: 768px) {
-    .hero-content {
-      height: 464px;
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-    }
-
-    /* The overlay lightens towards the right, where white text would drop
-       below AA. Measured worst case: 4.05:1 across the text band, 3.38:1 at
-       the 55% mark, 1.79:1 at the far right. Capping the headline keeps it
-       inside the region that passes. */
-    .hero-content h1 {
-      max-width: 55%;
+  /* Wide enough for the closing line to hold together on one row. */
+  @media screen and (min-width: 900px) {
+    .line-three {
+      white-space: nowrap;
     }
   }
 </style>
