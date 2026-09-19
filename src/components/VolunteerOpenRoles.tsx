@@ -187,7 +187,7 @@ export const VolunteerOpenRoles: React.FC<VolunteerOpenRolesProps> = ({
                 <div className="success-icon">&#10003;</div>
                 <h3 className="success-title">Application Submitted!</h3>
                 <p className="success-text">
-                  Thank you for applying for the <strong>{selectedVacancy.title}</strong> role at Nepal Climate Hub. We have received your application and will reach out to you soon.
+                  Thank you for applying for the <strong>{selectedVacancy.title}</strong> role at Clear Air Childcare. We have received your application and will reach out to you soon.
                 </p>
                 <button type="button" className="apply-button" onClick={handleCloseModal}>
                   Close

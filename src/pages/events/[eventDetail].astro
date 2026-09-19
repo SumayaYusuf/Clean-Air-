@@ -62,13 +62,13 @@ const hash = Astro.url.hash;
 const fullPath = `${pathname}${search}${hash}`;
 const metaDescription =
   stripHtml(eventData.description) ||
-  `Join ${eventData.title} - ${eventData.locationType} event organized by ${eventData.organizer || "Nepal Climate Hub"}.`;
+  `Join ${eventData.title} - ${eventData.locationType} event organized by ${eventData.organizer || "Clear Air Childcare"}.`;
 const metaImage = eventData.bannerImage || "/favicon.png";
 const metaUrl = `${siteUrl}${fullPath}`;
 ---
 
 <BaseLayout
-  title={`${eventData.title} | Nepal Climate Hub`}
+  title={`${eventData.title} | Clear Air Childcare`}
   description={metaDescription}
   ogImage={metaImage}
   ogUrl={metaUrl}

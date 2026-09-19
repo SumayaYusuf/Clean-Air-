@@ -82,7 +82,7 @@ const fullPath = `${pathname}${search}${hash}`;
 const metaImage = blogDetail.bannerImageUrl || "/favicon.png";
 const metaDescription =
   `${stripHtml(blogDetail.excerpt)} - ${blogDetail.author}` ||
-  `Read about ${blogDetail.title} on Nepal Climate Hub.`;
+  `Read about ${blogDetail.title} on Clear Air Childcare.`;
 const metaUrl = `${siteUrl}${fullPath}`;
 
 const authorImagePlaceholder = `https://ui-avatars.com/api/?name=${encodeURIComponent(
@@ -91,7 +91,7 @@ const authorImagePlaceholder = `https://ui-avatars.com/api/?name=${encodeURIComp
 ---
 
 <BaseLayout
-  title={`${blogDetail.title} | Nepal Climate Hub`}
+  title={`${blogDetail.title} | Clear Air Childcare`}
   description={metaDescription}
   ogImage={metaImage}
   ogUrl={metaUrl}
