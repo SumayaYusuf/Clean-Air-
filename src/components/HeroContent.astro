@@ -26,8 +26,9 @@ import '../styles/global.css';
   }
 
   .hero-content h1 {
-    font-size: clamp(2.25rem, 5vw, 4.25rem);
-    line-height: 1.18;
+    font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
     color: #FFFFFF;
     font-family: Roboto, Arial, Helvetica, sans-serif;
     font-weight: 700;
@@ -44,7 +45,7 @@ import '../styles/global.css';
     align-items: center;
     gap: 0.22em;
     flex-wrap: nowrap;
-    margin: 0.12em 0;
+    margin: 0.35em 0;
   }
 
   .operator {
@@ -56,22 +57,22 @@ import '../styles/global.css';
   .second-keyword {
     display: inline-block;
     width: auto;
-    padding: 0.08em 0.28em;
-    border-radius: 0.08em;
+    padding: 0.15em 0.4em;
+    border-radius: 0.2em;
   }
 
   /* "Knowledge": white box, deep teal text -> 7.86:1 */
   .first-keyword {
     color: #0E5A66;
     background-color: #FFFFFF;
-    transform: rotate(-3deg);
+    transform: rotate(-2deg);
   }
 
   /* "Action": brand teal box, white text -> 3.05:1, AA for large bold text */
   .second-keyword {
     background-color: #1FA2B5;
     color: #FFFFFF;
-    transform: rotate(6deg);
+    transform: rotate(1.5deg);
   }
 
   /* Wide enough for the closing line to hold together on one row. */
