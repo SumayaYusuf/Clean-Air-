@@ -8,10 +8,17 @@ import { Icon } from 'astro-icon/components';
 
 // import opportunityJSON from '../data/opportunitiesTemp.json';
 import { fetchOpportunities } from '../api';
-import logo from '../assets/logo/secondaryLogo.svg';
+import logo from '../assets/brand/clear-air-childcare-icon.svg';
 import { createSlug } from '../utils/slug';
 
-const { data: apiOpportunity } = await fetchOpportunities();
+let apiOpportunity: any[] = [];
+try {
+  const response = await fetchOpportunities();
+  apiOpportunity = response.data || [];
+} catch (error) {
+  console.error('Error fetching opportunities:', error);
+  apiOpportunity = [];
+}
 const { startIndex, endIndex, title } = Astro.props;
 
 const stripHtml = (html: string) => {

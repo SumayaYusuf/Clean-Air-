@@ -12,7 +12,14 @@ import CardFilterSection from '../../layouts/CardFilterSection.astro';
 // import eventsTemp from '../data/eventsTemp.json';
 import BaseLayout from '../../layouts/Layout.astro';
 
-const { data: apiEvents } = await fetchEvents();
+let apiEvents: any[] = [];
+try {
+  const response = await fetchEvents();
+  apiEvents = response.data || [];
+} catch (error) {
+  console.error('Error fetching events:', error);
+  apiEvents = [];
+}
 
 function stripHtml(html: string) {
   return html.replace(/<[^>]*>/g, '');

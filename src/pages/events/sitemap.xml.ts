@@ -1,18 +1,25 @@
 import { fetchEvents } from 'src/api';
 import { createSlug } from 'src/utils/slug';
 
-export async function GET() {
-  const data = await fetchEvents();
+export async function GET(context: { site?: URL }) {
+  // No CMS is connected yet, so an unreachable API yields an empty sitemap
+  // rather than a 500. Base URL comes from `site` in astro.config.mjs.
+  const base = (context.site?.href ?? 'http://localhost:4321/').replace(/\/$/, '');
 
-  if (!data || !data.data) {
-    throw new Error('Error fetching Events');
+  let items: any[] = [];
+  try {
+    const data = await fetchEvents();
+    items = data?.data ?? [];
+  } catch (error) {
+    console.error('Error fetching events for sitemap:', error);
+    items = [];
   }
 
-  const urls = data.data
-    .map((event) => {
+  const urls = items
+    .map((item: any) => {
       return `
     <url>
-        <loc>https://nepalclimatehub.org/events/${createSlug(event.title)}</loc>
+        <loc>${base}/events/${createSlug(item.title)}</loc>
     </url>`;
     })
     .join('');

@@ -5,7 +5,7 @@ export const prerender = false;
 import '../../styles/global.css';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
 import { fetchOpportunities } from '../../api';
-import logo from '../../assets/logo/secondaryLogo.svg';
+import logo from '../../assets/brand/clear-air-childcare-icon.svg';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import OpportunityFilter from '../../components/OpportunityFilter';
@@ -13,7 +13,14 @@ import CardFilterSection from '../../layouts/CardFilterSection.astro';
 // import opportunitiesTemp from '../data/opportunitiesTemp.json';
 import BaseLayout from '../../layouts/Layout.astro';
 
-const { data: apiOpportunities } = await fetchOpportunities();
+let apiOpportunities: any[] = [];
+try {
+  const response = await fetchOpportunities();
+  apiOpportunities = response.data || [];
+} catch (error) {
+  console.error('Error fetching opportunities:', error);
+  apiOpportunities = [];
+}
 
 function stripHtml(html: string) {
   return html.replace(/<[^>]*>/g, '');

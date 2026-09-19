@@ -1,18 +1,25 @@
 import { fetchOpportunities } from 'src/api';
 import { createSlug } from 'src/utils/slug';
 
-export async function GET() {
-  const data = await fetchOpportunities();
+export async function GET(context: { site?: URL }) {
+  // No CMS is connected yet, so an unreachable API yields an empty sitemap
+  // rather than a 500. Base URL comes from `site` in astro.config.mjs.
+  const base = (context.site?.href ?? 'http://localhost:4321/').replace(/\/$/, '');
 
-  if (!data || !data.data) {
-    throw new Error('Error fetching Opportunities');
+  let items: any[] = [];
+  try {
+    const data = await fetchOpportunities();
+    items = data?.data ?? [];
+  } catch (error) {
+    console.error('Error fetching opportunities for sitemap:', error);
+    items = [];
   }
 
-  const urls = data.data
-    .map((opportunity) => {
+  const urls = items
+    .map((item: any) => {
       return `
     <url>
-        <loc>https://nepalclimatehub.org/opportunities/${createSlug(opportunity.title)}</loc>
+        <loc>${base}/opportunities/${createSlug(item.title)}</loc>
     </url>`;
     })
     .join('');
