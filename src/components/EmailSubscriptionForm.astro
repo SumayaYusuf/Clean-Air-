@@ -69,7 +69,7 @@ const { formBtnVariant = 'footer' } = Astro.props;
         emailMessage.textContent = "";
         emailMessage.textContent = "Thank you for staying connected!";
         emailMessage.style.display = "block";
-        emailMessage.style.color = "#cefe00";
+        emailMessage.style.color = "#E3F5F7";
         } else {
           throw new Error(`HTTP ${response.status}`);
         }
@@ -126,7 +126,7 @@ p {
 
   .form input:active,
   .form input:focus {
-    outline: 2px solid #cefe00;
+    outline: 2px solid #9CCBD3;
   }
 
 .form button {
@@ -147,22 +147,22 @@ p {
 }
 
 .form button.footer:hover {
-  background-color: #cefe00;
-  border-color: #cefe00;
-  color: #25262b;
+  background-color: #E3F5F7;
+  border-color: #9CCBD3;
+  color: #0E5A66;
 }
 
 /* Primary variant */
 .form button.primary {
-  background-color: #cefe00;
-  border-color: #cefe00;
-  color: #25262b;
+  background-color: #E3F5F7;
+  border-color: #9CCBD3;
+  color: #0E5A66;
 }
 
 .form button.primary:hover {
-  background-color: #b8e600;
-  border-color: #b8e600;
-  color: #25262b;
+  background-color: #0E5A66;
+  border-color: #0E5A66;
+  color: #FFFFFF;
 }
 
 @media screen and (max-width: 348px) {

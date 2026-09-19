@@ -69,7 +69,7 @@ const FAQSection = () => {
           letter-spacing: 0px;
           text-align: center;
           margin: 48px 0;
-          color: #00442D;
+          color: #0E5A66;
         }
         .faq-accordion-wrapper {
           display: flex;
@@ -148,7 +148,7 @@ const FAQSection = () => {
                   fontFamily: "Poppins, sans-serif",
                   fontWeight: 500,
                   letterSpacing: "0px",
-                  color: "#00442D",
+                  color: "#0E5A66",
                   textAlign: "left",
                 }}
               >
@@ -156,7 +156,7 @@ const FAQSection = () => {
                 <FiChevronDown
                   size={18} /* Adjusted size dynamically to match text better */
                   style={{
-                    color: "#00442D",
+                    color: "#0E5A66",
                     flexShrink: 0,
                     transition: "transform 0.3s ease",
                     transform:

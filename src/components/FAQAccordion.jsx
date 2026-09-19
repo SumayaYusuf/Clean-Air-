@@ -49,7 +49,7 @@ const FAQAccordion = () => {
           className="accordion-item"
           style={{
             borderBottom:
-              index !== faqs.length - 1 ? '2px solid #EBF1F7' : 'none',
+              index !== faqs.length - 1 ? '2px solid #E3F5F7' : 'none',
           }}
         >
           <button
@@ -93,13 +93,13 @@ const FAQAccordion = () => {
           font-size: 18px;
           font-weight: 600;
           line-height: 22px;
-          color: #1A1B1E;
+          color: #0E5A66;
           text-align: left;
           transition: all 0.3s ease;
         }
           
         .accordion-question.active {
-          color: #364FC7;
+          color: #0E5A66;
         }
 
         .accordion-question span {
@@ -108,7 +108,7 @@ const FAQAccordion = () => {
 
         .accordion-icon {
           flex-shrink: 0;
-          color: #1A1B1E;
+          color: #0E5A66;
           transition: transform 0.3s ease;
         }
 

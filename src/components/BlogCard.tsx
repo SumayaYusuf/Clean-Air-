@@ -32,7 +32,7 @@ export default function BlogCard({
   const slug = createSlug(title);
 
   // Default author image placeholder
-  const defaultAuthorImage = `https://ui-avatars.com/api/?name=${encodeURIComponent(author)}&background=1a1b1e&color=cefe00&size=96`;
+  const defaultAuthorImage = `https://ui-avatars.com/api/?name=${encodeURIComponent(author)}&background=0E5A66&color=FFFFFF&size=96`;
 
   // Determine classes based on cardType
   const cardClass =

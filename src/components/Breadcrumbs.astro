@@ -14,7 +14,7 @@ const { data, hideHome = true } = Astro.props;
     hideHome && (
       <>
         <a href="/">Home</a>
-        <span style="color: #364FC7"> / </span>
+        <span style="color: #0E5A66"> / </span>
       </>
     )
   }
@@ -23,7 +23,7 @@ const { data, hideHome = true } = Astro.props;
     data.map((d, index) => (
       <>
         <a href={d.href}>{d.label}</a>
-        {index !== data.length - 1 && <span style="color: #364FC7"> / </span>}
+        {index !== data.length - 1 && <span style="color: #0E5A66"> / </span>}
       </>
     ))
   }

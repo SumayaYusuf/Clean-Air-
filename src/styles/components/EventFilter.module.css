@@ -59,14 +59,14 @@
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
-  color: #111827;
+  color: #0E5A66;
   margin-bottom: 4px;
 }
 
 .chevron {
   display: inline-flex;
   transition: transform 0.2s ease;
-  color: #6b7280;
+  color: #0E5A66;
 }
 
 .chevronOpen {
@@ -100,22 +100,22 @@
 }
 
 .checkboxText {
-  color: #4b5563;
+  color: #0E5A66;
 }
 
 .countBadge {
   margin-left: auto;
   font-size: 12px;
-  color: #4b5563;
-  background: #f3f4f6;
-  border: 1px solid #e5e7eb;
+  color: #0E5A66;
+  background: #E3F5F7;
+  border: 1px solid #9CCBD3;
   border-radius: 9999px;
   padding: 2px 8px;
 }
 
 /* Hover Effect — subtle border only */
 .checkboxLabel:hover .checkboxText {
-  color: #111827;
+  color: #0E5A66;
 }
 
 .filterContainer option {
@@ -146,14 +146,14 @@
   gap: 8px;
   padding: 6px 10px;
   border-radius: 9999px;
-  border: 1px solid #e5e7eb;
-  background: #f9fafb;
-  color: #111827;
+  border: 1px solid #9CCBD3;
+  background: #E3F5F7;
+  color: #0E5A66;
   cursor: pointer;
 }
 
 .chip:hover {
-  background: #f3f4f6;
+  background: #E3F5F7;
 }
 
 .chipDanger {
@@ -206,18 +206,18 @@
     align-items: center;
     gap: 8px;
     padding: 10px 16px;
-    background: #f9fafb;
+    background: #E3F5F7;
     border: 1px solid rgba(26, 27, 30, 0.12);
     border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
-    color: #111827;
+    color: #0E5A66;
     cursor: pointer;
     transition: all 0.2s ease;
   }
 
   .addFilterButton:hover {
-    background: #f3f4f6;
+    background: #E3F5F7;
     border-color: rgba(26, 27, 30, 0.2);
   }
 
@@ -230,7 +230,7 @@
   .totalCount {
     font-size: 14px;
     font-weight: 600;
-    color: #111827;
+    color: #0E5A66;
   }
 
   /* Sidebar - Hidden by default on mobile - Aligned at 24px */

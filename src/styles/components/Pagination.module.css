@@ -10,9 +10,9 @@
   width: 32px;
   height: 32px;
   border-radius: 4px;
-  border: 1px solid #dfe3e8;
+  border: 1px solid #E3F5F7;
   background-color: white;
-  color: #212b36;
+  color: #0E5A66;
   font-size: 14px;
   font-weight: 600;
   display: flex;
@@ -23,17 +23,17 @@
 }
 
 .pageButton:hover:not(.disabled):not(.active) {
-  border-color: #919eab;
+  border-color: #9CCBD3;
 }
 
 .pageButton.active {
-  color: #4200ff;
-  border-color: #4200ff;
+  color: #0E5A66;
+  border-color: #0E5A66;
 }
 
 .pageButton.disabled {
-  background-color: #919eab;
-  border-color: #919eab;
+  background-color: #9CCBD3;
+  border-color: #9CCBD3;
   cursor: not-allowed;
 }
 
@@ -41,20 +41,20 @@
 
 .chevron {
   font-size: 12px;
-  color: #c4cdd5;
+  color: #9CCBD3;
 }
 
 .disabled .chevron {
-  color: #c4cdd5;
+  color: #9CCBD3;
 }
 
 .ellipsis {
   width: 32px;
   height: 32px;
   border-radius: 4px;
-  border: 1px solid #dfe3e8;
+  border: 1px solid #E3F5F7;
   background-color: white;
-  color: #212b36;
+  color: #0E5A66;
   font-size: 14px;
   font-weight: 700;
   display: flex;

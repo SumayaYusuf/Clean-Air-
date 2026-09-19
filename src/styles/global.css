@@ -13,6 +13,22 @@
 /* Poppins Family */
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
+/* ── Clear Air Childcare palette ──────────────────────────────────────────
+   The only approved colours. Contrast notes (WCAG AA):
+     --cac-deep  on white / aqua .... 7.86 / 6.98  PASS normal text
+     white       on --cac-deep ...... 7.86         PASS normal text
+     white       on --cac-brand ..... 3.05         large text only
+     --cac-deep  on --cac-haze ...... 4.45         large text / non-text only
+   So: brand teal is for large graphics and accents, never small text;
+   haze teal is for borders and dividers, never a text background.        */
+:root {
+  --cac-brand: #1FA2B5; /* logo bubble; large graphics + accents only */
+  --cac-deep:  #0E5A66; /* text, headings, links, buttons, header/footer bg */
+  --cac-aqua:  #E3F5F7; /* light section backgrounds and cards */
+  --cac-haze:  #9CCBD3; /* borders, dividers, decorative shapes */
+  --cac-white: #FFFFFF;
+}
+
 body {
   font-family: "Roboto", sans-serif;
 }
@@ -48,7 +64,7 @@ body {
   text-decoration: none;
   font-size: 12px;
   line-height: 14px;
-  color: #364fc7;
+  color: #0E5A66;
 }
 
 a {
