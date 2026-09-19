@@ -3,31 +3,10 @@
 export const prerender = false;
 
 import '../../styles/global.css';
-import BlogHighlights from '@components/BlogHighlights.astro';
 import Breadcrumbs from '@components/Breadcrumbs.astro';
-import { fetchAllBlogs, getFeaturedPost } from '../../api';
-import BlogCard from '../../components/BlogCard';
-import BlogCategoryFilter from '../../components/BlogCategoryFilter.tsx';
 import Footer from '../../components/Footer.astro';
 import Header from '../../components/Header.astro';
 import BaseLayout from '../../layouts/Layout.astro';
-import type { Blog } from '../../types/blog';
-
-// Fetch blogs from API
-let apiBlogs: Blog[] = [];
-let featuredBlog: Blog | null = null;
-
-try {
-  const response = await fetchAllBlogs();
-  apiBlogs = response.data || [];
-  featuredBlog = getFeaturedPost(apiBlogs);
-} catch (error) {
-  console.error('Error fetching blogs:', error);
-  // Fallback to empty arrays if API fails
-  apiBlogs = [];
-  featuredBlog = null;
-}
-const latestBlogs: Blog[] = apiBlogs.slice(0, 3);
 ---
 
 <BaseLayout title="Blogs | Nepal Climate Hub">
@@ -40,33 +19,6 @@ const latestBlogs: Blog[] = apiBlogs.slice(0, 3);
 
         ]}
       />
-    </section>
-
-    <section class="blogs-section">
-      <div class="blogs-container">
-        <!-- Featured Post -->
-        <div class="featured-post">
-          <h2 class="section-title">Featured Post</h2>
-          {featuredBlog ? (
-            <div class="featured-card-wrapper">
-              <BlogCard
-                client:load
-                blog={featuredBlog}
-                cardType='featured'
-              />
-            </div>
-          ) : (
-            <p class="no-blogs">No featured blog available.</p>
-          )}
-        </div>
-
-        <!-- Latest Posts -->
-        <BlogHighlights title="Latest Posts" blogs={latestBlogs} />
-      </div>
-    </section>
-
-    <section class="category-section">
-      <BlogCategoryFilter client:load blogs={apiBlogs} />
     </section>
 
     <section class="footer-section">

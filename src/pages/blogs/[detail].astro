@@ -16,6 +16,15 @@ import Breadcrumbs from "@components/Breadcrumbs.astro";
 
 notFound;
 
+// Blog posts have been removed from the site. The route is kept so the path
+// still resolves, but it never serves a post. Delete the two lines below to
+// restore the original behaviour.
+// NB: this deliberately does not use `notFound()` above -- that helper throws
+// IncorrectStrategyForI18n unless `i18n.routing.strategy` is "manual", which
+// this project does not set.
+const BLOG_POSTS_DISABLED = true;
+if (BLOG_POSTS_DISABLED) return Astro.rewrite('/404');
+
 function stripHtml(html: string): string {
   return html
     .replace(/<[^>]*>/g, "")
