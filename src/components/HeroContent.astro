@@ -16,29 +16,35 @@ import '../styles/global.css';
   }
 
   .hero-content h1 {
+    /* well above the 24px bold minimum for text sitting on the overlay */
     font-size: 40px;
-    line-height: 48px;
-    color: white;
+    line-height: 1.35;
+    color: #FFFFFF;
     font-family: Roboto, Arial, Helvetica, sans-serif;
-    font-weight: bold;
+    font-weight: 700;
   }
 
+  /* Each sticker sizes to its own text; no fixed width. */
   .first-keyword,
   .second-keyword {
     display: inline-block;
-    padding: 0px 16px;
+    width: auto;
+    padding: 4px 16px;
+    border-radius: 4px;
   }
 
+  /* "Knowledge": white box, deep teal text -> 7.86:1 */
   .first-keyword {
-    color: white;
-    background-color: #0E5A66;
+    color: #0E5A66;
+    background-color: #FFFFFF;
     transform: rotate(-3deg);
     margin-bottom: 8px;
   }
 
+  /* "Action": brand teal box, white text -> 3.05:1, AA for large bold text */
   .second-keyword {
-    background-color: #E3F5F7;
-    color: #0E5A66;
+    background-color: #1FA2B5;
+    color: #FFFFFF;
     transform: rotate(6deg);
   }
 

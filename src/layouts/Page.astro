@@ -8,6 +8,8 @@ import Footer from '@components/Footer.astro';
 import Header from '@components/Header.astro';
 import HeroContent from '@components/HeroContent.astro';
 import Testimonials from '@components/Testimonials.astro';
+import { Picture } from 'astro:assets';
+import heroPhoto from '../assets/brand/hero-photo.jpg';
 import '../styles/global.css';
 
 interface Props {
@@ -25,8 +27,23 @@ const { title } = Astro.props;
 <BaseLayout title={title}>
   <main class="main-container">
     <section class="hero-section">
-      <Header logoColor="white" />
-      <HeroContent />
+      <Picture
+        src={heroPhoto}
+        formats={['webp']}
+        fallbackFormat="jpg"
+        widths={[800, 1200]}
+        sizes="100vw"
+        alt=""
+        aria-hidden="true"
+        loading="eager"
+        fetchpriority="high"
+        class="hero-photo"
+      />
+      <div class="hero-overlay"></div>
+      <div class="hero-inner">
+        <Header logoColor="white" />
+        <HeroContent />
+      </div>
     </section>
 
     <section class="cta-section">
@@ -77,10 +94,48 @@ const { title } = Astro.props;
   }
 
   .hero-section {
-    height: 488px;
-    background-image: url("../assets/homepage-hero-desktop.jpg");
-    background-position: center;
-    background-size: cover;
+    position: relative;
+    width: 100%;
+    min-height: 640px;
+    display: flex;
+    flex-direction: column;
+    /* shows through while the photo loads */
+    background-color: #0E5A66;
+    overflow: hidden;
+  }
+
+  /* z-index 0: the photo fills the section */
+  .hero-section :global(.hero-photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 55%;
+    z-index: 0;
+  }
+
+  /* z-index 1: teal gradient wash over the photo */
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to right,
+      rgba(14, 90, 102, 0.9) 0%,
+      rgba(14, 90, 102, 0.62) 55%,
+      rgba(14, 90, 102, 0.3) 100%
+    );
+  }
+
+  /* z-index 2: every piece of hero content sits above the overlay */
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
   }
 
   .fact-section {
@@ -108,7 +163,19 @@ const { title } = Astro.props;
     }
 
     .hero-section {
-      background-position: left;
+      min-height: max(70vh, 420px);
+    }
+
+    .hero-section :global(.hero-photo) {
+      object-position: 60% 50%;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(
+        to bottom,
+        rgba(14, 90, 102, 0.85) 0%,
+        rgba(14, 90, 102, 0.55) 100%
+      );
     }
   }
 </style>

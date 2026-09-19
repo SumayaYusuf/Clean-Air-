@@ -1,8 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
 const { logoColor } = Astro.props;
-import HomeLogo from "../assets/logo/mainLogo.svg";
-import mainLogo from "../assets/logo/secondaryLogo.svg";
+// Only the icon has been supplied so far. The official light/dark lockups
+// (icon + wordmark) still need to replace this icon + text pairing.
+import brandIcon from "../assets/brand/clear-air-childcare-icon.svg";
 export interface Props {
   logoColor: string;
 }
@@ -12,19 +13,8 @@ export interface Props {
 <header class="section-container">
   <div class="logo-wrapper">
     <a class="logo" style={`color: ${logoColor};`} href="/">
-      <img
-        src={mainLogo.src}
-        alt="Clear Air Childcare Logo"
-        class="logo-image"
-        id="logoOther"
-        style="display: none;"
-      />
-      <img
-        src={HomeLogo.src}
-        alt="Clear Air Childcare Logo"
-        class="logo-image"
-        id="logoHome"
-      />
+      <img src={brandIcon.src} alt="" aria-hidden="true" class="logo-icon" />
+      <span class="logo-wordmark">Clear Air Childcare</span>
     </a>
   </div>
 
@@ -110,13 +100,6 @@ export interface Props {
     nav?.classList.remove("active");
   });
 
-  // Script to toggle logos based on page
-  const logoHome = document.getElementById("logoHome") as HTMLImageElement;
-  const logoOther = document.getElementById("logoOther") as HTMLImageElement;
-  if (window.location.pathname !== "/" && logoHome && logoOther) {
-    logoHome.style.display = "none";
-    logoOther.style.display = "block";
-  }
 </script>
 
 <!-- CSS styles for header component -->
@@ -128,7 +111,7 @@ export interface Props {
     align-items: center;
     margin: 18px 24px;
     padding-bottom: 8px;
-    border-bottom: 1px solid #9CCBD3;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.5);
     color: #0E5A66;
   }
 
@@ -235,6 +218,20 @@ export interface Props {
     cursor: pointer;
   }
 
+  /* Visible focus ring, legible on both the photo and white pills */
+  header a:focus-visible,
+  header button:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 2px;
+    border-radius: 4px;
+    box-shadow: 0 0 0 6px rgba(14, 90, 102, 0.85);
+  }
+
+  .main-menu li.menu-heading > a:focus-visible {
+    outline-color: #0E5A66;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.9);
+  }
+
   .dropdown-icon {
     display: none;
   }
@@ -252,15 +249,33 @@ export interface Props {
   }
 
   .logo-wrapper {
-    width: 140px;
     height: auto;
     margin-bottom: 8px;
   }
 
-  .logo-image {
-    width: 100%;
-    height: 100%;
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px; /* clear space around the icon */
+    padding: 4px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 40px;
+    min-width: 32px; /* never render the mark smaller than this */
+    height: auto;
     object-fit: contain;
+    flex: none;
+  }
+
+  .logo-wordmark {
+    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    color: currentColor;
+    white-space: nowrap;
   }
 
   /* media queries for desktop */
@@ -300,30 +315,29 @@ export interface Props {
       gap: 8px;
     }
 
-    /* refers to connect, learn, contribute, about menu items */
+    /* Nav pills: white box, deep teal label -> 7.86:1 */
     .main-menu li.menu-heading {
-      background-color: #E3F5F7;
+      background-color: #FFFFFF;
       border-radius: 20px;
       position: relative; /* to position submenu */
       transition: all 0.3s ease;
     }
 
-    .main-menu li.menu-heading:hover {
-      background-color: #0E5A66;
+    .main-menu li.menu-heading > a {
+      color: #0E5A66;
+    }
+
+    /* Hover: aqua tint, label stays deep teal -> 6.98:1 */
+    .main-menu li.menu-heading:hover,
+    .main-menu li.menu-heading:focus-within {
+      background-color: #E3F5F7;
       transform: translateY(-2px);
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     }
 
-    /* Keep consistent background when submenu is active */
-    .main-menu li.menu-heading:hover,
-    .main-menu li.menu-heading:focus-within {
-      background-color: #0E5A66;
-    }
-
-    /* Keep text white when hovering over menu heading OR when submenu is active */
     .main-menu li.menu-heading:hover > a,
     .main-menu li.menu-heading:focus-within > a {
-      color: white;
+      color: #0E5A66;
     }
 
     nav .menu-heading a {
@@ -480,15 +494,16 @@ export interface Props {
     }
 
     .logo-wrapper {
-      width: 200px;
       height: auto;
       margin-bottom: 8px;
     }
 
-    .logo-image {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
+    .logo-icon {
+      width: 52px;
+    }
+
+    .logo-wordmark {
+      font-size: 22px;
     }
   }
   @media screen and (max-width: 768px) {
