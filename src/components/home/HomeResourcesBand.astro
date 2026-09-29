@@ -1,0 +1,86 @@
+---
+import PleatEdge from "../PleatEdge.astro";
+---
+
+<section class="band" aria-labelledby="band-heading">
+  <PleatEdge />
+  <div class="band__body">
+    <div class="cac-container band__inner">
+      <h2 class="cac-h2 band__title" id="band-heading">Find the right resource, fast</h2>
+      <p class="band__copy">
+        Browse vetted resources on funding, monitors, and filtration — or ask our assistant to point
+        you to exactly what you need.
+      </p>
+      <a class="band__button" href="/resources">Explore resources</a>
+      <!-- TODO: AI resource assistant widget embeds on the Resources page -->
+    </div>
+  </div>
+</section>
+
+<style>
+  .band {
+    margin-top: clamp(8px, 2vw, 24px);
+  }
+
+  .band__body {
+    background: var(--cac-deep);
+    padding-block: clamp(56px, 7vw, 88px);
+  }
+
+  /* Closes into the footer (same deep teal), so a haze rule marks the join. */
+  .band__inner {
+    display: grid;
+    justify-items: start;
+    gap: 20px;
+  }
+
+  .band__inner::after {
+    content: "";
+    justify-self: stretch;
+    height: 1px;
+    margin-top: clamp(32px, 5vw, 56px);
+    background: rgba(156, 203, 211, 0.4);
+  }
+
+  /* 0,2,0 beats the shared .cac-h2 colour without !important */
+  .band .band__title {
+    color: var(--cac-white);
+  }
+
+  .band__copy {
+    max-width: 56ch;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--cac-white);
+  }
+
+  .band__button {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    margin-top: 8px;
+    padding: 0 24px;
+    border-radius: 10px;
+    background: var(--cac-white);
+    color: var(--cac-deep);
+    font-size: var(--step-0);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .band__button:hover {
+    background: var(--cac-aqua);
+  }
+
+  .band .band__button:focus-visible {
+    outline: 2px solid var(--cac-white);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .band__button {
+      transition: none;
+    }
+  }
+</style>

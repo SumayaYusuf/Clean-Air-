@@ -1,0 +1,23 @@
+---
+/**
+ * The pleated edge: folds of HEPA filter media, the one signature element.
+ * Draw it once per page. It sits flush on top of a surface of the same colour.
+ */
+export interface Props {
+  color?: string;
+}
+const { color = "#0E5A66" } = Astro.props;
+const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='12' viewBox='0 0 24 12'><path d='M0 12 12 1 24 12Z' fill='${color}'/></svg>`;
+const bg = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+---
+
+<div class="pleat" aria-hidden="true" style={`background-image:${bg}`}></div>
+
+<style>
+  .pleat {
+    height: 12px;
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    background-size: 24px 12px;
+  }
+</style>
