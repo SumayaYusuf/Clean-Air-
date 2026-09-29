@@ -330,8 +330,15 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
       box-shadow 200ms ease;
   }
 
-  /* Other pages sit on white, so the bar is opaque from the start. */
+  /* Other pages sit on white, so the bar is opaque from the start. Those pages
+     wrap the header in a padded section; leaving the placeholder static lets
+     the bar resolve against the page instead and run edge to edge. */
+  .cac-header--solid {
+    position: static;
+  }
+
   .cac-header--solid .cac-shell {
+    z-index: 50;
     background-color: var(--ink);
   }
 
