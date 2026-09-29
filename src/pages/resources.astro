@@ -1,82 +1,110 @@
 ---
 import '../styles/global.css';
-import { fetchAllResources } from '../api';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import ResourceFilter from '../components/ResourceFilter';
-import CardFilterSection from '../layouts/CardFilterSection.astro';
+import ResourceAssistant from '../components/resources/ResourceAssistant.astro';
+import ResourceDirectory from '../components/resources/ResourceDirectory.astro';
 import BaseLayout from '../layouts/Layout.astro';
 
-// Fetch resources from API
-let apiResources: any[] = [];
-
-try {
-  const response = await fetchAllResources();
-  apiResources = response.data || [];
-} catch (error) {
-  console.error('Error fetching resources:', error);
-  // Fallback to empty array if API fails
-  apiResources = [];
-}
-
-// Transform API data to match the expected Resource interface
-const resources = apiResources.map((resource) => ({
-  id: Number.parseInt(resource.id, 10),
-  title: resource.title,
-  description: resource.overview,
-  href: resource.link,
-  type: resource.type,
-  level: resource.level,
-  bannerImageUrl: resource.bannerImageUrl,
-}));
+const sub = 'Trusted guidance, funding, and tools to help you prepare your facility for wildfire smoke.';
 ---
 
-<BaseLayout title="Clear Air Childcare">
-  <main class="main-container">
-    <section class="header-section">
-      <Header logoColor="#0E5A66" />
-      <div class="mini-nav">
-        <a href="/">Home</a>
-      </div>
-    </section>
+<BaseLayout title="Resources | Clear Air Childcare" description={sub}>
+  <div class="main-container">
+    <Header />
 
-    <div class="resource-wrapper">
-      <section class="filter-section">
-        <CardFilterSection heading="Climate Resources" type="resource" filter={false} />
+    <main>
+      <!-- Leads with the assistant, then the directory: this is the page providers land on mid-smoke-event. -->
+      <section class="cac-section cac-section--aqua page-head" aria-labelledby="resources-heading">
+        <div class="cac-container">
+          <h1 class="page-head__title" id="resources-heading">Resources</h1>
+          <p class="cac-intro">{sub}</p>
+          <ResourceAssistant />
+        </div>
       </section>
 
-      <section class="resource-cards-section">
-        <ResourceFilter client:load resources={resources} />
+      <ResourceDirectory />
+
+      <section class="cac-section cac-section--aqua" aria-labelledby="cantfind-heading">
+        <div class="cac-container cantfind">
+          <div>
+            <h2 class="cac-h2" id="cantfind-heading">Can't find it?</h2>
+            <p class="cantfind__line">Looking for something we don't list yet? Tell us what you need.</p>
+          </div>
+          <!-- TODO: point at the contact route once it exists -->
+          <a class="cantfind__button" href="#">Contact us</a>
+        </div>
       </section>
-    </div>
+    </main>
 
     <section class="footer-section">
       <Footer />
     </section>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>
-  section {
-    padding: 0px 48px;
+  .page-head {
+    padding-top: clamp(40px, 5vw, 64px);
   }
 
-  .resource-wrapper {
-    background-color: #ffffff;
+  .page-head__title {
+    font-size: var(--step-4);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--cac-deep);
   }
 
+  .cantfind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+  }
+
+  .cantfind__line {
+    margin-top: 10px;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--cac-slate);
+  }
+
+  .cantfind__button {
+    display: inline-flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 10px;
+    background: var(--cac-deep);
+    color: var(--cac-white);
+    font-size: var(--step-0);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .cantfind__button:hover {
+    background: var(--cac-ink);
+  }
+
+  /* The footer component is unchanged; this is its page wrapper. */
   .footer-section {
+    padding: 0 48px;
     background-color: #0E5A66;
     color: white;
   }
 
   @media screen and (max-width: 768px) {
-    section {
-      padding: 0px;
-    }
-
-    .resource-cards-section {
+    .footer-section {
       padding: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cantfind__button {
+      transition: none;
     }
   }
 </style>
