@@ -1,0 +1,76 @@
+---
+// Who: themes from the paper. Wording is verbatim.
+const groups = [
+  { title: "Infants and toddlers", detail: "They breathe faster and their lungs are still developing." },
+  {
+    title: "Children with asthma or breathing conditions",
+    detail: "Smoke can worsen symptoms that are already present.",
+  },
+  {
+    title: "Under-resourced neighborhoods",
+    detail: "Providers in historically redlined areas often have the least support to respond.",
+  },
+];
+---
+
+<section class="cac-section" aria-labelledby="who-heading">
+  <div class="cac-container who">
+    <div class="who__head">
+      <h2 class="cac-h2" id="who-heading">Who is most affected</h2>
+      <p class="cac-intro">
+        Wildfire smoke doesn't affect every child — or every childcare setting — equally.
+      </p>
+    </div>
+
+    <ul class="who__list" role="list">
+      {
+        groups.map((g) => (
+          <li class="who__item">
+            <h3 class="who__title">{g.title}</h3>
+            <p class="who__detail">{g.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .who {
+    display: grid;
+    gap: 32px;
+  }
+
+  .who__list {
+    list-style: none;
+    border-top: 1px solid var(--cac-haze);
+  }
+
+  .who__item {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--cac-haze);
+  }
+
+  .who__title {
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--cac-deep);
+  }
+
+  .who__detail {
+    margin-top: 6px;
+    max-width: 52ch;
+    font-size: var(--step-0);
+    line-height: 1.55;
+    color: var(--cac-slate);
+  }
+
+  @media screen and (min-width: 900px) {
+    .who {
+      grid-template-columns: 5fr 7fr;
+      gap: 48px;
+      align-items: start;
+    }
+  }
+</style>

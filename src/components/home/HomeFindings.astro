@@ -1,0 +1,75 @@
+---
+// Proof: three findings from the paper. Wording is verbatim; do not alter.
+const findings = [
+  {
+    title: "Over 1 in 5 providers still rely on word of mouth for smoke alerts",
+    detail: "Most prefer tech-based alerts, but interpersonal networks remain common.",
+  },
+  {
+    title: "Real-time indoor air quality data is providers' most urgent need",
+    detail: "Few facilities have their own monitors — only about 30% have an indoor monitor.",
+  },
+  {
+    title: "Providers in historically redlined areas rely more on informal networks",
+    detail: "Those in former HOLC C/D zones also more often seek funding for facility upgrades.",
+  },
+];
+---
+
+<section class="cac-section cac-section--aqua" aria-labelledby="findings-heading">
+  <div class="cac-container">
+    <h2 class="cac-h2" id="findings-heading">What our research found</h2>
+
+    <ul class="findings" role="list">
+      {
+        findings.map((f) => (
+          <li class="finding">
+            <h3 class="finding__title">{f.title}</h3>
+            <p class="finding__detail">{f.detail}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- TODO: point at the Research page once it exists -->
+    <a class="cac-textlink" href="#research">Read the full research →</a>
+  </div>
+</section>
+
+<style>
+  .findings {
+    display: grid;
+    gap: 36px;
+    margin-top: 40px;
+    list-style: none;
+  }
+
+  /* A brand-teal rule reads like a reading on a panel; no card, no shadow. */
+  .finding {
+    padding-top: 20px;
+    border-top: 4px solid var(--cac-brand);
+  }
+
+  .finding__title {
+    max-width: 24ch;
+    font-size: var(--step-2);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--cac-deep);
+  }
+
+  .finding__detail {
+    margin-top: 12px;
+    max-width: 40ch;
+    font-size: var(--step-0);
+    line-height: 1.55;
+    color: var(--cac-slate);
+  }
+
+  @media screen and (min-width: 900px) {
+    .findings {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+    }
+  }
+</style>
