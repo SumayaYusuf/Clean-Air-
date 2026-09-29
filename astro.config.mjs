@@ -5,6 +5,13 @@ import icon from 'astro-icon';
 import { defineConfig, envField } from 'astro/config';
 import net0Integration from './toolbar/integration.ts';
 import cloudflare from '@astrojs/cloudflare';
+import path from 'node:path';
+
+const projectRoot = path.resolve(fileURLToPath(new URL('.', import.meta.url))).toLowerCase();
+const isInsideProject = (p) => {
+  const abs = path.resolve(p).toLowerCase();
+  return abs === projectRoot || abs.startsWith(projectRoot + path.sep);
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -51,6 +58,14 @@ export default defineConfig({
     },
   }),
   vite: {
+    server: {
+      watch: {
+        // Dev only. On Windows the watcher has repeatedly wandered up to the
+        // drive root and died on locked system files (EBUSY on
+        // C:\DumpStack.log.tmp, C:\hiberfil.sys). Never watch outside the project.
+        ignored: [(p) => !isInsideProject(p)],
+      },
+    },
     resolve: {
       // Resolved from this file rather than written as '/src/...'. A leading
       // slash is an absolute path, so on Windows those aliases pointed at
