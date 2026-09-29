@@ -22,7 +22,8 @@ import '../styles/global.css';
      120px clears the 72px header laid over the top of the hero. */
   .hero-content {
     padding-top: 120px;
-    padding-bottom: 56px;
+    /* The hero raises this so the headline clears its bottom fade. */
+    padding-bottom: var(--hero-pad-bottom, 56px);
   }
 
   .hero-content h1 {

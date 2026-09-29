@@ -1,0 +1,231 @@
+---
+import { Picture } from 'astro:assets';
+import heroPhoto from '../../../brand/hero-photo.jpg';
+import HeroContent from '../HeroContent.astro';
+
+export interface Props {
+  /**
+   * How the photo meets the white section below. Switch in Page.astro.
+   *   "fade"     A (default): feathered white gradient, no visible edge
+   *   "wave"     B: organic SVG wave filled white
+   *   "none"     C: photo runs full-bleed; a solid white panel sits on it
+   *   "diagonal" D: one angled white shape
+   */
+  edge?: 'fade' | 'wave' | 'none' | 'diagonal';
+}
+
+const { edge = 'fade' } = Astro.props;
+---
+
+<!-- Layers, bottom to top: z0 photo, z1 overlays, z2 particles, z3 bottom edge,
+     z4 headline. The header is rendered before <main> and floats above all of it. -->
+<section class={`hero hero--${edge}`} data-hero>
+  <Picture
+    src={heroPhoto}
+    formats={['webp']}
+    fallbackFormat="jpg"
+    widths={[800, 1200, 1600, 2400]}
+    sizes="100vw"
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class="hero__photo"
+  />
+  <div class="hero__overlay" aria-hidden="true"></div>
+  <div class="hero__topfade" aria-hidden="true"></div>
+  <canvas class="hero__particles" aria-hidden="true" data-hero-particles></canvas>
+
+  {edge === 'fade' && <div class="hero__edge hero__edge--fade" aria-hidden="true"></div>}
+  {
+    edge === 'wave' && (
+      <svg class="hero__edge hero__edge--wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 48C180 18 360 10 540 28s360 50 540 40 270-38 360-40V80H0Z" fill="#FFFFFF" />
+      </svg>
+    )
+  }
+  {
+    edge === 'diagonal' && (
+      <svg class="hero__edge hero__edge--diagonal" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80 1440 0V80Z" fill="#FFFFFF" />
+      </svg>
+    )
+  }
+  {
+    edge === 'none' && (
+      <div class="hero__edge hero__edge--panel" aria-hidden="true">
+        <div class="hero__panel" />
+      </div>
+    )
+  }
+
+  <div class="hero__inner" data-hero-text>
+    <HeroContent />
+  </div>
+</section>
+
+<script>
+  import { startHeroParticles } from '../../scripts/hero-particles';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-hero-particles]');
+  const text = document.querySelector<HTMLElement>('[data-hero-text] h1');
+  // Start after first paint so the photo and headline are never held up.
+  if (hero && canvas) {
+    const go = () => startHeroParticles(canvas, hero, text);
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 });
+    else setTimeout(go, 200);
+  }
+</script>
+
+<style>
+  /* Sized by its content, not the viewport. The header is laid over the top
+     72px, so the hero height includes it. */
+  .hero {
+    /* Height of the bottom edge, and the clearance the headline keeps above it
+       so no text ever sits over the lightening fade. */
+    --edge-h: 160px;
+    --edge-clear: calc(var(--edge-h) + 24px);
+
+    position: relative;
+    width: 100%;
+    min-height: 440px;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    /* ink teal shows through while the photo loads */
+    background-color: #0B3B43;
+    overflow: hidden;
+  }
+
+  .hero--wave,
+  .hero--diagonal {
+    --edge-h: 80px;
+  }
+
+  .hero--none {
+    --edge-h: 32px;
+  }
+
+  /* z0: the photo fills the section */
+  .hero :global(.hero__photo) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 40%;
+    z-index: 0;
+  }
+
+  /* z1: ink teal wash, darkest behind the headline on the left */
+  .hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      90deg,
+      rgba(11, 59, 67, 0.92),
+      rgba(11, 59, 67, 0.66) 55%,
+      rgba(11, 59, 67, 0.42)
+    );
+  }
+
+  /* z1: top fade so the transparent header stays legible */
+  .hero__topfade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(11, 59, 67, 0.55), rgba(11, 59, 67, 0) 45%);
+  }
+
+  /* z2: particles, confined to the hero by its overflow: hidden */
+  .hero__particles {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* z3: bottom edge, above overlay and particles so it reaches pure white */
+  .hero__edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+    width: 100%;
+    height: var(--edge-h);
+    pointer-events: none;
+  }
+
+  /* A: ends on exactly #FFFFFF, the next section's background, so no seam */
+  .hero__edge--fade {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #ffffff 100%);
+  }
+
+  .hero__edge--wave,
+  .hero__edge--diagonal {
+    display: block;
+  }
+
+  /* C: a white panel with rounded top corners, in the page container, that the
+     section below appears to continue from */
+  .hero__edge--panel {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .hero__panel {
+    height: 100%;
+    border-radius: 24px 24px 0 0;
+    background: #ffffff;
+  }
+
+  /* z4: headline */
+  .hero__inner {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    --hero-pad-bottom: var(--edge-clear);
+  }
+
+  @media screen and (min-width: 768px) {
+    .hero__inner,
+    .hero__edge--panel {
+      padding: 0 48px;
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    .hero {
+      --edge-h: 100px;
+      min-height: 380px;
+    }
+
+    .hero--wave,
+    .hero--diagonal {
+      --edge-h: 48px;
+    }
+
+    .hero--none {
+      --edge-h: 24px;
+    }
+
+    /* Text runs the full width on mobile, so the wash turns vertical. */
+    .hero__overlay {
+      background: linear-gradient(180deg, rgba(11, 59, 67, 0.9), rgba(11, 59, 67, 0.5));
+    }
+  }
+</style>
