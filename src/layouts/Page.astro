@@ -9,7 +9,7 @@ import Header from '@components/Header.astro';
 import HeroContent from '@components/HeroContent.astro';
 import Testimonials from '@components/Testimonials.astro';
 import { Picture } from 'astro:assets';
-import heroPhoto from '../assets/brand/hero-photo.jpg';
+import heroPhoto from '../../brand/hero-photo.jpg';
 import '../styles/global.css';
 
 interface Props {
@@ -31,16 +31,16 @@ const { title } = Astro.props;
         src={heroPhoto}
         formats={['webp']}
         fallbackFormat="jpg"
-        widths={[800, 1200]}
+        widths={[800, 1200, 1600, 2400]}
         sizes="100vw"
         alt=""
-        aria-hidden="true"
         loading="eager"
         fetchpriority="high"
+        decoding="async"
         class="hero-photo"
       />
-      <div class="hero-fade"></div>
       <div class="hero-overlay"></div>
+      <div class="hero-fade"></div>
       <Header variant="overlay" />
       <div class="hero-inner">
         <HeroContent />
@@ -94,17 +94,20 @@ const { title } = Astro.props;
     padding: 0px 48px;
   }
 
+  /* Sized by its content, not the viewport. The header is laid over the top
+     72px, so the hero height includes it. */
   .hero-section {
     position: relative;
     width: 100%;
-    /* sized by its content, not the viewport */
-    min-height: 420px;
+    min-height: 440px;
+    /* the generic 48px section padding would offset the headline from the
+       logo; .hero-inner supplies the gutters instead */
+    padding: 0;
     display: flex;
     flex-direction: column;
-    /* content starts at the top, not vertically centred */
     justify-content: flex-start;
-    /* shows through while the photo loads */
-    background-color: #0E5A66;
+    /* ink teal shows through while the photo loads */
+    background-color: #0B3B43;
     overflow: hidden;
   }
 
@@ -119,28 +122,28 @@ const { title } = Astro.props;
     z-index: 0;
   }
 
-  /* z-index 1: top-down fade so the frosted header stays legible */
-  .hero-fade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      to bottom,
-      rgba(14, 90, 102, 0.55),
-      rgba(14, 90, 102, 0) 45%
-    );
-  }
-
-  /* z-index 1: teal gradient wash over the photo */
+  /* z-index 1: ink teal wash, darkest behind the headline on the left */
   .hero-overlay {
     position: absolute;
     inset: 0;
     z-index: 1;
     background: linear-gradient(
-      to right,
-      rgba(14, 90, 102, 0.9) 0%,
-      rgba(14, 90, 102, 0.62) 55%,
-      rgba(14, 90, 102, 0.45) 100%
+      90deg,
+      rgba(11, 59, 67, 0.92),
+      rgba(11, 59, 67, 0.66) 55%,
+      rgba(11, 59, 67, 0.42)
+    );
+  }
+
+  /* z-index 1: top fade so the transparent header stays legible */
+  .hero-fade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      rgba(11, 59, 67, 0.55),
+      rgba(11, 59, 67, 0) 45%
     );
   }
 
@@ -193,18 +196,12 @@ const { title } = Astro.props;
       min-height: 380px;
     }
 
-    .hero-section :global(.hero-photo) {
-      object-position: 60% 50%;
-    }
-
-    /* Measured against the real photo: 0.85 -> 0.55 left white text at
-       2.85:1, under the 3:1 AA floor for large bold text. Lifting the
-       bottom stop to 0.65 brings the worst case to 3.50:1. */
+    /* Text runs the full width on mobile, so the wash turns vertical. */
     .hero-overlay {
       background: linear-gradient(
-        to bottom,
-        rgba(14, 90, 102, 0.85) 0%,
-        rgba(14, 90, 102, 0.65) 100%
+        180deg,
+        rgba(11, 59, 67, 0.9),
+        rgba(11, 59, 67, 0.5)
       );
     }
   }

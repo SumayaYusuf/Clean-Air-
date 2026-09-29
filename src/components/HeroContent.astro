@@ -18,17 +18,11 @@ import '../styles/global.css';
 
 <style>
   /* Sits inside .hero-inner, which supplies the shared 1280px container and
-     its gutters, so the headline aligns with the logo's left edge. */
-  /* Clears the absolutely-positioned frosted header bar above. */
+     its gutters, so the headline aligns with the logo's left edge.
+     120px clears the 72px header laid over the top of the hero. */
   .hero-content {
-    padding-top: 108px;
+    padding-top: 120px;
     padding-bottom: 56px;
-  }
-
-  @media screen and (min-width: 768px) {
-    .hero-content {
-      padding-top: 120px;
-    }
   }
 
   .hero-content h1 {
@@ -36,7 +30,7 @@ import '../styles/global.css';
     line-height: 1.15;
     letter-spacing: -0.01em;
     color: #FFFFFF;
-    font-family: Roboto, Arial, Helvetica, sans-serif;
+    font-family: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     font-weight: 700;
     margin: 0;
   }
@@ -51,6 +45,7 @@ import '../styles/global.css';
     align-items: center;
     gap: 0.22em;
     flex-wrap: nowrap;
+    white-space: nowrap;
     margin: 0.35em 0;
   }
 
