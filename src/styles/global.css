@@ -68,6 +68,15 @@ textarea {
   background: var(--cac-aqua);
 }
 
+/* For a section that continues straight on from the one above it */
+.cac-section--tight-top {
+  padding-top: clamp(40px, 5vw, 56px);
+}
+
+.cac-section--tight-bottom {
+  padding-bottom: clamp(40px, 5vw, 56px);
+}
+
 .cac-h2 {
   font-size: var(--step-3);
   font-weight: 700;

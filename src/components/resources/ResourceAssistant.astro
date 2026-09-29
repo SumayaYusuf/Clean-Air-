@@ -92,6 +92,8 @@ import PleatEdge from "../PleatEdge.astro";
     font-size: var(--step-0);
     font-weight: 600;
     cursor: not-allowed;
+    /* reads as unavailable; disabled controls are exempt from contrast minimums */
+    opacity: 0.6;
   }
 
   .assistant__status {
