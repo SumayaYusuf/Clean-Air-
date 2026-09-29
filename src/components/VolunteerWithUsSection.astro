@@ -195,7 +195,7 @@ import { API_BASE_URL } from 'astro:env/client';
   }
 
   .newsletter-intro {
-    font-family: Roboto, sans-serif;
+    font-family: var(--font-sans, "Outfit", system-ui, sans-serif);
     font-size: clamp(15px, 1.6vw, 16px);
     line-height: clamp(22px, 2vw, 24px);
     color: #0E5A66;
@@ -203,7 +203,7 @@ import { API_BASE_URL } from 'astro:env/client';
   }
 
   .newsletter-heading {
-    font-family: Roboto, sans-serif;
+    font-family: var(--font-sans, "Outfit", system-ui, sans-serif);
     font-size: clamp(16px, 1.8vw, 18px);
     font-weight: 700;
     line-height: 24px;
@@ -223,7 +223,7 @@ import { API_BASE_URL } from 'astro:env/client';
     min-width: 160px;
     padding: 10px 14px;
     font-size: 15px;
-    font-family: Roboto, sans-serif;
+    font-family: var(--font-sans, "Outfit", system-ui, sans-serif);
     color: #0E5A66;
     background-color: #ffffff;
     border: 1px solid #d4d4d8;
@@ -244,7 +244,7 @@ import { API_BASE_URL } from 'astro:env/client';
     padding: 10px 22px;
     font-size: 15px;
     font-weight: 600;
-    font-family: Roboto, sans-serif;
+    font-family: var(--font-sans, "Outfit", system-ui, sans-serif);
     color: #ffffff;
     background-color: #0E5A66;
     border: none;
@@ -261,7 +261,7 @@ import { API_BASE_URL } from 'astro:env/client';
   .newsletter-message {
     margin: 12px 0 0 0;
     font-size: 14px;
-    font-family: Roboto, sans-serif;
+    font-family: var(--font-sans, "Outfit", system-ui, sans-serif);
   }
 
   .newsletter-message--success {

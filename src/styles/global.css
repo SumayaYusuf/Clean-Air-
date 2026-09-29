@@ -1,17 +1,6 @@
-/* Roboto Family */
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
-
-/* Zilla Slab Family */
+/* Zilla Slab: the serif used for section headings. Outfit (sans, for
+   everything else) is loaded from the <head> in layouts/Layout.astro. */
 @import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap");
-
-/* DM Sans and Vollkorn Families */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Vollkorn:ital,wght@0,400..900;1,400..900&display=swap");
-
-/* Playfair Display Family */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Vollkorn:ital,wght@0,400..900;1,400..900&display=swap");
-
-/* Poppins Family */
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 
 /* ── Clear Air Childcare palette ──────────────────────────────────────────
    The only approved colours. Contrast notes (WCAG AA):
@@ -27,10 +16,21 @@
   --cac-aqua:  #E3F5F7; /* light section backgrounds and cards */
   --cac-haze:  #9CCBD3; /* borders, dividers, decorative shapes */
   --cac-white: #FFFFFF;
+
+  --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 body {
-  font-family: "Roboto", sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Form controls don't inherit the page font by default. Family only, so
+   existing button and input sizes are left alone. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 *,
