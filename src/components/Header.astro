@@ -26,7 +26,7 @@ const menu = [
     label: "Connect",
     items: [
       { href: "/organizations", title: "Organizations", desc: "Groups working on air quality" },
-      { href: "/climate-champions", title: "Climate Champions", desc: "People leading the way" },
+      { href: "/climate-champions", title: "Climate Champions", desc: "Profiles of people doing this work" },
       { href: "/events", title: "Events", desc: "Trainings and gatherings" },
       { href: "/opportunities", title: "Opportunities", desc: "Funding and openings" },
     ],
@@ -47,7 +47,7 @@ const menu = [
     items: [
       { href: "/volunteer", title: "Volunteer", desc: "Give your time" },
       { href: "/contribute", title: "Contribute", desc: "Share a resource or event" },
-      { href: "/donate", title: "Donate", desc: "Support the work" },
+      { href: "/donate", title: "Donate", desc: "Give money to support this project" },
     ],
   },
 ];
@@ -192,7 +192,9 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
       }
     </section>
   </nav>
-  <a class="cac-panel__cta" href="/resources">Get resources</a>
+  <div class="cac-panel__foot">
+    <a class="cac-panel__cta" href="/resources">Get resources</a>
+  </div>
 </div>
 
 <script>
@@ -547,6 +549,7 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
     display: block;
     margin-top: 2px;
     color: #5b6a6d;
+    font-family: var(--font-brand);
     font-size: 13px;
     line-height: 1.35;
   }
@@ -648,7 +651,7 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
     z-index: 60;
     display: flex;
     flex-direction: column;
-    padding: 0 24px 32px;
+    padding: 0 24px;
     background: var(--ink);
     overflow-y: auto;
   }
@@ -689,14 +692,13 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
     border-bottom: 1px solid rgba(156, 203, 211, 0.35);
   }
 
+  /* Sentence case, quieter than the links beneath it (haze on ink: 6.9:1). */
   .cac-panel__grouptitle {
-    margin: 10px 0 2px;
+    margin: 12px 0 0;
     color: var(--haze);
     font-family: var(--font-brand);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: 500;
   }
 
   .cac-panel__link {
@@ -718,14 +720,22 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
     text-decoration-color: var(--brand);
   }
 
+  /* Pinned to the bottom of the panel so the one action is always in reach. */
+  .cac-panel__foot {
+    position: sticky;
+    bottom: 0;
+    flex: none;
+    margin-top: auto;
+    padding: 16px 0 24px;
+    background: var(--ink);
+  }
+
   .cac-panel__cta {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: none;
     width: 100%;
     min-height: 48px;
-    margin-top: 28px;
     border-radius: 10px;
     background: var(--white);
     color: var(--deep);
