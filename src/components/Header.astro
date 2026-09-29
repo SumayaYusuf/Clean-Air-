@@ -19,41 +19,17 @@ const { variant = "solid" } = Astro.props;
 
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
-// Descriptions are placeholders until the copy is final.
-const menu = [
-  {
-    id: "connect",
-    label: "Connect",
-    items: [
-      { href: "/organizations", title: "Organizations", desc: "Groups working on air quality" },
-      { href: "/climate-champions", title: "Climate Champions", desc: "Profiles of people doing this work" },
-      { href: "/events", title: "Events", desc: "Trainings and gatherings" },
-      { href: "/opportunities", title: "Opportunities", desc: "Funding and openings" },
-    ],
-  },
-  {
-    id: "learn",
-    label: "Learn",
-    items: [
-      { href: "/resources", title: "Resources", desc: "Guides, tools and reading" },
-      { href: "/action-steps", title: "Action Steps", desc: "What to do before smoke season" },
-      { href: "/news", title: "News", desc: "Recent updates" },
-      { href: "/blogs", title: "Blogs", desc: "Stories and longer reads" },
-    ],
-  },
-  {
-    id: "join",
-    label: "Join",
-    items: [
-      { href: "/volunteer", title: "Volunteer", desc: "Give your time" },
-      { href: "/contribute", title: "Contribute", desc: "Share a resource or event" },
-      { href: "/donate", title: "Donate", desc: "Give money to support this project" },
-    ],
-  },
-];
+// Dropdown groups: none in the current nav. The dropdown markup and script
+// still support them if a group is added back here.
+const menu: { id: string; label: string; items: { href: string; title: string; desc: string }[] }[] = [];
 
 const plainLinks = [
-  { href: "/our-work", label: "Our Work" },
+  // TODO: no Learn page yet
+  { href: "#", label: "Learn" },
+  { href: "/action-steps", label: "Take Action" },
+  // TODO: no Research page yet
+  { href: "#research", label: "Research" },
+  { href: "/resources", label: "Resources" },
   { href: "/about", label: "About" },
 ];
 
@@ -566,7 +542,7 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
     align-items: center;
     height: 44px;
     padding: 0 22px;
-    border-radius: 10px;
+    border-radius: 999px;
     background: var(--white);
     color: var(--deep);
     font-family: var(--font-brand);
@@ -736,7 +712,7 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
     justify-content: center;
     width: 100%;
     min-height: 48px;
-    border-radius: 10px;
+    border-radius: 999px;
     background: var(--white);
     color: var(--deep);
     font-family: var(--font-brand);
