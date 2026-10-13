@@ -1,33 +1,21 @@
 ---
-// Homepage hero: quiet type on the left, a field of soft "clean-air" shapes on
-// the right. No photo.
+// Homepage hero: quiet type on the left, one soft "clean-air" shape with thin
+// air currents on the right. No photo, no illustration.
 //
-// Performance: each blob is its own small SVG with the blur baked in (an SVG
-// filter on a shape that never changes), and only its wrapper moves, via CSS
-// transform. The browser rasterises each blob once and the compositor moves it,
-// so the drift costs no per-frame painting or JavaScript.
+// Performance: the blob is a small SVG with the blur baked in (an SVG filter on
+// a shape that never changes), and only its wrapper moves, via CSS transform.
+// The browser rasterises it once and the compositor moves it, so the drift
+// costs no per-frame painting or JavaScript.
 
-// Organic, lobed outlines in a 400×400 box (not circles or ellipses).
-const shapes = {
-  a: 'M281 38c49 22 88 71 93 127 5 55-26 104-58 145-33 41-80 70-133 66-53-4-104-41-124-92-21-51-11-112 21-158 32-47 88-79 142-85 20-2 40-11 59-3Z',
-  b: 'M318 92c38 43 50 110 26 164-23 55-80 97-141 104-61 8-126-19-159-68-33-49-33-120 1-170 34-49 102-75 161-72 45 2 81 8 112 42Z',
-  c: 'M229 30c58 8 116 49 131 104 15 56-13 125-63 164-50 38-121 46-176 17C66 286 28 222 36 162c8-60 60-110 116-127 26-8 52-8 77-5Z',
-  d: 'M200 60c60 0 120 40 124 100 4 60-44 116-104 124-60 8-124-28-140-84-16-56 30-140 120-140Z',
-};
+// One organic, lobed outline in a 400x400 box: irregular on purpose, so the
+// blurred result reads as a drift of air rather than a glowing circle.
+const blobShape =
+  'M262 34c52 10 104 48 118 102 12 46-14 82-8 124 6 44-18 92-66 108-46 15-88-14-134-6-50 9-98-4-122-48-24-44-6-96 20-134 24-36 26-82 66-108 38-25 82-46 126-38Z';
 
-// Blur target ~24px on screen; the filter works in viewBox units, so scale it.
-const blurFor = (px: number) => +((24 * 400) / px).toFixed(1);
-
-const blobs = [
-  // Deep backdrop: ink teal -> deep teal, bleeding off the top right.
-  { id: 'deep', shape: shapes.b, from: '#0B3B43', to: '#0E5A66', opacity: 1, size: 680, drift: 'a', pos: 'right:-200px;top:-220px', posM: 'right:-160px;top:-40px', sizeM: 420 },
-  // Bright air: brand teal -> #2CC5D6.
-  { id: 'bright', shape: shapes.a, from: '#1FA2B5', to: '#2CC5D6', opacity: 1, size: 420, drift: 'b', pos: 'right:5%;top:12%', posM: 'right:-40px;top:38%', sizeM: 260 },
-  // Warm accent: amber at 15%, a hint of air quality, not an alarm.
-  { id: 'amber', shape: shapes.c, from: '#F2A93B', to: '#F2A93B', opacity: 0.15, size: 360, drift: 'c', pos: 'left:4%;top:44%', posM: 'left:10%;top:48%', sizeM: 240 },
-  // Highlight: white at 5%.
-  { id: 'glow', shape: shapes.d, from: '#FFFFFF', to: '#FFFFFF', opacity: 0.05, size: 220, drift: 'd', pos: 'right:24%;top:6%', posM: 'right:30%;top:30%', sizeM: 150 },
-];
+// Blur target ~28px on screen at the largest size (480px, set in CSS); the
+// filter works in viewBox units, so scale it.
+const blobSize = 480;
+const blobBlur = +((28 * 400) / blobSize).toFixed(1);
 
 // One wave period is 300 units; the track is 1200 wide and slides by half
 // (two periods), so the loop is seamless.
@@ -37,32 +25,32 @@ const wave = (y: number, amp: number) =>
 
 <section class="hero" aria-labelledby="hero-heading" data-hero>
   <div class="hero__field" aria-hidden="true">
-    {
-      blobs.map((b, i) => (
-        <div
-          class="blob"
-          style={`--w:${b.size}px;--w-m:${b.sizeM}px;${b.pos.replace(/(\w+):/g, '--d-$1:')};${b.posM.replace(/(\w+):/g, '--m-$1:')};--i:${i}`}
-        >
-          <div class={`blob__drift blob__drift--${b.drift}`}>
-            <svg viewBox="0 0 400 400" overflow="visible" focusable="false">
-              <defs>
-                <linearGradient id={`hero-g-${b.id}`} x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color={b.from} />
-                  <stop offset="1" stop-color={b.to} />
-                </linearGradient>
-                <filter id={`hero-f-${b.id}`} x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation={blurFor(b.size)} />
-                </filter>
-              </defs>
-              <path d={b.shape} fill={`url(#hero-g-${b.id})`} fill-opacity={b.opacity} filter={`url(#hero-f-${b.id})`} />
-            </svg>
-          </div>
-        </div>
-      ))
-    }
+    <div class="blob">
+      <div class="blob__drift">
+        <svg viewBox="0 0 400 400" overflow="visible" focusable="false">
+          <defs>
+            <linearGradient id="hero-blob-g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1FA2B5" />
+              <stop offset="1" stop-color="#2CC5D6" />
+            </linearGradient>
+            <filter id="hero-blob-f" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation={blobBlur} />
+            </filter>
+          </defs>
+          <path d={blobShape} fill="url(#hero-blob-g)" filter="url(#hero-blob-f)" />
+        </svg>
+      </div>
+    </div>
 
     <!-- Moving air: three thin currents drifting sideways, faded at both ends. -->
     <div class="flow">
+      <div class="flow__sway">
+      </div>
+    </div>
+
+    <!-- Moving air: three thin currents drifting sideways, faded at both ends. -->
+    <div class="flow">
+      <div class="flow__sway">
       <svg class="flow__track" viewBox="0 0 1200 200" preserveAspectRatio="none" focusable="false">
         <g fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2" vector-effect="non-scaling-stroke">
           <path d={wave(60, 22)} vector-effect="non-scaling-stroke" />
@@ -70,6 +58,7 @@ const wave = (y: number, amp: number) =>
           <path d={wave(150, 18)} vector-effect="non-scaling-stroke" />
         </g>
       </svg>
+      </div>
     </div>
   </div>
 
@@ -109,16 +98,17 @@ const wave = (y: number, amp: number) =>
   }
 
   /* ------------------------------------------------------------- text side */
-  /* Header is laid over the top 72px; the text centres in the space below. */
+  /* Sized by its content, not the viewport. The header is laid over the top
+     72px; the text block centres in the space below it as one group. */
   .hero__inner {
     position: relative;
     z-index: 2;
     display: flex;
     align-items: center;
     max-width: 1280px;
-    min-height: 560px;
+    min-height: clamp(440px, 56vh, 540px);
     margin: 0 auto;
-    padding: 72px 24px 56px;
+    padding: 96px 24px 64px;
   }
 
   .hero__text {
@@ -142,6 +132,21 @@ const wave = (y: number, amp: number) =>
     font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.015em;
+  }
+
+  /* Both spans are plain inline text on the headline's baseline grid: no
+     decoration, border or pseudo-element may draw through them. */
+  .hero__line,
+  .hero__accent {
+    text-decoration: none;
+    border: 0;
+  }
+
+  .hero__line::before,
+  .hero__line::after,
+  .hero__accent::before,
+  .hero__accent::after {
+    content: none;
   }
 
   .hero__line {
@@ -219,8 +224,8 @@ const wave = (y: number, amp: number) =>
   }
 
   /* ---------------------------------------------------------- shape field */
-  /* Right side only: starts at 58% so the blurred edges stay clear of the
-     headline, and bleeds off the top and right (clipped by the hero). */
+  /* Right side only: starts at 58% so the blurred edge stays clear of the
+     headline, and the blob bleeds off the right edge (clipped by the hero). */
   .hero__field {
     position: absolute;
     top: 0;
@@ -231,15 +236,17 @@ const wave = (y: number, amp: number) =>
     pointer-events: none;
   }
 
+  /* Scales with the viewport so it never walls off the right side, centred
+     on the hero's height so its blurred edge fades before the bottom edge. */
   .blob {
+    --size: clamp(340px, 34vw, 480px);
     position: absolute;
-    top: var(--d-top, auto);
-    right: var(--d-right, auto);
-    left: var(--d-left, auto);
-    width: var(--w);
+    top: 50%;
+    right: calc(var(--size) * -0.28);
+    width: var(--size);
     aspect-ratio: 1;
+    margin-top: calc(var(--size) / -2);
     animation: blob-in 600ms ease-out both;
-    animation-delay: calc(var(--i) * 80ms);
   }
 
   .blob__drift,
@@ -249,32 +256,16 @@ const wave = (y: number, amp: number) =>
     height: 100%;
   }
 
+  /* A slow breath: a few px of travel, a little scale, a touch of turn so the
+     irregular edge shifts shape. */
   .blob__drift {
     will-change: transform;
-    animation: 18s ease-in-out infinite alternate;
+    animation: drift 20s ease-in-out infinite alternate;
   }
 
-  /* Four loops of different length and direction, so nothing moves in sync. */
-  .blob__drift--a { animation-name: drift-a; animation-duration: 22s; }
-  .blob__drift--b { animation-name: drift-b; animation-duration: 16s; animation-delay: -5s; }
-  .blob__drift--c { animation-name: drift-c; animation-duration: 19s; animation-delay: -9s; }
-  .blob__drift--d { animation-name: drift-d; animation-duration: 14s; animation-delay: -3s; }
-
-  @keyframes drift-a {
-    from { transform: translate3d(0, 0, 0) scale(0.97); }
-    to { transform: translate3d(-14px, 10px, 0) scale(1.03); }
-  }
-  @keyframes drift-b {
-    from { transform: translate3d(0, 0, 0) scale(1.04); }
-    to { transform: translate3d(12px, -12px, 0) scale(0.96); }
-  }
-  @keyframes drift-c {
-    from { transform: translate3d(0, 0, 0) scale(0.96); }
-    to { transform: translate3d(10px, 8px, 0) scale(1.04); }
-  }
-  @keyframes drift-d {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(-8px, -10px, 0) scale(1.04); }
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0) scale(0.97) rotate(0deg); }
+    to { transform: translate3d(-16px, 10px, 0) scale(1.03) rotate(6deg); }
   }
 
   @keyframes blob-in {
@@ -283,16 +274,23 @@ const wave = (y: number, amp: number) =>
   }
 
   /* Air currents across the middle of the field; the track is twice as wide
-     as the window onto it and slides by half, so the loop is seamless. */
+     as the window onto it and slides by half, so the loop is seamless. The
+     sway runs on its own, shorter cycle so the two never line up. */
   .flow {
     position: absolute;
-    top: 46%;
+    top: 44%;
     left: 0;
     right: 0;
     height: 160px;
     overflow: hidden;
     -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
     mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  }
+
+  .flow__sway {
+    height: 100%;
+    will-change: transform;
+    animation: sway 9s ease-in-out infinite alternate;
   }
 
   .flow__track {
@@ -308,8 +306,14 @@ const wave = (y: number, amp: number) =>
     to { transform: translate3d(-50%, 0, 0); }
   }
 
+  @keyframes sway {
+    from { transform: translate3d(0, -5px, 0); }
+    to { transform: translate3d(0, 5px, 0); }
+  }
+
   .hero.is-paused .blob,
   .hero.is-paused .blob__drift,
+  .hero.is-paused .flow__sway,
   .hero.is-paused .flow__track {
     animation-play-state: paused;
   }
@@ -326,9 +330,10 @@ const wave = (y: number, amp: number) =>
      strength so they never undercut the text. */
   @media screen and (max-width: 899px) {
     .hero__inner {
-      min-height: 520px;
+      min-height: 420px;
       align-items: flex-start;
-      padding-top: 120px;
+      padding-top: 96px;
+      padding-bottom: 44px;
     }
 
     .hero__field {
@@ -339,10 +344,23 @@ const wave = (y: number, amp: number) =>
     }
 
     .blob {
-      top: var(--m-top, auto);
-      right: var(--m-right, auto);
-      left: var(--m-left, auto);
-      width: var(--w-m);
+      --size: 320px;
+      top: auto;
+      bottom: -110px;
+      right: -110px;
+      margin-top: 0;
+    }
+
+    .hero__title {
+      margin-top: 14px;
+    }
+
+    .hero__sub {
+      margin-top: 16px;
+    }
+
+    .hero__actions {
+      margin-top: 26px;
     }
 
     .flow {
@@ -356,6 +374,7 @@ const wave = (y: number, amp: number) =>
   @media (prefers-reduced-motion: reduce) {
     .blob,
     .blob__drift,
+    .flow__sway,
     .flow__track {
       animation: none;
       will-change: auto;
