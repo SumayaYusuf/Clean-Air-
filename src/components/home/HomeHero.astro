@@ -1,0 +1,368 @@
+---
+// Homepage hero: quiet type on the left, a field of soft "clean-air" shapes on
+// the right. No photo.
+//
+// Performance: each blob is its own small SVG with the blur baked in (an SVG
+// filter on a shape that never changes), and only its wrapper moves, via CSS
+// transform. The browser rasterises each blob once and the compositor moves it,
+// so the drift costs no per-frame painting or JavaScript.
+
+// Organic, lobed outlines in a 400×400 box (not circles or ellipses).
+const shapes = {
+  a: 'M281 38c49 22 88 71 93 127 5 55-26 104-58 145-33 41-80 70-133 66-53-4-104-41-124-92-21-51-11-112 21-158 32-47 88-79 142-85 20-2 40-11 59-3Z',
+  b: 'M318 92c38 43 50 110 26 164-23 55-80 97-141 104-61 8-126-19-159-68-33-49-33-120 1-170 34-49 102-75 161-72 45 2 81 8 112 42Z',
+  c: 'M229 30c58 8 116 49 131 104 15 56-13 125-63 164-50 38-121 46-176 17C66 286 28 222 36 162c8-60 60-110 116-127 26-8 52-8 77-5Z',
+  d: 'M200 60c60 0 120 40 124 100 4 60-44 116-104 124-60 8-124-28-140-84-16-56 30-140 120-140Z',
+};
+
+// Blur target ~24px on screen; the filter works in viewBox units, so scale it.
+const blurFor = (px: number) => +((24 * 400) / px).toFixed(1);
+
+const blobs = [
+  // Deep backdrop: ink teal -> deep teal, bleeding off the top right.
+  { id: 'deep', shape: shapes.b, from: '#0B3B43', to: '#0E5A66', opacity: 1, size: 680, drift: 'a', pos: 'right:-200px;top:-220px', posM: 'right:-160px;top:-40px', sizeM: 420 },
+  // Bright air: brand teal -> #2CC5D6.
+  { id: 'bright', shape: shapes.a, from: '#1FA2B5', to: '#2CC5D6', opacity: 1, size: 420, drift: 'b', pos: 'right:5%;top:12%', posM: 'right:-40px;top:38%', sizeM: 260 },
+  // Warm accent: amber at 15%, a hint of air quality, not an alarm.
+  { id: 'amber', shape: shapes.c, from: '#F2A93B', to: '#F2A93B', opacity: 0.15, size: 360, drift: 'c', pos: 'left:4%;top:44%', posM: 'left:10%;top:48%', sizeM: 240 },
+  // Highlight: white at 5%.
+  { id: 'glow', shape: shapes.d, from: '#FFFFFF', to: '#FFFFFF', opacity: 0.05, size: 220, drift: 'd', pos: 'right:24%;top:6%', posM: 'right:30%;top:30%', sizeM: 150 },
+];
+
+// One wave period is 300 units; the track is 1200 wide and slides by half
+// (two periods), so the loop is seamless.
+const wave = (y: number, amp: number) =>
+  `M0 ${y}` + [0, 300, 600, 900].map((x) => ` C${x + 75} ${y - amp} ${x + 225} ${y + amp} ${x + 300} ${y}`).join('');
+---
+
+<section class="hero" aria-labelledby="hero-heading" data-hero>
+  <div class="hero__field" aria-hidden="true">
+    {
+      blobs.map((b, i) => (
+        <div
+          class="blob"
+          style={`--w:${b.size}px;--w-m:${b.sizeM}px;${b.pos.replace(/(\w+):/g, '--d-$1:')};${b.posM.replace(/(\w+):/g, '--m-$1:')};--i:${i}`}
+        >
+          <div class={`blob__drift blob__drift--${b.drift}`}>
+            <svg viewBox="0 0 400 400" overflow="visible" focusable="false">
+              <defs>
+                <linearGradient id={`hero-g-${b.id}`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color={b.from} />
+                  <stop offset="1" stop-color={b.to} />
+                </linearGradient>
+                <filter id={`hero-f-${b.id}`} x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation={blurFor(b.size)} />
+                </filter>
+              </defs>
+              <path d={b.shape} fill={`url(#hero-g-${b.id})`} fill-opacity={b.opacity} filter={`url(#hero-f-${b.id})`} />
+            </svg>
+          </div>
+        </div>
+      ))
+    }
+
+    <!-- Moving air: three thin currents drifting sideways, faded at both ends. -->
+    <div class="flow">
+      <svg class="flow__track" viewBox="0 0 1200 200" preserveAspectRatio="none" focusable="false">
+        <g fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2" vector-effect="non-scaling-stroke">
+          <path d={wave(60, 22)} vector-effect="non-scaling-stroke" />
+          <path d={wave(105, 30)} vector-effect="non-scaling-stroke" />
+          <path d={wave(150, 18)} vector-effect="non-scaling-stroke" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero__inner">
+    <div class="hero__text">
+      <p class="hero__eyebrow">Smoke-ready childcare</p>
+      <h1 class="hero__title" id="hero-heading">
+        <span class="hero__line">Every child deserves</span>
+        <span class="hero__accent">clean air</span>
+      </h1>
+      <p class="hero__sub">Know the risk. Take action. Find funding and tools.</p>
+      <div class="hero__actions">
+        <a class="hero__primary" href="/resources">Get resources</a>
+        <!-- TODO: point at the Research page once it exists -->
+        <a class="hero__link" href="#research">Read the research →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Only job: stop the drift while the hero is off screen.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      hero.classList.toggle('is-paused', !entry.isIntersecting);
+    }).observe(hero);
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: #0e5a66;
+    color: #ffffff;
+  }
+
+  /* ------------------------------------------------------------- text side */
+  /* Header is laid over the top 72px; the text centres in the space below. */
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    max-width: 1280px;
+    min-height: 560px;
+    margin: 0 auto;
+    padding: 72px 24px 56px;
+  }
+
+  .hero__text {
+    max-width: 640px;
+  }
+
+  /* 18px at weight 600 would be 4.45:1 on deep teal, just under AA for
+     normal text. 19px at 700 counts as large text (3:1), so it passes. */
+  .hero__eyebrow {
+    color: #9ccbd3;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .hero__title {
+    margin-top: 18px;
+    font-size: clamp(2.5rem, 4.5vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  .hero__line {
+    display: block;
+  }
+
+  /* Amber on deep teal: 3.9:1, AA for text this large */
+  .hero__accent {
+    color: #f2a93b;
+    white-space: nowrap;
+  }
+
+  .hero__sub {
+    margin-top: 22px;
+    max-width: 36ch;
+    color: #e3f5f7;
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.45;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    margin-top: 34px;
+  }
+
+  /* Ink teal on amber: 6.1:1 */
+  .hero__primary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: #f2a93b;
+    color: #0b3b43;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+  }
+
+  .hero__primary:hover {
+    background: #f5bb62;
+  }
+
+  .hero__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #ffffff;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.45);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .hero__link:hover {
+    text-decoration-color: #ffffff;
+  }
+
+  .hero__primary:focus-visible,
+  .hero__link:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+
+  .hero__link:focus-visible {
+    border-radius: 4px;
+  }
+
+  /* ---------------------------------------------------------- shape field */
+  /* Right side only: starts at 58% so the blurred edges stay clear of the
+     headline, and bleeds off the top and right (clipped by the hero). */
+  .hero__field {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 58%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .blob {
+    position: absolute;
+    top: var(--d-top, auto);
+    right: var(--d-right, auto);
+    left: var(--d-left, auto);
+    width: var(--w);
+    aspect-ratio: 1;
+    animation: blob-in 600ms ease-out both;
+    animation-delay: calc(var(--i) * 80ms);
+  }
+
+  .blob__drift,
+  .blob svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .blob__drift {
+    will-change: transform;
+    animation: 18s ease-in-out infinite alternate;
+  }
+
+  /* Four loops of different length and direction, so nothing moves in sync. */
+  .blob__drift--a { animation-name: drift-a; animation-duration: 22s; }
+  .blob__drift--b { animation-name: drift-b; animation-duration: 16s; animation-delay: -5s; }
+  .blob__drift--c { animation-name: drift-c; animation-duration: 19s; animation-delay: -9s; }
+  .blob__drift--d { animation-name: drift-d; animation-duration: 14s; animation-delay: -3s; }
+
+  @keyframes drift-a {
+    from { transform: translate3d(0, 0, 0) scale(0.97); }
+    to { transform: translate3d(-14px, 10px, 0) scale(1.03); }
+  }
+  @keyframes drift-b {
+    from { transform: translate3d(0, 0, 0) scale(1.04); }
+    to { transform: translate3d(12px, -12px, 0) scale(0.96); }
+  }
+  @keyframes drift-c {
+    from { transform: translate3d(0, 0, 0) scale(0.96); }
+    to { transform: translate3d(10px, 8px, 0) scale(1.04); }
+  }
+  @keyframes drift-d {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-8px, -10px, 0) scale(1.04); }
+  }
+
+  @keyframes blob-in {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Air currents across the middle of the field; the track is twice as wide
+     as the window onto it and slides by half, so the loop is seamless. */
+  .flow {
+    position: absolute;
+    top: 46%;
+    left: 0;
+    right: 0;
+    height: 160px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  }
+
+  .flow__track {
+    display: block;
+    width: 200%;
+    height: 100%;
+    will-change: transform;
+    animation: flow 20s linear infinite;
+  }
+
+  @keyframes flow {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  .hero.is-paused .blob,
+  .hero.is-paused .blob__drift,
+  .hero.is-paused .flow__track {
+    animation-play-state: paused;
+  }
+
+  /* ------------------------------------------------------------ responsive */
+  @media screen and (min-width: 768px) {
+    .hero__inner {
+      padding-left: 48px;
+      padding-right: 48px;
+    }
+  }
+
+  /* Stacked: text first; the shapes shrink and sit low and behind at reduced
+     strength so they never undercut the text. */
+  @media screen and (max-width: 899px) {
+    .hero__inner {
+      min-height: 520px;
+      align-items: flex-start;
+      padding-top: 120px;
+    }
+
+    .hero__field {
+      top: auto;
+      left: 0;
+      height: 62%;
+      opacity: 0.35;
+    }
+
+    .blob {
+      top: var(--m-top, auto);
+      right: var(--m-right, auto);
+      left: var(--m-left, auto);
+      width: var(--w-m);
+    }
+
+    .flow {
+      top: auto;
+      bottom: 12%;
+      height: 110px;
+    }
+  }
+
+  /* Reduced motion: one still, composed frame. No intro, no drift, no flow. */
+  @media (prefers-reduced-motion: reduce) {
+    .blob,
+    .blob__drift,
+    .flow__track {
+      animation: none;
+      will-change: auto;
+    }
+
+    .hero__primary {
+      transition: none;
+    }
+  }
+</style>
