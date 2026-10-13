@@ -1,15 +1,13 @@
 ---
 import Footer from '@components/Footer.astro';
 import Header from '@components/Header.astro';
-import HeroContent from '@components/HeroContent.astro';
 import HomeAsks from '@components/home/HomeAsks.astro';
+import HomeHero from '@components/home/HomeHero.astro';
 import HomeFindings from '@components/home/HomeFindings.astro';
 import HomeResourcesBand from '@components/home/HomeResourcesBand.astro';
 import HomeStart from '@components/home/HomeStart.astro';
 import HomeWho from '@components/home/HomeWho.astro';
 import HomeWhy from '@components/home/HomeWhy.astro';
-import { Picture } from 'astro:assets';
-import heroPhoto from '../../brand/hero-photo.jpg';
 import '../styles/global.css';
 import BaseLayout from './Layout.astro';
 
@@ -27,25 +25,7 @@ const { title } = Astro.props;
     <Header variant="overlay" />
 
     <main>
-      <section class="hero-section">
-        <Picture
-          src={heroPhoto}
-          formats={['webp']}
-          fallbackFormat="jpg"
-          widths={[800, 1200, 1600, 2400]}
-          sizes="100vw"
-          alt=""
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          class="hero-photo"
-        />
-        <div class="hero-overlay"></div>
-        <div class="hero-fade"></div>
-        <div class="hero-inner">
-          <HeroContent />
-        </div>
-      </section>
+      <HomeHero />
 
       <!-- stakes -> proof -> who -> what we want -> where to go -->
       <HomeWhy />
@@ -67,80 +47,6 @@ const { title } = Astro.props;
     padding: 0px 48px;
   }
 
-  /* Sized by its content, not the viewport. The header is laid over the top
-     72px, so the hero height includes it. */
-  .hero-section {
-    position: relative;
-    width: 100%;
-    min-height: 440px;
-    /* the generic 48px section padding would offset the headline from the
-       logo; .hero-inner supplies the gutters instead */
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    /* ink teal shows through while the photo loads */
-    background-color: #0B3B43;
-    overflow: hidden;
-  }
-
-  /* z-index 0: the photo fills the section */
-  .hero-section :global(.hero-photo) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 40%;
-    z-index: 0;
-  }
-
-  /* z-index 1: ink teal wash, darkest behind the headline on the left */
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      90deg,
-      rgba(11, 59, 67, 0.92),
-      rgba(11, 59, 67, 0.66) 55%,
-      rgba(11, 59, 67, 0.42)
-    );
-  }
-
-  /* z-index 1: top fade so the transparent header stays legible */
-  .hero-fade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      180deg,
-      rgba(11, 59, 67, 0.55),
-      rgba(11, 59, 67, 0) 45%
-    );
-  }
-
-  /* z-index 2: every piece of hero content sits above the overlay.
-     This is the one shared container for the header and the headline, so
-     both align to the same left edge. The photo and overlay stay full width. */
-  .hero-inner {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  @media screen and (min-width: 768px) {
-    .hero-inner {
-      padding: 0 48px;
-    }
-  }
-
   .footer-section {
     background-color: #0E5A66;
     color: white;
@@ -149,19 +55,6 @@ const { title } = Astro.props;
   @media screen and (max-width: 768px) {
     section {
       padding: 0px;
-    }
-
-    .hero-section {
-      min-height: 380px;
-    }
-
-    /* Text runs the full width on mobile, so the wash turns vertical. */
-    .hero-overlay {
-      background: linear-gradient(
-        180deg,
-        rgba(11, 59, 67, 0.9),
-        rgba(11, 59, 67, 0.5)
-      );
     }
   }
 </style>
