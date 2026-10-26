@@ -1,6 +1,7 @@
 ---
-// Problem: what PM2.5 is and why smoke reaches young children. Copy is
-// verbatim from the paper; do not alter numbers or add claims.
+// Problem and how-to in one section: what PM2.5 is, why smoke reaches young
+// children, and the EPA AQI scale. Copy is verbatim from the paper; do not
+// alter numbers or add claims. AQI levels and colours are EPA's.
 import { Icon } from 'astro-icon/components';
 
 const facts = [
@@ -29,12 +30,27 @@ const facts = [
     detail: 'Only about 30% of facilities have an indoor air monitor.',
   },
 ];
+
+// Range text is ink on the three light levels and white on the three dark
+// ones, set at 20px bold (WCAG large text): ink is 5.4–7.5:1 on the light
+// ones, white is 3.6–7.6:1 on the dark ones.
+const levels = [
+  { range: '0–50', category: 'Good', color: '#7DC46A', ink: 'dark' },
+  { range: '51–100', category: 'Moderate', color: '#F6C43C', ink: 'dark' },
+  { range: '101–150', category: 'Unhealthy for Sensitive Groups', color: '#F0993C', ink: 'dark' },
+  { range: '151–200', category: 'Unhealthy', color: '#E8553C', ink: 'light' },
+  { range: '201–300', category: 'Very Unhealthy', color: '#A05EB5', ink: 'light' },
+  { range: '301+', category: 'Hazardous', color: '#8B3A3A', ink: 'light' },
+];
 ---
 
-<section class="cac-section cac-section--aqua air" aria-labelledby="air-heading">
+<section
+  class="cac-section cac-section--aqua cac-section--tight-top cac-section--tight-bottom air"
+  aria-labelledby="air-heading"
+>
   <div class="cac-container">
     <h2 class="cac-h2" id="air-heading">Why air quality matters for young children</h2>
-    <p class="cac-intro">What wildfire smoke is, how it reaches children, and why it's easy to miss.</p>
+    <p class="cac-intro">What wildfire smoke is, how it reaches children, and how to read the air.</p>
 
     <div class="air-card pm">
       <div class="pm__text">
@@ -46,13 +62,17 @@ const facts = [
         </p>
       </div>
 
-      <!-- Each label sits on its own row above its mark, so they can't collide.
-           The dot's diameter is the bar's thickness / 30. -->
+      <!-- Both marks on one row, each labelled underneath. The dot's diameter
+           is the bar's thickness / 30; the dashed ring only marks where it is. -->
       <div class="pm__compare">
-        <p class="pm__label">Human hair</p>
-        <div class="pm__hair" aria-hidden="true"></div>
-        <p class="pm__label">PM2.5 — ~30x smaller</p>
-        <div class="pm__speck" aria-hidden="true"><span class="pm__dot"></span></div>
+        <figure class="pm__mark">
+          <div class="pm__hair" aria-hidden="true"></div>
+          <figcaption class="pm__label">Human hair</figcaption>
+        </figure>
+        <figure class="pm__mark">
+          <div class="pm__speck" aria-hidden="true"><span class="pm__dot"></span></div>
+          <figcaption class="pm__label">PM2.5 (~30x smaller)</figcaption>
+        </figure>
       </div>
     </div>
 
@@ -71,6 +91,43 @@ const facts = [
         ))
       }
     </ul>
+
+    <div class="read">
+      <div class="read__head">
+        <h3 class="read__title">How to read the air</h3>
+        <p class="read__lede">
+          Air quality is reported as an AQI number from 0 to 500. Here's what the levels mean.
+        </p>
+      </div>
+
+      <!-- TODO: optional future enhancement — show live Seattle AQI here via AirNow API (needs API key + caching). Static scale for now. -->
+      <ol class="aqi" role="list" aria-label="AQI levels">
+        {
+          levels.map((l) => (
+            <li class="aqi__level">
+              <span class={`aqi__seg aqi__seg--${l.ink}`} style={`--level: ${l.color}`}>
+                {l.range}
+              </span>
+              <span class="aqi__cat">{l.category}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="read__act">
+        <p class="read__note">
+          Orange (101+) and above is unsafe for young children and other sensitive groups.
+        </p>
+        <a class="read__button" href="https://www.airnow.gov" target="_blank" rel="noopener">
+          Check your local air quality at AirNow&nbsp;→<span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+
+      <p class="read__fineprint">
+        This site shares general information, not medical advice. For current air quality and
+        health guidance, follow AirNow and the Washington State Department of Health.
+      </p>
+    </div>
   </div>
 </section>
 
@@ -80,6 +137,12 @@ const facts = [
     --tone-amber: #f2a93b;
     --tone-ember: #ec6a42;
     --tone-blue: #6c8ae0;
+    /* One rhythm between the PM2.5 card, the fact grid and the AQI block */
+    --block-gap: 32px;
+  }
+
+  .air .cac-intro {
+    margin-top: 10px;
   }
 
   .air-card {
@@ -93,67 +156,73 @@ const facts = [
   /* PM2.5 explainer */
   .pm {
     display: grid;
-    gap: 32px;
-    margin-top: 40px;
-    padding: clamp(24px, 4vw, 48px);
+    gap: 20px;
+    margin-top: 24px;
+    padding: 20px 24px;
   }
 
   .pm__title,
-  .fact__title {
+  .fact__title,
+  .read__title {
     font-weight: 700;
     line-height: 1.25;
     color: var(--cac-deep);
   }
 
-  .pm__title {
+  .pm__title,
+  .read__title {
     font-size: var(--step-2);
   }
 
   .pm__body {
-    margin-top: 14px;
-    max-width: 52ch;
+    margin-top: 8px;
+    max-width: 62ch;
     font-size: var(--step-0);
-    line-height: 1.6;
+    line-height: 1.55;
     color: var(--cac-slate);
   }
 
   .pm__compare {
-    --hair: 64px;
+    --hair: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 12px 28px;
+  }
+
+  .pm__mark {
     display: grid;
-    align-content: center;
+    gap: 8px;
+    justify-items: start;
+    margin: 0;
   }
 
   .pm__label {
-    font-size: var(--step-0);
+    font-size: var(--step--1);
     font-weight: 600;
+    line-height: 1.3;
     color: var(--cac-deep);
   }
 
   .pm__hair {
-    margin-top: 10px;
+    width: 132px;
     height: var(--hair);
     border-radius: 999px;
     background: var(--cac-haze);
   }
 
-  .pm__hair + .pm__label {
-    margin-top: 28px;
-  }
-
-  /* A ring marks where the speck is; the speck itself is true to the bar. */
   .pm__speck {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
-    margin-top: 10px;
+    width: var(--hair);
+    height: var(--hair);
     border: 1.5px dashed var(--cac-slate);
     border-radius: 50%;
   }
 
   .pm__dot {
-    width: calc(var(--hair) / 30);
-    height: calc(var(--hair) / 30);
+    width: max(1.5px, calc(var(--hair) / 30));
+    height: max(1.5px, calc(var(--hair) / 30));
     border-radius: 50%;
     background: var(--cac-ink);
   }
@@ -161,17 +230,17 @@ const facts = [
   /* Fact cards */
   .facts {
     display: grid;
-    gap: 20px;
-    margin-top: 24px;
+    gap: 12px;
+    margin-top: var(--block-gap);
     list-style: none;
   }
 
   .fact {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 18px;
+    gap: 14px;
     align-items: start;
-    padding: 24px;
+    padding: 16px 20px;
     transition:
       transform 150ms ease,
       box-shadow 150ms ease;
@@ -194,44 +263,173 @@ const facts = [
   .fact__icon {
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: color-mix(in srgb, var(--tone) 18%, white);
     color: color-mix(in srgb, var(--tone) 72%, var(--cac-ink));
-    font-size: 26px;
+    font-size: 20px;
   }
 
   .fact__title {
     font-size: var(--step-1);
+    line-height: 1.2;
   }
 
   .fact__detail {
-    margin-top: 6px;
+    margin-top: 2px;
     font-size: var(--step-0);
-    line-height: 1.55;
+    line-height: 1.45;
     color: var(--cac-slate);
+  }
+
+  /* How to read the air: a subsection, not its own band */
+  .read {
+    margin-top: var(--block-gap);
+  }
+
+  .read__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 20px;
+  }
+
+  .read__lede {
+    font-size: var(--step-0);
+    line-height: 1.45;
+    color: var(--cac-slate);
+  }
+
+  /* Mobile first: one row per level, swatch carrying the range. */
+  .aqi {
+    display: grid;
+    gap: 6px;
+    margin-top: 16px;
+    list-style: none;
+  }
+
+  .aqi__level {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .aqi__seg {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    border-radius: 10px;
+    background: var(--level);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .aqi__seg--dark {
+    color: var(--cac-ink);
+  }
+
+  .aqi__seg--light {
+    color: var(--cac-white);
+  }
+
+  .aqi__cat {
+    font-size: var(--step-0);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--cac-ink);
+  }
+
+  .read__act {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 28px;
+    margin-top: 20px;
+  }
+
+  .read__note {
+    flex: 1 1 32ch;
+    max-width: 60ch;
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--cac-deep);
+  }
+
+  .read__button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--cac-deep);
+    color: var(--cac-white);
+    font-size: var(--step-0);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .read__button:hover {
+    background: var(--cac-ink);
+  }
+
+  .read__fineprint {
+    margin-top: 20px;
+    padding-top: 14px;
+    max-width: 72ch;
+    border-top: 1px solid var(--cac-haze);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--cac-slate);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   @media screen and (min-width: 720px) {
     .facts {
       grid-template-columns: repeat(2, 1fr);
     }
-
-    .fact {
-      padding: 28px;
-    }
   }
 
   @media screen and (min-width: 900px) {
-    .pm {
-      grid-template-columns: 7fr 5fr;
-      gap: 56px;
-      align-items: center;
+    /* The merged heading fits one line here; two lines only cost height. */
+    .air .cac-h2 {
+      max-width: none;
     }
 
-    .pm__compare {
-      --hair: 90px;
+    .pm {
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      padding: 24px 32px;
+    }
+
+    /* Wide enough for six equal segments with their categories underneath. */
+    .aqi {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
+    .aqi__level {
+      grid-template-columns: none;
+      align-content: start;
+      gap: 8px;
+    }
+
+    .aqi__seg {
+      min-height: 52px;
+    }
+
+    .aqi__cat {
+      padding-inline: 4px;
     }
   }
 </style>
