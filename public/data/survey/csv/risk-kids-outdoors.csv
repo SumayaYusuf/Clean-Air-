@@ -1,0 +1,8 @@
+# Share of children affected by smoke outdoors
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),123,,24,,56,,43,
+None,27,22.0,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed",15,34.9
+Fewer than 10%,48,39.0,15,62.5,16,28.6,17,39.5
+10% to 50%,33,26.8,"n<5, suppressed","n<5, suppressed",22,39.3,"n<5, suppressed","n<5, suppressed"
+More than 50%,15,12.2,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"

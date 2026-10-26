@@ -1,0 +1,7 @@
+# Is the facility affected on smoky days?
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),121,,24,,56,,41,
+Not affected,32,26.4,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed",16,39.0
+"Affected, but not a problem",46,38.0,"n<5, suppressed","n<5, suppressed",22,39.3,"n<5, suppressed","n<5, suppressed"
+Affected,43,35.5,13,54.2,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"

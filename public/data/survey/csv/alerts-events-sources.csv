@@ -1,0 +1,12 @@
+# How providers find out about events like bad weather
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),123,,22,,58,,43,
+Cell phone alert,66,53.7,14,63.6,33,56.9,19,44.2
+Computer alert or news site,49,39.8,16,72.7,18,31.0,15,34.9
+Television or radio,62,50.4,7,31.8,28,48.3,27,62.8
+Family or friends,22,17.9,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed",11,25.6
+Supervisor,13,10.6,"n<5, suppressed","n<5, suppressed",8,13.8,"n<5, suppressed","n<5, suppressed"
+A child's parent or guardian,11,8.9,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed",7,16.3
+Other,8,6.5,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"
+I don't always find out,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"

@@ -1,0 +1,301 @@
+{
+ "theme": "monitors",
+ "questions": [
+  {
+   "id": "monitor-indoor-own",
+   "theme": "monitors",
+   "label": "Has an indoor air quality monitor",
+   "description": "Whether the facility has an indoor air quality monitor.",
+   "type": "single",
+   "n": {
+    "overall": 118,
+    "B": 22,
+    "C": 55,
+    "D": 41
+   },
+   "categories": [
+    {
+     "key": "yes",
+     "label": "Yes",
+     "values": {
+      "overall": {
+       "count": 35,
+       "pct": 29.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": 6,
+       "pct": 27.3,
+       "suppressed": false
+      },
+      "C": {
+       "count": 19,
+       "pct": 34.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": 10,
+       "pct": 24.4,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "no",
+     "label": "No",
+     "values": {
+      "overall": {
+       "count": 83,
+       "pct": 70.3,
+       "suppressed": false
+      },
+      "B": {
+       "count": 16,
+       "pct": 72.7,
+       "suppressed": false
+      },
+      "C": {
+       "count": 36,
+       "pct": 65.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": 31,
+       "pct": 75.6,
+       "suppressed": false
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": null,
+   "significance": {
+    "question": "Q11a",
+    "p": 0.5393,
+    "significant": false,
+    "test": "Chi-square",
+    "threshold": 0.1
+   },
+   "csv": "/data/survey/csv/monitor-indoor-own.csv"
+  },
+  {
+   "id": "monitor-indoor-useful",
+   "theme": "monitors",
+   "label": "Finds an indoor monitor useful",
+   "description": "Whether providers find (or would find) an indoor air quality monitor useful.",
+   "type": "single",
+   "n": {
+    "overall": 82,
+    "B": 18,
+    "C": 54,
+    "D": 10
+   },
+   "categories": [
+    {
+     "key": "yes",
+     "label": "Yes",
+     "values": {
+      "overall": {
+       "count": 36,
+       "pct": 43.9,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 20,
+       "pct": 37.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "no",
+     "label": "No",
+     "values": {
+      "overall": {
+       "count": 46,
+       "pct": 56.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 34,
+       "pct": 63.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": "More providers answered this than own an indoor monitor.",
+   "pair": null,
+   "significance": null,
+   "csv": "/data/survey/csv/monitor-indoor-useful.csv"
+  },
+  {
+   "id": "monitor-outdoor-own",
+   "theme": "monitors",
+   "label": "Has an outdoor air quality monitor",
+   "description": "Whether the facility has an outdoor air quality monitor.",
+   "type": "single",
+   "n": {
+    "overall": 119,
+    "B": 22,
+    "C": 57,
+    "D": 40
+   },
+   "categories": [
+    {
+     "key": "yes",
+     "label": "Yes",
+     "values": {
+      "overall": {
+       "count": 14,
+       "pct": 11.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 7,
+       "pct": 12.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "no",
+     "label": "No",
+     "values": {
+      "overall": {
+       "count": 105,
+       "pct": 88.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 50,
+       "pct": 87.7,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": null,
+   "significance": {
+    "question": "Q11c",
+    "p": 0.9053,
+    "significant": false,
+    "test": "Chi-square",
+    "threshold": 0.1
+   },
+   "csv": "/data/survey/csv/monitor-outdoor-own.csv"
+  },
+  {
+   "id": "monitor-outdoor-useful",
+   "theme": "monitors",
+   "label": "Finds an outdoor monitor useful",
+   "description": "Whether providers find an outdoor air quality monitor useful.",
+   "type": "single",
+   "n": {
+    "overall": 21,
+    "B": 9,
+    "C": 7,
+    "D": 5
+   },
+   "categories": [
+    {
+     "key": "yes",
+     "label": "Yes",
+     "values": {
+      "overall": {
+       "count": 14,
+       "pct": 66.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "no",
+     "label": "No",
+     "values": {
+      "overall": {
+       "count": 7,
+       "pct": 33.3,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": null,
+   "significance": null,
+   "csv": "/data/survey/csv/monitor-outdoor-useful.csv"
+  }
+ ]
+}

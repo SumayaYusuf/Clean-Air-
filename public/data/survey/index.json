@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "title": "Clear Air Childcare wildfire smoke survey",
+  "place": "Seattle licensed childcare providers",
+  "year": 2023,
+  "n": 134,
+  "zones": {
+   "B": 25,
+   "C": 62,
+   "D": 47
+  },
+  "suppressionThreshold": 5,
+  "significanceThreshold": 0.1,
+  "source": "Clear Air Childcare survey, Seattle, 2023, N=134"
+ },
+ "themes": [
+  {
+   "id": "alerts",
+   "label": "Information & alerts",
+   "file": "/data/survey/alerts.json",
+   "questions": [
+    {
+     "id": "alerts-smoke-sources",
+     "label": "How providers find out about wildfire smoke",
+     "type": "multi",
+     "pair": {
+      "id": "alerts-preferred",
+      "role": "actual"
+     },
+     "significance": null
+    },
+    {
+     "id": "alerts-smoke-type",
+     "label": "Technology vs. word of mouth for smoke alerts",
+     "type": "multi",
+     "pair": null,
+     "significance": {
+      "question": "Q10a",
+      "p": 0.1663,
+      "significant": false,
+      "test": "Chi-square",
+      "threshold": 0.1
+     }
+    },
+    {
+     "id": "alerts-preferred",
+     "label": "How providers would prefer to get smoke alerts",
+     "type": "multi",
+     "pair": {
+      "id": "alerts-smoke-sources",
+      "role": "preferred"
+     },
+     "significance": null
+    },
+    {
+     "id": "alerts-smoke-over",
+     "label": "How providers find out the smoke is over",
+     "type": "multi",
+     "pair": null,
+     "significance": null
+    },
+    {
+     "id": "alerts-events-sources",
+     "label": "How providers find out about events like bad weather",
+     "type": "multi",
+     "pair": null,
+     "significance": null
+    },
+    {
+     "id": "alerts-events-type",
+     "label": "Technology vs. word of mouth for event alerts",
+     "type": "multi",
+     "pair": null,
+     "significance": {
+      "question": "Q9",
+      "p": 0.3013,
+      "significant": false,
+      "test": "Chi-square",
+      "threshold": 0.1
+     }
+    },
+    {
+     "id": "alerts-events-over-sources",
+     "label": "How providers find out an event like bad weather is over",
+     "type": "multi",
+     "pair": null,
+     "significance": null
+    },
+    {
+     "id": "alerts-events-over-type",
+     "label": "Technology vs. word of mouth for learning an event is over",
+     "type": "multi",
+     "pair": null,
+     "significance": {
+      "question": "Q9b",
+      "p": 0.9276,
+      "significant": false,
+      "test": "Chi-square",
+      "threshold": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "risk",
+   "label": "Risk perception",
+   "file": "/data/survey/risk.json",
+   "questions": [
+    {
+     "id": "risk-facility-affected",
+     "label": "Is the facility affected on smoky days?",
+     "type": "single",
+     "pair": null,
+     "significance": {
+      "question": "Q6",
+      "p": 0.0071,
+      "significant": true,
+      "test": "Chi-square",
+      "threshold": 0.1
+     }
+    },
+    {
+     "id": "risk-kids-outdoors",
+     "label": "Share of children affected by smoke outdoors",
+     "type": "single",
+     "pair": null,
+     "significance": {
+      "question": "Q7",
+      "p": 0.2927,
+      "significant": false,
+      "test": "Chi-square",
+      "threshold": 0.1
+     }
+    },
+    {
+     "id": "risk-kids-indoors",
+     "label": "Share of children affected by smoke indoors",
+     "type": "single",
+     "pair": null,
+     "significance": {
+      "question": "Q8",
+      "p": 0.848,
+      "significant": false,
+      "test": "Chi-square",
+      "threshold": 0.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "protect",
+   "label": "Protective actions",
+   "file": "/data/survey/protect.json",
+   "questions": [
+    {
+     "id": "protect-indoors",
+     "label": "What providers do indoors on smoky days",
+     "type": "multi",
+     "pair": null,
+     "significance": null
+    },
+    {
+     "id": "protect-outdoors",
+     "label": "What providers do when it's smoky outdoors",
+     "type": "multi",
+     "pair": null,
+     "significance": null
+    },
+    {
+     "id": "protect-actions",
+     "label": "Ways providers protect children from smoke",
+     "type": "multi",
+     "pair": {
+      "id": "protect-top-two",
+      "role": "actual"
+     },
+     "significance": null
+    },
+    {
+     "id": "protect-top-two",
+     "label": "Top two ways providers would protect children",
+     "type": "multi",
+     "pair": {
+      "id": "protect-actions",
+      "role": "preferred"
+     },
+     "significance": null
+    }
+   ]
+  },
+  {
+   "id": "monitors",
+   "label": "Monitors",
+   "file": "/data/survey/monitors.json",
+   "questions": [
+    {
+     "id": "monitor-indoor-own",
+     "label": "Has an indoor air quality monitor",
+     "type": "single",
+     "pair": null,
+     "significance": {
+      "question": "Q11a",
+      "p": 0.5393,
+      "significant": false,
+      "test": "Chi-square",
+      "threshold": 0.1
+     }
+    },
+    {
+     "id": "monitor-indoor-useful",
+     "label": "Finds an indoor monitor useful",
+     "type": "single",
+     "pair": null,
+     "significance": null
+    },
+    {
+     "id": "monitor-outdoor-own",
+     "label": "Has an outdoor air quality monitor",
+     "type": "single",
+     "pair": null,
+     "significance": {
+      "question": "Q11c",
+      "p": 0.9053,
+      "significant": false,
+      "test": "Chi-square",
+      "threshold": 0.1
+     }
+    },
+    {
+     "id": "monitor-outdoor-useful",
+     "label": "Finds an outdoor monitor useful",
+     "type": "single",
+     "pair": null,
+     "significance": null
+    }
+   ]
+  },
+  {
+   "id": "gov",
+   "label": "Government support",
+   "file": "/data/survey/gov.json",
+   "questions": [
+    {
+     "id": "gov-top-two",
+     "label": "Top two things government should do",
+     "type": "multi",
+     "pair": null,
+     "significance": null
+    }
+   ]
+  }
+ ],
+ "codebook": "/data/survey/codebook.csv"
+}

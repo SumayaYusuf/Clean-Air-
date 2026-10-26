@@ -1,0 +1,14 @@
+# What providers do indoors on smoky days
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),120,,24,,54,,42,
+Close windows,105,87.5,21,87.5,47,87.0,37,88.1
+Run a portable air cleaner,85,70.8,20,83.3,40,74.1,25,59.5
+Run central AC,37,30.8,6,25.0,22,40.7,9,21.4
+Seal windows and doors,20,16.7,"n<5, suppressed","n<5, suppressed",16,29.6,"n<5, suppressed","n<5, suppressed"
+Avoid using the stove,20,16.7,"n<5, suppressed","n<5, suppressed",12,22.2,"n<5, suppressed","n<5, suppressed"
+Give children masks,17,14.2,"n<5, suppressed","n<5, suppressed",12,22.2,"n<5, suppressed","n<5, suppressed"
+Run another kind of AC,12,10.0,"n<5, suppressed","n<5, suppressed",5,9.3,"n<5, suppressed","n<5, suppressed"
+Use a clean indoor room,11,9.2,"n<5, suppressed","n<5, suppressed",11,20.4,"n<5, suppressed","n<5, suppressed"
+Other,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"
+Nothing,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"

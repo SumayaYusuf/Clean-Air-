@@ -1,0 +1,6 @@
+# Technology vs. word of mouth for event alerts
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),123,,22,,58,,43,
+Media or device,107,87.0,21,95.5,49,84.5,37,86.0
+Interpersonal (family or friends),22,17.9,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed",11,25.6

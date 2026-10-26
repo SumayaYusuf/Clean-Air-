@@ -1,0 +1,997 @@
+{
+ "theme": "protect",
+ "questions": [
+  {
+   "id": "protect-indoors",
+   "theme": "protect",
+   "label": "What providers do indoors on smoky days",
+   "description": "Steps providers take inside the facility when it is smoky.",
+   "type": "multi",
+   "n": {
+    "overall": 120,
+    "B": 24,
+    "C": 54,
+    "D": 42
+   },
+   "categories": [
+    {
+     "key": "close_windows",
+     "label": "Close windows",
+     "values": {
+      "overall": {
+       "count": 105,
+       "pct": 87.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": 21,
+       "pct": 87.5,
+       "suppressed": false
+      },
+      "C": {
+       "count": 47,
+       "pct": 87.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 37,
+       "pct": 88.1,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "portable_air",
+     "label": "Run a portable air cleaner",
+     "values": {
+      "overall": {
+       "count": 85,
+       "pct": 70.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": 20,
+       "pct": 83.3,
+       "suppressed": false
+      },
+      "C": {
+       "count": 40,
+       "pct": 74.1,
+       "suppressed": false
+      },
+      "D": {
+       "count": 25,
+       "pct": 59.5,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "central_ac",
+     "label": "Run central AC",
+     "values": {
+      "overall": {
+       "count": 37,
+       "pct": 30.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": 6,
+       "pct": 25.0,
+       "suppressed": false
+      },
+      "C": {
+       "count": 22,
+       "pct": 40.7,
+       "suppressed": false
+      },
+      "D": {
+       "count": 9,
+       "pct": 21.4,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "seal",
+     "label": "Seal windows and doors",
+     "values": {
+      "overall": {
+       "count": 20,
+       "pct": 16.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 16,
+       "pct": 29.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "avoid_stove",
+     "label": "Avoid using the stove",
+     "values": {
+      "overall": {
+       "count": 20,
+       "pct": 16.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 12,
+       "pct": 22.2,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "masks",
+     "label": "Give children masks",
+     "values": {
+      "overall": {
+       "count": 17,
+       "pct": 14.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 12,
+       "pct": 22.2,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "other_ac",
+     "label": "Run another kind of AC",
+     "values": {
+      "overall": {
+       "count": 12,
+       "pct": 10.0,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 5,
+       "pct": 9.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "clean_room",
+     "label": "Use a clean indoor room",
+     "values": {
+      "overall": {
+       "count": 11,
+       "pct": 9.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 11,
+       "pct": 20.4,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "other",
+     "label": "Other",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "nothing",
+     "label": "Nothing",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": null,
+   "significance": null,
+   "csv": "/data/survey/csv/protect-indoors.csv"
+  },
+  {
+   "id": "protect-outdoors",
+   "theme": "protect",
+   "label": "What providers do when it's smoky outdoors",
+   "description": "Steps providers take when outdoor air is smoky.",
+   "type": "multi",
+   "n": {
+    "overall": 117,
+    "B": 21,
+    "C": 54,
+    "D": 42
+   },
+   "categories": [
+    {
+     "key": "keep_inside",
+     "label": "Keep children inside",
+     "values": {
+      "overall": {
+       "count": 111,
+       "pct": 94.9,
+       "suppressed": false
+      },
+      "B": {
+       "count": 20,
+       "pct": 95.2,
+       "suppressed": false
+      },
+      "C": {
+       "count": 52,
+       "pct": 96.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": 39,
+       "pct": 92.9,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "cancel",
+     "label": "Cancel outdoor activities",
+     "values": {
+      "overall": {
+       "count": 80,
+       "pct": 68.4,
+       "suppressed": false
+      },
+      "B": {
+       "count": 20,
+       "pct": 95.2,
+       "suppressed": false
+      },
+      "C": {
+       "count": 43,
+       "pct": 79.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": 17,
+       "pct": 40.5,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "masks",
+     "label": "Give children masks",
+     "values": {
+      "overall": {
+       "count": 46,
+       "pct": 39.3,
+       "suppressed": false
+      },
+      "B": {
+       "count": 5,
+       "pct": 23.8,
+       "suppressed": false
+      },
+      "C": {
+       "count": 21,
+       "pct": 38.9,
+       "suppressed": false
+      },
+      "D": {
+       "count": 20,
+       "pct": 47.6,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "other",
+     "label": "Other",
+     "values": {
+      "overall": {
+       "count": 10,
+       "pct": 8.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 6,
+       "pct": 11.1,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "nothing",
+     "label": "Nothing",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": null,
+   "significance": null,
+   "csv": "/data/survey/csv/protect-outdoors.csv"
+  },
+  {
+   "id": "protect-actions",
+   "theme": "protect",
+   "label": "Ways providers protect children from smoke",
+   "description": "All the ways providers say they protect children from wildfire smoke.",
+   "type": "multi",
+   "n": {
+    "overall": 126,
+    "B": 22,
+    "C": 61,
+    "D": 43
+   },
+   "categories": [
+    {
+     "key": "keep_inside",
+     "label": "Keep children inside",
+     "values": {
+      "overall": {
+       "count": 113,
+       "pct": 89.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": 21,
+       "pct": 95.5,
+       "suppressed": false
+      },
+      "C": {
+       "count": 51,
+       "pct": 83.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": 41,
+       "pct": 95.3,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "cancel",
+     "label": "Cancel outdoor activities",
+     "values": {
+      "overall": {
+       "count": 94,
+       "pct": 74.6,
+       "suppressed": false
+      },
+      "B": {
+       "count": 17,
+       "pct": 77.3,
+       "suppressed": false
+      },
+      "C": {
+       "count": 43,
+       "pct": 70.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": 34,
+       "pct": 79.1,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "close_windows",
+     "label": "Close windows",
+     "values": {
+      "overall": {
+       "count": 93,
+       "pct": 73.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": 17,
+       "pct": 77.3,
+       "suppressed": false
+      },
+      "C": {
+       "count": 44,
+       "pct": 72.1,
+       "suppressed": false
+      },
+      "D": {
+       "count": 32,
+       "pct": 74.4,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "portable_air",
+     "label": "Run a portable air cleaner",
+     "values": {
+      "overall": {
+       "count": 75,
+       "pct": 59.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": 17,
+       "pct": 77.3,
+       "suppressed": false
+      },
+      "C": {
+       "count": 27,
+       "pct": 44.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": 31,
+       "pct": 72.1,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "masks",
+     "label": "Give children masks",
+     "values": {
+      "overall": {
+       "count": 46,
+       "pct": 36.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": 8,
+       "pct": 36.4,
+       "suppressed": false
+      },
+      "C": {
+       "count": 18,
+       "pct": 29.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": 20,
+       "pct": 46.5,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "seal",
+     "label": "Seal windows and doors",
+     "values": {
+      "overall": {
+       "count": 45,
+       "pct": 35.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": 9,
+       "pct": 40.9,
+       "suppressed": false
+      },
+      "C": {
+       "count": 20,
+       "pct": 32.8,
+       "suppressed": false
+      },
+      "D": {
+       "count": 16,
+       "pct": 37.2,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "central_ac",
+     "label": "Run central AC",
+     "values": {
+      "overall": {
+       "count": 43,
+       "pct": 34.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": 11,
+       "pct": 50.0,
+       "suppressed": false
+      },
+      "C": {
+       "count": 15,
+       "pct": 24.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": 17,
+       "pct": 39.5,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "clean_room",
+     "label": "Use a clean indoor room",
+     "values": {
+      "overall": {
+       "count": 38,
+       "pct": 30.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": 9,
+       "pct": 40.9,
+       "suppressed": false
+      },
+      "C": {
+       "count": 13,
+       "pct": 21.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": 16,
+       "pct": 37.2,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "avoid_stove",
+     "label": "Avoid using the stove",
+     "values": {
+      "overall": {
+       "count": 29,
+       "pct": 23.0,
+       "suppressed": false
+      },
+      "B": {
+       "count": 8,
+       "pct": 36.4,
+       "suppressed": false
+      },
+      "C": {
+       "count": 11,
+       "pct": 18.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 10,
+       "pct": 23.3,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "other_ac",
+     "label": "Run another kind of AC",
+     "values": {
+      "overall": {
+       "count": 21,
+       "pct": 16.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 11,
+       "pct": 25.6,
+       "suppressed": false
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": {
+    "id": "protect-top-two",
+    "role": "actual"
+   },
+   "significance": null,
+   "csv": "/data/survey/csv/protect-actions.csv"
+  },
+  {
+   "id": "protect-top-two",
+   "theme": "protect",
+   "label": "Top two ways providers would protect children",
+   "description": "The two ways providers think work best to protect children from wildfire smoke.",
+   "type": "multi",
+   "n": {
+    "overall": 127,
+    "B": 23,
+    "C": 61,
+    "D": 43
+   },
+   "categories": [
+    {
+     "key": "keep_inside",
+     "label": "Keep children inside",
+     "values": {
+      "overall": {
+       "count": 91,
+       "pct": 71.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": 17,
+       "pct": 73.9,
+       "suppressed": false
+      },
+      "C": {
+       "count": 39,
+       "pct": 63.9,
+       "suppressed": false
+      },
+      "D": {
+       "count": 35,
+       "pct": 81.4,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "cancel",
+     "label": "Cancel outdoor activities",
+     "values": {
+      "overall": {
+       "count": 38,
+       "pct": 29.9,
+       "suppressed": false
+      },
+      "B": {
+       "count": 5,
+       "pct": 21.7,
+       "suppressed": false
+      },
+      "C": {
+       "count": 18,
+       "pct": 29.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": 15,
+       "pct": 34.9,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "close_windows",
+     "label": "Close windows",
+     "values": {
+      "overall": {
+       "count": 34,
+       "pct": 26.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": 8,
+       "pct": 34.8,
+       "suppressed": false
+      },
+      "C": {
+       "count": 16,
+       "pct": 26.2,
+       "suppressed": false
+      },
+      "D": {
+       "count": 10,
+       "pct": 23.3,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "portable_air",
+     "label": "Run a portable air cleaner",
+     "values": {
+      "overall": {
+       "count": 32,
+       "pct": 25.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": 8,
+       "pct": 34.8,
+       "suppressed": false
+      },
+      "C": {
+       "count": 14,
+       "pct": 23.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 10,
+       "pct": 23.3,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "masks",
+     "label": "Give children masks",
+     "values": {
+      "overall": {
+       "count": 7,
+       "pct": 5.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "seal",
+     "label": "Seal windows and doors",
+     "values": {
+      "overall": {
+       "count": 6,
+       "pct": 4.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "central_ac",
+     "label": "Run central AC",
+     "values": {
+      "overall": {
+       "count": 16,
+       "pct": 12.6,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 7,
+       "pct": 11.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "clean_room",
+     "label": "Use a clean indoor room",
+     "values": {
+      "overall": {
+       "count": 8,
+       "pct": 6.3,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 5,
+       "pct": 8.2,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "avoid_stove",
+     "label": "Avoid using the stove",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "other_ac",
+     "label": "Run another kind of AC",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": "Respondents picked two, so these shares run lower than the 'all that apply' question.",
+   "pair": {
+    "id": "protect-actions",
+    "role": "preferred"
+   },
+   "significance": null,
+   "csv": "/data/survey/csv/protect-top-two.csv"
+  }
+ ]
+}

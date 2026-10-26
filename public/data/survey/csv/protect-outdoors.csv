@@ -1,0 +1,9 @@
+# What providers do when it's smoky outdoors
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),117,,21,,54,,42,
+Keep children inside,111,94.9,20,95.2,52,96.3,39,92.9
+Cancel outdoor activities,80,68.4,20,95.2,43,79.6,17,40.5
+Give children masks,46,39.3,5,23.8,21,38.9,20,47.6
+Other,10,8.5,"n<5, suppressed","n<5, suppressed",6,11.1,"n<5, suppressed","n<5, suppressed"
+Nothing,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"

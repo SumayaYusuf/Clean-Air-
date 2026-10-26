@@ -1,0 +1,12 @@
+# How providers find out about wildfire smoke
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),123,,24,,53,,46,
+Cell phone alert,55,44.7,12,50.0,23,43.4,20,43.5
+Computer alert or news site,43,35.0,13,54.2,15,28.3,15,32.6
+Television or radio,67,54.5,9,37.5,28,52.8,30,65.2
+Family or friends,17,13.8,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed",12,26.1
+Supervisor,17,13.8,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed",12,26.1
+A child's parent or guardian,8,6.5,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed",6,13.0
+Other,9,7.3,5,20.8,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"
+I don't always find out,8,6.5,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"

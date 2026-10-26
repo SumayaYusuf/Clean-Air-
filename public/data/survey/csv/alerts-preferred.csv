@@ -1,0 +1,11 @@
+# How providers would prefer to get smoke alerts
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),130,,23,,61,,46,
+Cell phone alert,82,63.1,14,60.9,40,65.6,28,60.9
+Computer alert or news site,60,46.2,10,43.5,26,42.6,24,52.2
+Television or radio,31,23.8,5,21.7,14,23.0,12,26.1
+Family or friends,5,3.8,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"
+Supervisor,5,3.8,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"
+A child's parent or guardian,"n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed","n<5, suppressed"
+An air monitor showing the risk level,38,29.2,10,43.5,20,32.8,8,17.4

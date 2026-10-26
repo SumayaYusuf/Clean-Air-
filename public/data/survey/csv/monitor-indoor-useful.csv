@@ -1,0 +1,6 @@
+# Finds an indoor monitor useful
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),82,,18,,54,,10,
+Yes,36,43.9,"n<5, suppressed","n<5, suppressed",20,37.0,"n<5, suppressed","n<5, suppressed"
+No,46,56.1,"n<5, suppressed","n<5, suppressed",34,63.0,"n<5, suppressed","n<5, suppressed"

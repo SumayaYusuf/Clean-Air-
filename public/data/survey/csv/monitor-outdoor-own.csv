@@ -1,0 +1,6 @@
+# Has an outdoor air quality monitor
+"# Clear Air Childcare survey, Seattle, 2023. Aggregate counts only; cells under 5 respondents suppressed."
+response,all_providers_count,all_providers_percent,zone_B_count,zone_B_percent,zone_C_count,zone_C_percent,zone_D_count,zone_D_percent
+Respondents (n),119,,22,,57,,40,
+Yes,14,11.8,"n<5, suppressed","n<5, suppressed",7,12.3,"n<5, suppressed","n<5, suppressed"
+No,105,88.2,"n<5, suppressed","n<5, suppressed",50,87.7,"n<5, suppressed","n<5, suppressed"

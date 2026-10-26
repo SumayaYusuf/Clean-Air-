@@ -1,0 +1,366 @@
+{
+ "theme": "risk",
+ "questions": [
+  {
+   "id": "risk-facility-affected",
+   "theme": "risk",
+   "label": "Is the facility affected on smoky days?",
+   "description": "Whether wildfire smoke affects the childcare facility, and whether that is a problem.",
+   "type": "single",
+   "n": {
+    "overall": 121,
+    "B": 24,
+    "C": 56,
+    "D": 41
+   },
+   "categories": [
+    {
+     "key": "not_affected",
+     "label": "Not affected",
+     "values": {
+      "overall": {
+       "count": 32,
+       "pct": 26.4,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 16,
+       "pct": 39.0,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "affected_no_problem",
+     "label": "Affected, but not a problem",
+     "values": {
+      "overall": {
+       "count": 46,
+       "pct": 38.0,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 22,
+       "pct": 39.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "affected",
+     "label": "Affected",
+     "values": {
+      "overall": {
+       "count": 43,
+       "pct": 35.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": 13,
+       "pct": 54.2,
+       "suppressed": false
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": "The zone test compared 'Not affected' with the two 'Affected' answers combined.",
+   "pair": null,
+   "significance": {
+    "question": "Q6",
+    "p": 0.0071,
+    "significant": true,
+    "test": "Chi-square",
+    "threshold": 0.1
+   },
+   "csv": "/data/survey/csv/risk-facility-affected.csv"
+  },
+  {
+   "id": "risk-kids-outdoors",
+   "theme": "risk",
+   "label": "Share of children affected by smoke outdoors",
+   "description": "Providers' estimate of the share of children in their care affected by wildfire smoke when outdoors.",
+   "type": "single",
+   "n": {
+    "overall": 123,
+    "B": 24,
+    "C": 56,
+    "D": 43
+   },
+   "categories": [
+    {
+     "key": "none",
+     "label": "None",
+     "values": {
+      "overall": {
+       "count": 27,
+       "pct": 22.0,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 15,
+       "pct": 34.9,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "lt10",
+     "label": "Fewer than 10%",
+     "values": {
+      "overall": {
+       "count": 48,
+       "pct": 39.0,
+       "suppressed": false
+      },
+      "B": {
+       "count": 15,
+       "pct": 62.5,
+       "suppressed": false
+      },
+      "C": {
+       "count": 16,
+       "pct": 28.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": 17,
+       "pct": 39.5,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "10to50",
+     "label": "10% to 50%",
+     "values": {
+      "overall": {
+       "count": 33,
+       "pct": 26.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 22,
+       "pct": 39.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "gt50",
+     "label": "More than 50%",
+     "values": {
+      "overall": {
+       "count": 15,
+       "pct": 12.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": "The zone test compared 10% or fewer with more than 10%.",
+   "pair": null,
+   "significance": {
+    "question": "Q7",
+    "p": 0.2927,
+    "significant": false,
+    "test": "Chi-square",
+    "threshold": 0.1
+   },
+   "csv": "/data/survey/csv/risk-kids-outdoors.csv"
+  },
+  {
+   "id": "risk-kids-indoors",
+   "theme": "risk",
+   "label": "Share of children affected by smoke indoors",
+   "description": "Providers' estimate of the share of children in their care affected by wildfire smoke while indoors.",
+   "type": "single",
+   "n": {
+    "overall": 123,
+    "B": 24,
+    "C": 56,
+    "D": 43
+   },
+   "categories": [
+    {
+     "key": "none",
+     "label": "None",
+     "values": {
+      "overall": {
+       "count": 46,
+       "pct": 37.4,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 22,
+       "pct": 39.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "lt10",
+     "label": "Fewer than 10%",
+     "values": {
+      "overall": {
+       "count": 53,
+       "pct": 43.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": 16,
+       "pct": 66.7,
+       "suppressed": false
+      },
+      "C": {
+       "count": 25,
+       "pct": 44.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": 12,
+       "pct": 27.9,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "10to50",
+     "label": "10% to 50%",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": 5,
+       "pct": 20.8,
+       "suppressed": false
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 7,
+       "pct": 16.3,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "gt50",
+     "label": "More than 50%",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": "The zone test compared 10% or fewer with more than 10%.",
+   "pair": null,
+   "significance": {
+    "question": "Q8",
+    "p": 0.848,
+    "significant": false,
+    "test": "Chi-square",
+    "threshold": 0.1
+   },
+   "csv": "/data/survey/csv/risk-kids-indoors.csv"
+  }
+ ]
+}

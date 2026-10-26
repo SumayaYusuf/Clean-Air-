@@ -1,0 +1,1351 @@
+{
+ "theme": "alerts",
+ "questions": [
+  {
+   "id": "alerts-smoke-sources",
+   "theme": "alerts",
+   "label": "How providers find out about wildfire smoke",
+   "description": "Sources providers use to learn that wildfire smoke may affect their childcare setting.",
+   "type": "multi",
+   "n": {
+    "overall": 123,
+    "B": 24,
+    "C": 53,
+    "D": 46
+   },
+   "categories": [
+    {
+     "key": "cell",
+     "label": "Cell phone alert",
+     "values": {
+      "overall": {
+       "count": 55,
+       "pct": 44.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": 12,
+       "pct": 50.0,
+       "suppressed": false
+      },
+      "C": {
+       "count": 23,
+       "pct": 43.4,
+       "suppressed": false
+      },
+      "D": {
+       "count": 20,
+       "pct": 43.5,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "computer",
+     "label": "Computer alert or news site",
+     "values": {
+      "overall": {
+       "count": 43,
+       "pct": 35.0,
+       "suppressed": false
+      },
+      "B": {
+       "count": 13,
+       "pct": 54.2,
+       "suppressed": false
+      },
+      "C": {
+       "count": 15,
+       "pct": 28.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": 15,
+       "pct": 32.6,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "tv_radio",
+     "label": "Television or radio",
+     "values": {
+      "overall": {
+       "count": 67,
+       "pct": 54.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": 9,
+       "pct": 37.5,
+       "suppressed": false
+      },
+      "C": {
+       "count": 28,
+       "pct": 52.8,
+       "suppressed": false
+      },
+      "D": {
+       "count": 30,
+       "pct": 65.2,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "family_friend",
+     "label": "Family or friends",
+     "values": {
+      "overall": {
+       "count": 17,
+       "pct": 13.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 12,
+       "pct": 26.1,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "supervisor",
+     "label": "Supervisor",
+     "values": {
+      "overall": {
+       "count": 17,
+       "pct": 13.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 12,
+       "pct": 26.1,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "parent",
+     "label": "A child's parent or guardian",
+     "values": {
+      "overall": {
+       "count": 8,
+       "pct": 6.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 6,
+       "pct": 13.0,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "other",
+     "label": "Other",
+     "values": {
+      "overall": {
+       "count": 9,
+       "pct": 7.3,
+       "suppressed": false
+      },
+      "B": {
+       "count": 5,
+       "pct": 20.8,
+       "suppressed": false
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "unknown",
+     "label": "I don't always find out",
+     "values": {
+      "overall": {
+       "count": 8,
+       "pct": 6.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": "Respondents could pick up to two sources.",
+   "pair": {
+    "id": "alerts-preferred",
+    "role": "actual"
+   },
+   "significance": null,
+   "csv": "/data/survey/csv/alerts-smoke-sources.csv"
+  },
+  {
+   "id": "alerts-smoke-type",
+   "theme": "alerts",
+   "label": "Technology vs. word of mouth for smoke alerts",
+   "description": "Whether providers hear about wildfire smoke through media or devices, or from other people.",
+   "type": "multi",
+   "n": {
+    "overall": 123,
+    "B": 24,
+    "C": 53,
+    "D": 46
+   },
+   "categories": [
+    {
+     "key": "media",
+     "label": "Media or device",
+     "values": {
+      "overall": {
+       "count": 86,
+       "pct": 69.9,
+       "suppressed": false
+      },
+      "B": {
+       "count": 18,
+       "pct": 75.0,
+       "suppressed": false
+      },
+      "C": {
+       "count": 35,
+       "pct": 66.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 33,
+       "pct": 71.7,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "interpersonal",
+     "label": "Interpersonal (word of mouth)",
+     "values": {
+      "overall": {
+       "count": 30,
+       "pct": 24.4,
+       "suppressed": false
+      },
+      "B": {
+       "count": 6,
+       "pct": 25.0,
+       "suppressed": false
+      },
+      "C": {
+       "count": 7,
+       "pct": 13.2,
+       "suppressed": false
+      },
+      "D": {
+       "count": 17,
+       "pct": 37.0,
+       "suppressed": false
+      }
+     }
+    }
+   ],
+   "note": "Interpersonal covers family or friends, a supervisor, or a child's parent or guardian. A provider can be in both groups.",
+   "pair": null,
+   "significance": {
+    "question": "Q10a",
+    "p": 0.1663,
+    "significant": false,
+    "test": "Chi-square",
+    "threshold": 0.1
+   },
+   "csv": "/data/survey/csv/alerts-smoke-type.csv"
+  },
+  {
+   "id": "alerts-preferred",
+   "theme": "alerts",
+   "label": "How providers would prefer to get smoke alerts",
+   "description": "The sources providers said they would most like to receive wildfire smoke information from.",
+   "type": "multi",
+   "n": {
+    "overall": 130,
+    "B": 23,
+    "C": 61,
+    "D": 46
+   },
+   "categories": [
+    {
+     "key": "cell",
+     "label": "Cell phone alert",
+     "values": {
+      "overall": {
+       "count": 82,
+       "pct": 63.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": 14,
+       "pct": 60.9,
+       "suppressed": false
+      },
+      "C": {
+       "count": 40,
+       "pct": 65.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": 28,
+       "pct": 60.9,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "computer",
+     "label": "Computer alert or news site",
+     "values": {
+      "overall": {
+       "count": 60,
+       "pct": 46.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": 10,
+       "pct": 43.5,
+       "suppressed": false
+      },
+      "C": {
+       "count": 26,
+       "pct": 42.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": 24,
+       "pct": 52.2,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "tv_radio",
+     "label": "Television or radio",
+     "values": {
+      "overall": {
+       "count": 31,
+       "pct": 23.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": 5,
+       "pct": 21.7,
+       "suppressed": false
+      },
+      "C": {
+       "count": 14,
+       "pct": 23.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 12,
+       "pct": 26.1,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "family_friend",
+     "label": "Family or friends",
+     "values": {
+      "overall": {
+       "count": 5,
+       "pct": 3.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "supervisor",
+     "label": "Supervisor",
+     "values": {
+      "overall": {
+       "count": 5,
+       "pct": 3.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "parent",
+     "label": "A child's parent or guardian",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "monitor",
+     "label": "An air monitor showing the risk level",
+     "values": {
+      "overall": {
+       "count": 38,
+       "pct": 29.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": 10,
+       "pct": 43.5,
+       "suppressed": false
+      },
+      "C": {
+       "count": 20,
+       "pct": 32.8,
+       "suppressed": false
+      },
+      "D": {
+       "count": 8,
+       "pct": 17.4,
+       "suppressed": false
+      }
+     }
+    }
+   ],
+   "note": "The workbook labels two columns as TV/radio and none as cell phone; the first is shown here as cell phone alerts pending confirmation.",
+   "pair": {
+    "id": "alerts-smoke-sources",
+    "role": "preferred"
+   },
+   "significance": null,
+   "csv": "/data/survey/csv/alerts-preferred.csv"
+  },
+  {
+   "id": "alerts-smoke-over",
+   "theme": "alerts",
+   "label": "How providers find out the smoke is over",
+   "description": "Sources providers use to learn that a wildfire smoke event has ended.",
+   "type": "multi",
+   "n": {
+    "overall": 126,
+    "B": 24,
+    "C": 56,
+    "D": 46
+   },
+   "categories": [
+    {
+     "key": "cell",
+     "label": "Cell phone alert",
+     "values": {
+      "overall": {
+       "count": 54,
+       "pct": 42.9,
+       "suppressed": false
+      },
+      "B": {
+       "count": 10,
+       "pct": 41.7,
+       "suppressed": false
+      },
+      "C": {
+       "count": 22,
+       "pct": 39.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": 22,
+       "pct": 47.8,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "computer",
+     "label": "Computer alert or news site",
+     "values": {
+      "overall": {
+       "count": 50,
+       "pct": 39.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": 13,
+       "pct": 54.2,
+       "suppressed": false
+      },
+      "C": {
+       "count": 14,
+       "pct": 25.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 23,
+       "pct": 50.0,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "tv_radio",
+     "label": "Television or radio",
+     "values": {
+      "overall": {
+       "count": 66,
+       "pct": 52.4,
+       "suppressed": false
+      },
+      "B": {
+       "count": 9,
+       "pct": 37.5,
+       "suppressed": false
+      },
+      "C": {
+       "count": 28,
+       "pct": 50.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 29,
+       "pct": 63.0,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "family_friend",
+     "label": "Family or friends",
+     "values": {
+      "overall": {
+       "count": 19,
+       "pct": 15.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 11,
+       "pct": 19.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "supervisor",
+     "label": "Supervisor",
+     "values": {
+      "overall": {
+       "count": 12,
+       "pct": 9.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 7,
+       "pct": 12.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "parent",
+     "label": "A child's parent or guardian",
+     "values": {
+      "overall": {
+       "count": 16,
+       "pct": 12.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 8,
+       "pct": 14.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "other",
+     "label": "Other",
+     "values": {
+      "overall": {
+       "count": 14,
+       "pct": 11.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 7,
+       "pct": 12.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "unknown",
+     "label": "I don't always find out",
+     "values": {
+      "overall": {
+       "count": 14,
+       "pct": 11.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 6,
+       "pct": 10.7,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": "Respondents could pick up to two sources.",
+   "pair": null,
+   "significance": null,
+   "csv": "/data/survey/csv/alerts-smoke-over.csv"
+  },
+  {
+   "id": "alerts-events-sources",
+   "theme": "alerts",
+   "label": "How providers find out about events like bad weather",
+   "description": "Sources providers use to learn about any event that may affect their childcare setting, such as bad weather.",
+   "type": "multi",
+   "n": {
+    "overall": 123,
+    "B": 22,
+    "C": 58,
+    "D": 43
+   },
+   "categories": [
+    {
+     "key": "cell",
+     "label": "Cell phone alert",
+     "values": {
+      "overall": {
+       "count": 66,
+       "pct": 53.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": 14,
+       "pct": 63.6,
+       "suppressed": false
+      },
+      "C": {
+       "count": 33,
+       "pct": 56.9,
+       "suppressed": false
+      },
+      "D": {
+       "count": 19,
+       "pct": 44.2,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "computer",
+     "label": "Computer alert or news site",
+     "values": {
+      "overall": {
+       "count": 49,
+       "pct": 39.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": 16,
+       "pct": 72.7,
+       "suppressed": false
+      },
+      "C": {
+       "count": 18,
+       "pct": 31.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 15,
+       "pct": 34.9,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "tv_radio",
+     "label": "Television or radio",
+     "values": {
+      "overall": {
+       "count": 62,
+       "pct": 50.4,
+       "suppressed": false
+      },
+      "B": {
+       "count": 7,
+       "pct": 31.8,
+       "suppressed": false
+      },
+      "C": {
+       "count": 28,
+       "pct": 48.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": 27,
+       "pct": 62.8,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "family_friend",
+     "label": "Family or friends",
+     "values": {
+      "overall": {
+       "count": 22,
+       "pct": 17.9,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 11,
+       "pct": 25.6,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "supervisor",
+     "label": "Supervisor",
+     "values": {
+      "overall": {
+       "count": 13,
+       "pct": 10.6,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 8,
+       "pct": 13.8,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "parent",
+     "label": "A child's parent or guardian",
+     "values": {
+      "overall": {
+       "count": 11,
+       "pct": 8.9,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 7,
+       "pct": 16.3,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "other",
+     "label": "Other",
+     "values": {
+      "overall": {
+       "count": 8,
+       "pct": 6.5,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "unknown",
+     "label": "I don't always find out",
+     "values": {
+      "overall": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": null,
+   "significance": null,
+   "csv": "/data/survey/csv/alerts-events-sources.csv"
+  },
+  {
+   "id": "alerts-events-type",
+   "theme": "alerts",
+   "label": "Technology vs. word of mouth for event alerts",
+   "description": "Whether providers hear about events like bad weather through media or devices, or from family and friends.",
+   "type": "multi",
+   "n": {
+    "overall": 123,
+    "B": 22,
+    "C": 58,
+    "D": 43
+   },
+   "categories": [
+    {
+     "key": "media",
+     "label": "Media or device",
+     "values": {
+      "overall": {
+       "count": 107,
+       "pct": 87.0,
+       "suppressed": false
+      },
+      "B": {
+       "count": 21,
+       "pct": 95.5,
+       "suppressed": false
+      },
+      "C": {
+       "count": 49,
+       "pct": 84.5,
+       "suppressed": false
+      },
+      "D": {
+       "count": 37,
+       "pct": 86.0,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "interpersonal",
+     "label": "Interpersonal (family or friends)",
+     "values": {
+      "overall": {
+       "count": 22,
+       "pct": 17.9,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": 11,
+       "pct": 25.6,
+       "suppressed": false
+      }
+     }
+    }
+   ],
+   "note": "Grouped as in the research team's analysis: interpersonal here counts family or friends only.",
+   "pair": null,
+   "significance": {
+    "question": "Q9",
+    "p": 0.3013,
+    "significant": false,
+    "test": "Chi-square",
+    "threshold": 0.1
+   },
+   "csv": "/data/survey/csv/alerts-events-type.csv"
+  },
+  {
+   "id": "alerts-events-over-sources",
+   "theme": "alerts",
+   "label": "How providers find out an event like bad weather is over",
+   "description": "Sources providers use to learn that an event affecting their setting has ended.",
+   "type": "multi",
+   "n": {
+    "overall": 122,
+    "B": 22,
+    "C": 54,
+    "D": 46
+   },
+   "categories": [
+    {
+     "key": "cell",
+     "label": "Cell phone alert",
+     "values": {
+      "overall": {
+       "count": 60,
+       "pct": 49.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": 11,
+       "pct": 50.0,
+       "suppressed": false
+      },
+      "C": {
+       "count": 27,
+       "pct": 50.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": 22,
+       "pct": 47.8,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "computer",
+     "label": "Computer alert or news site",
+     "values": {
+      "overall": {
+       "count": 48,
+       "pct": 39.3,
+       "suppressed": false
+      },
+      "B": {
+       "count": 15,
+       "pct": 68.2,
+       "suppressed": false
+      },
+      "C": {
+       "count": 18,
+       "pct": 33.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": 15,
+       "pct": 32.6,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "tv_radio",
+     "label": "Television or radio",
+     "values": {
+      "overall": {
+       "count": 66,
+       "pct": 54.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": 8,
+       "pct": 36.4,
+       "suppressed": false
+      },
+      "C": {
+       "count": 32,
+       "pct": 59.3,
+       "suppressed": false
+      },
+      "D": {
+       "count": 26,
+       "pct": 56.5,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "family_friend",
+     "label": "Family or friends",
+     "values": {
+      "overall": {
+       "count": 21,
+       "pct": 17.2,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 11,
+       "pct": 20.4,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "supervisor",
+     "label": "Supervisor",
+     "values": {
+      "overall": {
+       "count": 13,
+       "pct": 10.7,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": 7,
+       "pct": 13.0,
+       "suppressed": false
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "parent",
+     "label": "A child's parent or guardian",
+     "values": {
+      "overall": {
+       "count": 5,
+       "pct": 4.1,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "other",
+     "label": "Other",
+     "values": {
+      "overall": {
+       "count": 8,
+       "pct": 6.6,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    },
+    {
+     "key": "unknown",
+     "label": "I don't always find out",
+     "values": {
+      "overall": {
+       "count": 8,
+       "pct": 6.6,
+       "suppressed": false
+      },
+      "B": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "C": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      },
+      "D": {
+       "count": null,
+       "pct": null,
+       "suppressed": true
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": null,
+   "significance": null,
+   "csv": "/data/survey/csv/alerts-events-over-sources.csv"
+  },
+  {
+   "id": "alerts-events-over-type",
+   "theme": "alerts",
+   "label": "Technology vs. word of mouth for learning an event is over",
+   "description": "Whether providers learn an event has ended through media or devices, or from other people.",
+   "type": "multi",
+   "n": {
+    "overall": 122,
+    "B": 22,
+    "C": 54,
+    "D": 46
+   },
+   "categories": [
+    {
+     "key": "media",
+     "label": "Media or device",
+     "values": {
+      "overall": {
+       "count": 101,
+       "pct": 82.8,
+       "suppressed": false
+      },
+      "B": {
+       "count": 18,
+       "pct": 81.8,
+       "suppressed": false
+      },
+      "C": {
+       "count": 46,
+       "pct": 85.2,
+       "suppressed": false
+      },
+      "D": {
+       "count": 37,
+       "pct": 80.4,
+       "suppressed": false
+      }
+     }
+    },
+    {
+     "key": "interpersonal",
+     "label": "Interpersonal (word of mouth)",
+     "values": {
+      "overall": {
+       "count": 33,
+       "pct": 27.0,
+       "suppressed": false
+      },
+      "B": {
+       "count": 5,
+       "pct": 22.7,
+       "suppressed": false
+      },
+      "C": {
+       "count": 16,
+       "pct": 29.6,
+       "suppressed": false
+      },
+      "D": {
+       "count": 12,
+       "pct": 26.1,
+       "suppressed": false
+      }
+     }
+    }
+   ],
+   "note": null,
+   "pair": null,
+   "significance": {
+    "question": "Q9b",
+    "p": 0.9276,
+    "significant": false,
+    "test": "Chi-square",
+    "threshold": 0.1
+   },
+   "csv": "/data/survey/csv/alerts-events-over-type.csv"
+  }
+ ]
+}
