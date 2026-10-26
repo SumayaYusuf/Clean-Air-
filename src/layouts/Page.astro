@@ -44,6 +44,47 @@ const { title } = Astro.props;
   </div>
 </BaseLayout>
 
+<script>
+  // Scroll reveal for every section below the hero (styles in global.css).
+  // Each item reveals once; items that come into view together stagger, so a
+  // row of cards arrives left to right.
+  const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  if (motionOK && 'IntersectionObserver' in window) {
+    const targets: Element[] = [];
+
+    // A container's children are the targets, except that lists contribute
+    // their items, and wrappers holding a list are opened up to reach it.
+    const collect = (el: Element) => {
+      for (const child of el.children) {
+        if (child.matches('ul, ol')) targets.push(...child.children);
+        else if (child.querySelector('ul, ol')) collect(child);
+        else targets.push(child);
+      }
+    };
+    document.querySelectorAll('main .cac-container').forEach(collect);
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((e) => e.isIntersecting)
+          .forEach((e, i) => {
+            (e.target as HTMLElement).style.setProperty('--reveal-delay', `${Math.min(i, 5) * 80}ms`);
+            e.target.classList.add('is-revealed');
+            io.unobserve(e.target);
+          });
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+
+    for (const t of targets) {
+      t.setAttribute('data-reveal', '');
+      io.observe(t);
+    }
+    document.documentElement.classList.add('reveal-on');
+  }
+</script>
+
 <style>
   section {
     padding: 0px 48px;
