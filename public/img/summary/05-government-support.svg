@@ -1,0 +1,2205 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="576pt" height="323.28pt" viewBox="0 0 576 323.28" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-10-26T00:05:33.012475</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 323.28 
+L 576 323.28 
+L 576 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 172.8 290.88 
+L 541.44 290.88 
+L 541.44 72 
+L 172.8 72 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 172.8 290.88 
+L 172.8 72 
+" clip-path="url(#p6cab37e1fe)" style="fill: none; stroke: #e3ecee; stroke-linecap: round"/>
+     </g>
+     <g id="text_1">
+      <!-- 0% -->
+      <g style="fill: #5e7a80" transform="translate(166.878281 303.306563) scale(0.09 -0.09)">
+       <defs>
+        <path id="Outfit-Regular-30" d="M 2112 -64 
+Q 1613 -64 1200 217 
+Q 787 499 544 1014 
+Q 301 1530 301 2227 
+Q 301 2925 541 3437 
+Q 781 3949 1190 4227 
+Q 1600 4506 2099 4506 
+Q 2598 4506 3004 4227 
+Q 3411 3949 3654 3437 
+Q 3898 2925 3898 2221 
+Q 3898 1523 3658 1011 
+Q 3418 499 3011 217 
+Q 2605 -64 2112 -64 
+z
+M 2099 506 
+Q 2624 506 2957 941 
+Q 3290 1376 3290 2227 
+Q 3290 3066 2954 3504 
+Q 2618 3942 2099 3942 
+Q 1574 3942 1241 3507 
+Q 909 3072 909 2227 
+Q 909 1376 1241 941 
+Q 1574 506 2099 506 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-25" d="M 1216 2707 
+Q 966 2707 761 2828 
+Q 557 2950 438 3152 
+Q 320 3354 320 3610 
+Q 320 3859 438 4060 
+Q 557 4262 761 4384 
+Q 966 4506 1216 4506 
+Q 1472 4506 1677 4384 
+Q 1882 4262 2003 4060 
+Q 2125 3859 2125 3610 
+Q 2125 3354 2003 3152 
+Q 1882 2950 1677 2828 
+Q 1472 2707 1216 2707 
+z
+M 397 0 
+L 3245 4442 
+L 3827 4442 
+L 979 0 
+L 397 0 
+z
+M 1216 3162 
+Q 1408 3162 1529 3286 
+Q 1651 3411 1651 3610 
+Q 1651 3808 1526 3929 
+Q 1402 4051 1216 4051 
+Q 1030 4051 912 3929 
+Q 794 3808 794 3610 
+Q 794 3411 912 3286 
+Q 1030 3162 1216 3162 
+z
+M 3002 -64 
+Q 2752 -64 2547 54 
+Q 2342 173 2220 377 
+Q 2099 582 2099 838 
+Q 2099 1088 2220 1289 
+Q 2342 1491 2544 1612 
+Q 2746 1734 3002 1734 
+Q 3251 1734 3456 1612 
+Q 3661 1491 3785 1289 
+Q 3910 1088 3910 838 
+Q 3910 582 3788 377 
+Q 3667 173 3462 54 
+Q 3258 -64 3002 -64 
+z
+M 3002 390 
+Q 3194 390 3315 515 
+Q 3437 640 3437 838 
+Q 3437 1030 3312 1155 
+Q 3187 1280 3002 1280 
+Q 2816 1280 2694 1155 
+Q 2573 1030 2573 838 
+Q 2573 640 2694 515 
+Q 2816 390 3002 390 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-30"/>
+       <use xlink:href="#Outfit-Regular-25" transform="translate(65.599991 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <path d="M 225.462857 290.88 
+L 225.462857 72 
+" clip-path="url(#p6cab37e1fe)" style="fill: none; stroke: #e3ecee; stroke-linecap: round"/>
+     </g>
+     <g id="text_2">
+      <!-- 10% -->
+      <g style="fill: #5e7a80" transform="translate(217.979498 303.306563) scale(0.09 -0.09)">
+       <defs>
+        <path id="Outfit-Regular-31" d="M 1107 0 
+L 1107 3904 
+L 198 3904 
+L 198 4442 
+L 1702 4442 
+L 1702 0 
+L 1107 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-31"/>
+       <use xlink:href="#Outfit-Regular-30" transform="translate(34.699997 0)"/>
+       <use xlink:href="#Outfit-Regular-25" transform="translate(100.299988 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <path d="M 278.125714 290.88 
+L 278.125714 72 
+" clip-path="url(#p6cab37e1fe)" style="fill: none; stroke: #e3ecee; stroke-linecap: round"/>
+     </g>
+     <g id="text_3">
+      <!-- 20% -->
+      <g style="fill: #5e7a80" transform="translate(269.769777 303.306563) scale(0.09 -0.09)">
+       <defs>
+        <path id="Outfit-Regular-32" d="M 211 0 
+L 211 365 
+L 1850 2093 
+Q 2099 2349 2240 2537 
+Q 2381 2726 2441 2886 
+Q 2502 3046 2502 3219 
+Q 2502 3558 2284 3750 
+Q 2067 3942 1722 3942 
+Q 1382 3942 1126 3779 
+Q 870 3616 672 3277 
+L 250 3629 
+Q 768 4506 1741 4506 
+Q 2150 4506 2454 4346 
+Q 2758 4186 2924 3894 
+Q 3091 3603 3091 3226 
+Q 3091 2950 3024 2732 
+Q 2957 2515 2787 2284 
+Q 2618 2054 2317 1747 
+L 1146 538 
+L 3194 538 
+L 3194 0 
+L 211 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-32"/>
+       <use xlink:href="#Outfit-Regular-30" transform="translate(54.099991 0)"/>
+       <use xlink:href="#Outfit-Regular-25" transform="translate(119.699982 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <path d="M 330.788571 290.88 
+L 330.788571 72 
+" clip-path="url(#p6cab37e1fe)" style="fill: none; stroke: #e3ecee; stroke-linecap: round"/>
+     </g>
+     <g id="text_4">
+      <!-- 30% -->
+      <g style="fill: #5e7a80" transform="translate(322.445993 303.306563) scale(0.09 -0.09)">
+       <defs>
+        <path id="Outfit-Regular-33" d="M 1581 -64 
+Q 691 -64 192 576 
+L 602 986 
+Q 749 762 1005 630 
+Q 1261 499 1574 499 
+Q 2010 499 2278 745 
+Q 2547 992 2547 1402 
+Q 2547 1811 2275 2054 
+Q 2003 2298 1542 2298 
+Q 1312 2298 1088 2234 
+L 1088 2598 
+L 2234 3904 
+L 403 3904 
+L 403 4442 
+L 3104 4442 
+L 3104 4083 
+L 1882 2701 
+L 1888 2701 
+Q 2246 2701 2531 2531 
+Q 2816 2362 2985 2064 
+Q 3155 1766 3155 1370 
+Q 3155 947 2953 624 
+Q 2752 301 2400 118 
+Q 2048 -64 1581 -64 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-33"/>
+       <use xlink:href="#Outfit-Regular-30" transform="translate(53.799988 0)"/>
+       <use xlink:href="#Outfit-Regular-25" transform="translate(119.399979 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <path d="M 383.451429 290.88 
+L 383.451429 72 
+" clip-path="url(#p6cab37e1fe)" style="fill: none; stroke: #e3ecee; stroke-linecap: round"/>
+     </g>
+     <g id="text_5">
+      <!-- 40% -->
+      <g style="fill: #5e7a80" transform="translate(374.83885 303.306563) scale(0.09 -0.09)">
+       <defs>
+        <path id="Outfit-Regular-34" d="M 211 1158 
+L 211 1530 
+L 1830 4442 
+L 2509 4442 
+L 954 1696 
+L 2381 1696 
+L 2381 2938 
+L 2976 2938 
+L 2976 1696 
+L 3616 1696 
+L 3616 1158 
+L 2976 1158 
+L 2976 0 
+L 2381 0 
+L 2381 1158 
+L 211 1158 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-34"/>
+       <use xlink:href="#Outfit-Regular-30" transform="translate(59.799988 0)"/>
+       <use xlink:href="#Outfit-Regular-25" transform="translate(125.399979 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <path d="M 436.114286 290.88 
+L 436.114286 72 
+" clip-path="url(#p6cab37e1fe)" style="fill: none; stroke: #e3ecee; stroke-linecap: round"/>
+     </g>
+     <g id="text_6">
+      <!-- 50% -->
+      <g style="fill: #5e7a80" transform="translate(427.758348 303.306563) scale(0.09 -0.09)">
+       <defs>
+        <path id="Outfit-Regular-35" d="M 1587 -64 
+Q 678 -64 179 576 
+L 589 986 
+Q 736 762 992 630 
+Q 1248 499 1574 499 
+Q 2022 499 2307 752 
+Q 2592 1005 2592 1434 
+Q 2592 1875 2313 2112 
+Q 2035 2349 1651 2349 
+Q 1389 2349 1174 2281 
+Q 960 2214 768 2067 
+L 442 2394 
+L 640 4442 
+L 2976 4442 
+L 2976 3904 
+L 1133 3904 
+L 1005 2656 
+Q 1286 2842 1760 2842 
+Q 2214 2842 2537 2650 
+Q 2861 2458 3030 2131 
+Q 3200 1805 3200 1402 
+Q 3200 979 2992 646 
+Q 2784 314 2419 125 
+Q 2054 -64 1587 -64 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-35"/>
+       <use xlink:href="#Outfit-Regular-30" transform="translate(54.099991 0)"/>
+       <use xlink:href="#Outfit-Regular-25" transform="translate(119.699982 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <path d="M 488.777143 290.88 
+L 488.777143 72 
+" clip-path="url(#p6cab37e1fe)" style="fill: none; stroke: #e3ecee; stroke-linecap: round"/>
+     </g>
+     <g id="text_7">
+      <!-- 60% -->
+      <g style="fill: #5e7a80" transform="translate(480.317143 303.306563) scale(0.09 -0.09)">
+       <defs>
+        <path id="Outfit-Regular-36" d="M 1805 -64 
+Q 1363 -64 1014 141 
+Q 666 346 461 688 
+Q 256 1030 256 1459 
+Q 256 2048 666 2630 
+L 1971 4442 
+L 2669 4442 
+L 1504 2848 
+Q 1683 2925 1946 2925 
+Q 2330 2925 2653 2739 
+Q 2976 2554 3168 2227 
+Q 3360 1901 3360 1478 
+Q 3360 1050 3149 701 
+Q 2938 352 2586 144 
+Q 2234 -64 1805 -64 
+z
+M 1805 499 
+Q 2074 499 2288 627 
+Q 2502 755 2627 979 
+Q 2752 1203 2752 1478 
+Q 2752 1754 2624 1974 
+Q 2496 2195 2281 2323 
+Q 2067 2451 1805 2451 
+Q 1536 2451 1321 2323 
+Q 1107 2195 982 1974 
+Q 858 1754 858 1478 
+Q 858 1203 982 979 
+Q 1107 755 1321 627 
+Q 1536 499 1805 499 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-36"/>
+       <use xlink:href="#Outfit-Regular-30" transform="translate(56.399994 0)"/>
+       <use xlink:href="#Outfit-Regular-25" transform="translate(121.999985 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <path d="M 541.44 290.88 
+L 541.44 72 
+" clip-path="url(#p6cab37e1fe)" style="fill: none; stroke: #e3ecee; stroke-linecap: round"/>
+     </g>
+     <g id="text_8">
+      <!-- 70% -->
+      <g style="fill: #5e7a80" transform="translate(533.155781 303.306563) scale(0.09 -0.09)">
+       <defs>
+        <path id="Outfit-Regular-37" d="M 896 0 
+L 2483 3904 
+L 198 3904 
+L 198 4442 
+L 3155 4442 
+L 3155 4070 
+L 1530 0 
+L 896 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-37"/>
+       <use xlink:href="#Outfit-Regular-30" transform="translate(52.499985 0)"/>
+       <use xlink:href="#Outfit-Regular-25" transform="translate(118.099976 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="text_9">
+      <!-- Provide information -->
+      <g style="fill: #0b3b43" transform="translate(70.815156 93.351066) scale(0.105 -0.105)">
+       <defs>
+        <path id="Outfit-Regular-50" d="M 525 0 
+L 525 4442 
+L 2176 4442 
+Q 2579 4442 2905 4275 
+Q 3232 4109 3421 3801 
+Q 3610 3494 3610 3085 
+Q 3610 2675 3421 2368 
+Q 3232 2061 2905 1894 
+Q 2579 1728 2176 1728 
+L 1126 1728 
+L 1126 0 
+L 525 0 
+z
+M 2138 3917 
+L 1126 3917 
+L 1126 2253 
+L 2138 2253 
+Q 2515 2253 2758 2477 
+Q 3002 2701 3002 3085 
+Q 3002 3469 2758 3693 
+Q 2515 3917 2138 3917 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-72" d="M 422 0 
+L 422 3040 
+L 998 3040 
+L 998 2682 
+Q 1133 2880 1341 2992 
+Q 1549 3104 1824 3104 
+Q 2278 3104 2586 2758 
+L 2208 2368 
+Q 2016 2560 1728 2560 
+Q 1408 2560 1203 2355 
+Q 998 2150 998 1734 
+L 998 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-6f" d="M 1811 -64 
+Q 1363 -64 1004 147 
+Q 646 358 435 720 
+Q 224 1082 224 1530 
+Q 224 1971 435 2326 
+Q 646 2682 1004 2893 
+Q 1363 3104 1811 3104 
+Q 2253 3104 2611 2896 
+Q 2970 2688 3184 2329 
+Q 3398 1971 3398 1530 
+Q 3398 1082 3187 720 
+Q 2976 358 2614 147 
+Q 2253 -64 1811 -64 
+z
+M 1811 493 
+Q 2099 493 2323 627 
+Q 2547 762 2675 995 
+Q 2803 1229 2803 1530 
+Q 2803 1824 2675 2054 
+Q 2547 2285 2320 2416 
+Q 2093 2547 1811 2547 
+Q 1523 2547 1299 2416 
+Q 1075 2285 947 2054 
+Q 819 1824 819 1530 
+Q 819 1229 947 992 
+Q 1075 755 1299 624 
+Q 1523 493 1811 493 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-76" d="M 1466 0 
+L 70 3040 
+L 710 3040 
+L 1645 896 
+L 2586 3040 
+L 3200 3040 
+L 1805 0 
+L 1466 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-69" d="M 717 3648 
+Q 557 3648 454 3753 
+Q 352 3859 352 4019 
+Q 352 4173 454 4278 
+Q 557 4384 717 4384 
+Q 870 4384 976 4278 
+Q 1082 4173 1082 4019 
+Q 1082 3859 976 3753 
+Q 870 3648 717 3648 
+z
+M 429 0 
+L 429 3040 
+L 1005 3040 
+L 1005 0 
+L 429 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-64" d="M 1709 -64 
+Q 1286 -64 953 144 
+Q 621 352 425 710 
+Q 230 1069 230 1517 
+Q 230 1965 425 2323 
+Q 621 2682 953 2893 
+Q 1286 3104 1702 3104 
+Q 2029 3104 2294 2976 
+Q 2560 2848 2726 2618 
+L 2726 4570 
+L 3309 4570 
+L 3309 0 
+L 2726 0 
+L 2726 416 
+Q 2560 192 2294 64 
+Q 2029 -64 1709 -64 
+z
+M 1805 480 
+Q 2227 480 2496 771 
+Q 2765 1062 2765 1517 
+Q 2765 1978 2496 2269 
+Q 2227 2560 1798 2560 
+Q 1370 2560 1098 2269 
+Q 826 1978 826 1523 
+Q 826 1062 1098 771 
+Q 1370 480 1805 480 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-65" d="M 1830 -64 
+Q 1370 -64 1008 144 
+Q 646 352 435 710 
+Q 224 1069 224 1523 
+Q 224 1971 432 2329 
+Q 640 2688 995 2896 
+Q 1350 3104 1792 3104 
+Q 2208 3104 2531 2912 
+Q 2854 2720 3040 2381 
+Q 3226 2042 3226 1613 
+Q 3226 1491 3194 1306 
+L 813 1306 
+Q 883 922 1152 701 
+Q 1421 480 1830 480 
+Q 2086 480 2300 569 
+Q 2515 659 2669 838 
+L 3040 461 
+Q 2816 205 2502 70 
+Q 2189 -64 1830 -64 
+z
+M 1779 2573 
+Q 1395 2573 1139 2361 
+Q 883 2150 813 1786 
+L 2662 1786 
+Q 2611 2157 2384 2365 
+Q 2157 2573 1779 2573 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-20" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-6e" d="M 422 0 
+L 422 3040 
+L 998 3040 
+L 998 2643 
+Q 1158 2861 1408 2982 
+Q 1658 3104 1958 3104 
+Q 2310 3104 2576 2931 
+Q 2842 2758 2995 2480 
+Q 3149 2202 3149 1888 
+L 3149 0 
+L 2573 0 
+L 2573 1773 
+Q 2573 2118 2355 2342 
+Q 2138 2566 1792 2566 
+Q 1446 2566 1222 2342 
+Q 998 2118 998 1773 
+L 998 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-66" d="M 858 0 
+L 858 2515 
+L 109 2515 
+L 109 3040 
+L 858 3040 
+L 858 3494 
+Q 858 3827 1005 4083 
+Q 1152 4339 1411 4486 
+Q 1670 4634 2016 4634 
+Q 2272 4634 2464 4541 
+Q 2656 4448 2822 4282 
+L 2445 3910 
+Q 2362 4000 2259 4048 
+Q 2157 4096 2010 4096 
+Q 1734 4096 1584 3936 
+Q 1434 3776 1434 3494 
+L 1434 3040 
+L 2400 3040 
+L 2400 2515 
+L 1434 2515 
+L 1434 0 
+L 858 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-6d" d="M 422 0 
+L 422 3040 
+L 998 3040 
+L 998 2688 
+Q 1152 2886 1392 2995 
+Q 1632 3104 1914 3104 
+Q 2240 3104 2502 2960 
+Q 2765 2816 2912 2554 
+Q 3072 2810 3344 2957 
+Q 3616 3104 3942 3104 
+Q 4269 3104 4534 2963 
+Q 4800 2822 4957 2563 
+Q 5114 2304 5114 1952 
+L 5114 0 
+L 4531 0 
+L 4531 1837 
+Q 4531 2176 4323 2371 
+Q 4115 2566 3808 2566 
+Q 3488 2566 3270 2371 
+Q 3053 2176 3053 1843 
+L 3053 0 
+L 2477 0 
+L 2477 1837 
+Q 2477 2176 2269 2371 
+Q 2061 2566 1747 2566 
+Q 1434 2566 1216 2371 
+Q 998 2176 998 1843 
+L 998 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-61" d="M 1715 -64 
+Q 1299 -64 960 144 
+Q 621 352 425 710 
+Q 230 1069 230 1517 
+Q 230 1958 425 2320 
+Q 621 2682 957 2893 
+Q 1293 3104 1715 3104 
+Q 2035 3104 2297 2976 
+Q 2560 2848 2726 2624 
+L 2726 3040 
+L 3309 3040 
+L 3309 0 
+L 2726 0 
+L 2726 410 
+Q 2566 192 2304 64 
+Q 2042 -64 1715 -64 
+z
+M 1811 480 
+Q 2240 480 2502 768 
+Q 2765 1056 2765 1517 
+Q 2765 1984 2499 2272 
+Q 2234 2560 1805 2560 
+Q 1517 2560 1296 2425 
+Q 1075 2291 950 2057 
+Q 826 1824 826 1523 
+Q 826 1216 950 982 
+Q 1075 749 1299 614 
+Q 1523 480 1811 480 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-74" d="M 890 0 
+L 890 2515 
+L 141 2515 
+L 141 3040 
+L 890 3040 
+L 890 4314 
+L 1466 4314 
+L 1466 3040 
+L 2214 3040 
+L 2214 2515 
+L 1466 2515 
+L 1466 0 
+L 890 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-50"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(60.599991 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(102.499985 0)"/>
+       <use xlink:href="#Outfit-Regular-76" transform="translate(159.099976 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(210.199966 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(232.59996 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(290.799957 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(344.399948 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(365.199936 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(387.59993 0)"/>
+       <use xlink:href="#Outfit-Regular-66" transform="translate(442.399918 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(482.299911 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(538.899902 0)"/>
+       <use xlink:href="#Outfit-Regular-6d" transform="translate(580.799896 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(666.299881 0)"/>
+       <use xlink:href="#Outfit-Regular-74" transform="translate(724.499878 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(761.299866 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(783.69986 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(840.29985 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="text_10">
+      <!-- Fund air quality monitors -->
+      <g style="fill: #0b3b43" transform="translate(48.848828 123.963653) scale(0.105 -0.105)">
+       <defs>
+        <path id="Outfit-Regular-46" d="M 525 0 
+L 525 4442 
+L 3360 4442 
+L 3360 3891 
+L 1126 3891 
+L 1126 2502 
+L 3251 2502 
+L 3251 1952 
+L 1126 1952 
+L 1126 0 
+L 525 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-75" d="M 1651 -64 
+Q 1267 -64 972 105 
+Q 678 275 512 576 
+Q 346 877 346 1274 
+L 346 3040 
+L 922 3040 
+L 922 1299 
+Q 922 922 1117 707 
+Q 1312 493 1651 493 
+Q 1990 493 2182 707 
+Q 2374 922 2374 1299 
+L 2374 3040 
+L 2950 3040 
+L 2950 1274 
+Q 2950 877 2784 576 
+Q 2618 275 2326 105 
+Q 2035 -64 1651 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-71" d="M 1722 -64 
+Q 1299 -64 960 144 
+Q 621 352 425 710 
+Q 230 1069 230 1517 
+Q 230 1958 425 2320 
+Q 621 2682 960 2893 
+Q 1299 3104 1715 3104 
+Q 2042 3104 2304 2976 
+Q 2566 2848 2733 2624 
+L 2733 3040 
+L 3309 3040 
+L 3309 -1274 
+L 2733 -1274 
+L 2733 410 
+Q 2566 192 2304 64 
+Q 2042 -64 1722 -64 
+z
+M 1811 480 
+Q 2240 480 2502 768 
+Q 2765 1056 2765 1517 
+Q 2765 1984 2499 2272 
+Q 2234 2560 1811 2560 
+Q 1523 2560 1299 2425 
+Q 1075 2291 950 2057 
+Q 826 1824 826 1523 
+Q 826 1216 950 982 
+Q 1075 749 1299 614 
+Q 1523 480 1811 480 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-6c" d="M 422 0 
+L 422 4570 
+L 998 4570 
+L 998 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-79" d="M 550 -1274 
+L 1299 262 
+L 102 3040 
+L 742 3040 
+L 1619 883 
+L 2547 3040 
+L 3187 3040 
+L 1766 -26 
+L 1190 -1274 
+L 550 -1274 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-73" d="M 1389 -64 
+Q 1005 -64 685 83 
+Q 365 230 154 493 
+L 525 864 
+Q 851 461 1395 461 
+Q 1664 461 1811 553 
+Q 1958 646 1958 813 
+Q 1958 979 1840 1072 
+Q 1722 1165 1536 1225 
+Q 1350 1286 1142 1347 
+Q 934 1408 748 1504 
+Q 563 1600 444 1766 
+Q 326 1933 326 2208 
+Q 326 2624 617 2864 
+Q 909 3104 1414 3104 
+Q 2138 3104 2509 2605 
+L 2138 2234 
+Q 1869 2579 1395 2579 
+Q 1146 2579 1014 2489 
+Q 883 2400 883 2253 
+Q 883 2099 998 2016 
+Q 1114 1933 1299 1875 
+Q 1485 1818 1693 1757 
+Q 1901 1696 2086 1597 
+Q 2272 1498 2390 1322 
+Q 2509 1146 2509 864 
+Q 2509 435 2205 185 
+Q 1901 -64 1389 -64 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-46"/>
+       <use xlink:href="#Outfit-Regular-75" transform="translate(56.599991 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(108.199982 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(162.999969 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(221.199966 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(241.999954 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(300.199951 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(322.599945 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(364.499939 0)"/>
+       <use xlink:href="#Outfit-Regular-71" transform="translate(385.299927 0)"/>
+       <use xlink:href="#Outfit-Regular-75" transform="translate(443.599915 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(495.199905 0)"/>
+       <use xlink:href="#Outfit-Regular-6c" transform="translate(553.399902 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(575.599899 0)"/>
+       <use xlink:href="#Outfit-Regular-74" transform="translate(597.999893 0)"/>
+       <use xlink:href="#Outfit-Regular-79" transform="translate(634.799881 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(686.199875 0)"/>
+       <use xlink:href="#Outfit-Regular-6d" transform="translate(706.999863 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(792.499847 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(849.099838 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(903.899826 0)"/>
+       <use xlink:href="#Outfit-Regular-74" transform="translate(926.29982 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(963.099808 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(1019.699799 0)"/>
+       <use xlink:href="#Outfit-Regular-73" transform="translate(1061.599792 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="text_11">
+      <!-- Fund a clean indoor space -->
+      <g style="fill: #0b3b43" transform="translate(43.798984 154.576241) scale(0.105 -0.105)">
+       <defs>
+        <path id="Outfit-Regular-63" d="M 1811 -64 
+Q 1363 -64 1001 147 
+Q 640 358 432 716 
+Q 224 1075 224 1523 
+Q 224 1971 432 2329 
+Q 640 2688 1001 2896 
+Q 1363 3104 1811 3104 
+Q 2157 3104 2461 2969 
+Q 2765 2835 2982 2592 
+L 2598 2208 
+Q 2304 2547 1811 2547 
+Q 1523 2547 1299 2416 
+Q 1075 2285 947 2054 
+Q 819 1824 819 1523 
+Q 819 1222 947 988 
+Q 1075 755 1299 624 
+Q 1523 493 1811 493 
+Q 2310 493 2605 832 
+L 2982 448 
+Q 2771 205 2464 70 
+Q 2157 -64 1811 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-70" d="M 422 -1274 
+L 422 3040 
+L 998 3040 
+L 998 2618 
+Q 1165 2848 1430 2976 
+Q 1696 3104 2022 3104 
+Q 2438 3104 2771 2893 
+Q 3104 2682 3299 2323 
+Q 3494 1965 3494 1517 
+Q 3494 1069 3299 710 
+Q 3104 352 2771 144 
+Q 2438 -64 2022 -64 
+Q 1696 -64 1430 64 
+Q 1165 192 998 416 
+L 998 -1274 
+L 422 -1274 
+z
+M 1926 480 
+Q 2355 480 2630 771 
+Q 2906 1062 2906 1523 
+Q 2906 1978 2630 2269 
+Q 2355 2560 1933 2560 
+Q 1498 2560 1232 2269 
+Q 966 1978 966 1517 
+Q 966 1062 1232 771 
+Q 1498 480 1926 480 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-46"/>
+       <use xlink:href="#Outfit-Regular-75" transform="translate(56.599991 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(108.199982 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(162.999969 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(221.199966 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(241.999954 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(300.199951 0)"/>
+       <use xlink:href="#Outfit-Regular-63" transform="translate(320.999939 0)"/>
+       <use xlink:href="#Outfit-Regular-6c" transform="translate(369.899933 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(392.09993 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(445.699921 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(503.899918 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(558.699905 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(579.499893 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(601.899887 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(656.699875 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(714.899872 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(771.499863 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(828.099854 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(869.999847 0)"/>
+       <use xlink:href="#Outfit-Regular-73" transform="translate(890.799835 0)"/>
+       <use xlink:href="#Outfit-Regular-70" transform="translate(933.499832 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(991.699829 0)"/>
+       <use xlink:href="#Outfit-Regular-63" transform="translate(1049.899826 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(1098.79982 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="text_12">
+      <!-- Fund portable air cleaners -->
+      <g style="fill: #0b3b43" transform="translate(42.191172 185.188828) scale(0.105 -0.105)">
+       <defs>
+        <path id="Outfit-Regular-62" d="M 422 0 
+L 422 4570 
+L 998 4570 
+L 998 2618 
+Q 1165 2848 1430 2976 
+Q 1696 3104 2022 3104 
+Q 2438 3104 2771 2893 
+Q 3104 2682 3299 2323 
+Q 3494 1965 3494 1517 
+Q 3494 1069 3299 710 
+Q 3104 352 2771 144 
+Q 2438 -64 2022 -64 
+Q 1696 -64 1430 64 
+Q 1165 192 998 416 
+L 998 0 
+L 422 0 
+z
+M 1926 480 
+Q 2355 480 2630 771 
+Q 2906 1062 2906 1523 
+Q 2906 1978 2630 2269 
+Q 2355 2560 1933 2560 
+Q 1498 2560 1232 2269 
+Q 966 1978 966 1517 
+Q 966 1062 1232 771 
+Q 1498 480 1926 480 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-46"/>
+       <use xlink:href="#Outfit-Regular-75" transform="translate(56.599991 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(108.199982 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(162.999969 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(221.199966 0)"/>
+       <use xlink:href="#Outfit-Regular-70" transform="translate(241.999954 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(300.199951 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(356.799942 0)"/>
+       <use xlink:href="#Outfit-Regular-74" transform="translate(398.699936 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(435.499924 0)"/>
+       <use xlink:href="#Outfit-Regular-62" transform="translate(493.699921 0)"/>
+       <use xlink:href="#Outfit-Regular-6c" transform="translate(551.899918 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(574.099915 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(627.699905 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(648.499893 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(706.69989 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(729.099884 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(770.999878 0)"/>
+       <use xlink:href="#Outfit-Regular-63" transform="translate(791.799866 0)"/>
+       <use xlink:href="#Outfit-Regular-6c" transform="translate(840.69986 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(862.899857 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(916.499847 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(974.699844 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(1029.499832 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(1083.099823 0)"/>
+       <use xlink:href="#Outfit-Regular-73" transform="translate(1124.999817 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="text_13">
+      <!-- Send phone alerts -->
+      <g style="fill: #0b3b43" transform="translate(81.106797 215.801416) scale(0.105 -0.105)">
+       <defs>
+        <path id="Outfit-Regular-53" d="M 1760 -64 
+Q 1235 -64 860 128 
+Q 486 320 205 685 
+L 614 1094 
+Q 826 800 1101 649 
+Q 1376 499 1779 499 
+Q 2176 499 2416 672 
+Q 2656 845 2656 1146 
+Q 2656 1395 2541 1548 
+Q 2426 1702 2230 1801 
+Q 2035 1901 1804 1981 
+Q 1574 2061 1344 2153 
+Q 1114 2246 918 2384 
+Q 723 2522 608 2746 
+Q 493 2970 493 3309 
+Q 493 3680 675 3949 
+Q 858 4218 1174 4362 
+Q 1491 4506 1888 4506 
+Q 2323 4506 2665 4336 
+Q 3008 4166 3232 3891 
+L 2822 3482 
+Q 2624 3712 2397 3827 
+Q 2170 3942 1875 3942 
+Q 1517 3942 1305 3785 
+Q 1094 3629 1094 3347 
+Q 1094 3123 1212 2982 
+Q 1331 2842 1523 2749 
+Q 1715 2656 1948 2576 
+Q 2182 2496 2412 2400 
+Q 2643 2304 2835 2157 
+Q 3027 2010 3145 1776 
+Q 3264 1542 3264 1190 
+Q 3264 602 2857 269 
+Q 2451 -64 1760 -64 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-68" d="M 422 0 
+L 422 4570 
+L 998 4570 
+L 998 2643 
+Q 1158 2861 1408 2982 
+Q 1658 3104 1958 3104 
+Q 2304 3104 2573 2947 
+Q 2842 2790 2995 2515 
+Q 3149 2240 3149 1888 
+L 3149 0 
+L 2573 0 
+L 2573 1773 
+Q 2573 2118 2355 2342 
+Q 2138 2566 1792 2566 
+Q 1446 2566 1222 2342 
+Q 998 2118 998 1773 
+L 998 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-53"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(55.499985 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(109.099976 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(163.899963 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(222.09996 0)"/>
+       <use xlink:href="#Outfit-Regular-70" transform="translate(242.899948 0)"/>
+       <use xlink:href="#Outfit-Regular-68" transform="translate(301.099945 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(355.899933 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(412.499924 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(467.299911 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(520.899902 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(541.69989 0)"/>
+       <use xlink:href="#Outfit-Regular-6c" transform="translate(599.899887 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(622.099884 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(675.699875 0)"/>
+       <use xlink:href="#Outfit-Regular-74" transform="translate(717.599869 0)"/>
+       <use xlink:href="#Outfit-Regular-73" transform="translate(754.399857 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="text_14">
+      <!-- Fund building improvements -->
+      <g style="fill: #0b3b43" transform="translate(33.215312 246.414003) scale(0.105 -0.105)">
+       <defs>
+        <path id="Outfit-Regular-67" d="M 1683 51 
+Q 1267 51 937 249 
+Q 608 448 416 797 
+Q 224 1146 224 1581 
+Q 224 2016 416 2358 
+Q 608 2701 937 2902 
+Q 1267 3104 1677 3104 
+Q 2010 3104 2275 2979 
+Q 2541 2854 2707 2630 
+L 2707 3040 
+L 3283 3040 
+L 3283 122 
+Q 3283 -314 3081 -643 
+Q 2880 -973 2518 -1155 
+Q 2157 -1338 1683 -1338 
+Q 1216 -1338 854 -1165 
+Q 493 -992 275 -678 
+L 646 -301 
+Q 826 -538 1085 -662 
+Q 1344 -787 1696 -787 
+Q 2163 -787 2435 -544 
+Q 2707 -301 2707 122 
+L 2707 525 
+Q 2541 301 2278 176 
+Q 2016 51 1683 51 
+z
+M 1798 595 
+Q 2221 595 2480 864 
+Q 2739 1133 2739 1574 
+Q 2739 2016 2480 2288 
+Q 2221 2560 1792 2560 
+Q 1363 2560 1091 2285 
+Q 819 2010 819 1581 
+Q 819 1139 1091 867 
+Q 1363 595 1798 595 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-46"/>
+       <use xlink:href="#Outfit-Regular-75" transform="translate(56.599991 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(108.199982 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(162.999969 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(221.199966 0)"/>
+       <use xlink:href="#Outfit-Regular-62" transform="translate(241.999954 0)"/>
+       <use xlink:href="#Outfit-Regular-75" transform="translate(300.199951 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(351.799942 0)"/>
+       <use xlink:href="#Outfit-Regular-6c" transform="translate(374.199936 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(396.399933 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(454.59993 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(476.999924 0)"/>
+       <use xlink:href="#Outfit-Regular-67" transform="translate(531.799911 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(589.699905 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(610.499893 0)"/>
+       <use xlink:href="#Outfit-Regular-6d" transform="translate(632.899887 0)"/>
+       <use xlink:href="#Outfit-Regular-70" transform="translate(718.399872 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(776.599869 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(818.499863 0)"/>
+       <use xlink:href="#Outfit-Regular-76" transform="translate(875.099854 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(926.199844 0)"/>
+       <use xlink:href="#Outfit-Regular-6d" transform="translate(979.799835 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(1065.29982 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(1118.899811 0)"/>
+       <use xlink:href="#Outfit-Regular-74" transform="translate(1173.699799 0)"/>
+       <use xlink:href="#Outfit-Regular-73" transform="translate(1210.499786 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="text_15">
+      <!-- A neighborhood center with clean air -->
+      <g style="fill: #0b3b43" transform="translate(-7.272031 277.02659) scale(0.105 -0.105)">
+       <defs>
+        <path id="Outfit-Regular-41" d="M 198 0 
+L 2016 4442 
+L 2451 4442 
+L 4262 0 
+L 3610 0 
+L 3206 1005 
+L 1235 1005 
+L 838 0 
+L 198 0 
+z
+M 1446 1530 
+L 3002 1530 
+L 2227 3475 
+L 1446 1530 
+z
+" transform="scale(0.015625)"/>
+        <path id="Outfit-Regular-77" d="M 1293 0 
+L 90 3040 
+L 691 3040 
+L 1466 934 
+L 2234 3040 
+L 2566 3040 
+L 3334 934 
+L 4109 3040 
+L 4710 3040 
+L 3514 0 
+L 3174 0 
+L 2400 2016 
+L 1626 0 
+L 1293 0 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#Outfit-Regular-41"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(69.599991 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(90.399979 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(145.199966 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(198.799957 0)"/>
+       <use xlink:href="#Outfit-Regular-67" transform="translate(221.199951 0)"/>
+       <use xlink:href="#Outfit-Regular-68" transform="translate(279.099945 0)"/>
+       <use xlink:href="#Outfit-Regular-62" transform="translate(333.899933 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(392.09993 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(448.699921 0)"/>
+       <use xlink:href="#Outfit-Regular-68" transform="translate(490.599915 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(545.399902 0)"/>
+       <use xlink:href="#Outfit-Regular-6f" transform="translate(601.999893 0)"/>
+       <use xlink:href="#Outfit-Regular-64" transform="translate(658.599884 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(716.799881 0)"/>
+       <use xlink:href="#Outfit-Regular-63" transform="translate(737.599869 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(786.499863 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(840.099854 0)"/>
+       <use xlink:href="#Outfit-Regular-74" transform="translate(894.899841 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(931.699829 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(985.29982 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(1027.199814 0)"/>
+       <use xlink:href="#Outfit-Regular-77" transform="translate(1047.999802 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(1122.999786 0)"/>
+       <use xlink:href="#Outfit-Regular-74" transform="translate(1145.39978 0)"/>
+       <use xlink:href="#Outfit-Regular-68" transform="translate(1182.199768 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(1236.999756 0)"/>
+       <use xlink:href="#Outfit-Regular-63" transform="translate(1257.799744 0)"/>
+       <use xlink:href="#Outfit-Regular-6c" transform="translate(1306.699738 0)"/>
+       <use xlink:href="#Outfit-Regular-65" transform="translate(1328.899734 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(1382.499725 0)"/>
+       <use xlink:href="#Outfit-Regular-6e" transform="translate(1440.699722 0)"/>
+       <use xlink:href="#Outfit-Regular-20" transform="translate(1495.49971 0)"/>
+       <use xlink:href="#Outfit-Regular-61" transform="translate(1516.299698 0)"/>
+       <use xlink:href="#Outfit-Regular-69" transform="translate(1574.499695 0)"/>
+       <use xlink:href="#Outfit-Regular-72" transform="translate(1596.899689 0)"/>
+      </g>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 175.68 81.949091 
+L 435.3408 81.949091 
+Q 438.2208 81.949091 438.2208 84.829091 
+L 438.2208 94.375385 
+Q 438.2208 97.255385 435.3408 97.255385 
+L 175.68 97.255385 
+Q 172.8 97.255385 172.8 94.375385 
+L 172.8 84.829091 
+Q 172.8 81.949091 175.68 81.949091 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 172.8 81.949091 
+L 178.56 81.949091 
+L 178.56 97.255385 
+L 172.8 97.255385 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 175.68 112.561678 
+L 338.441143 112.561678 
+Q 341.321143 112.561678 341.321143 115.441678 
+L 341.321143 124.987972 
+Q 341.321143 127.867972 338.441143 127.867972 
+L 175.68 127.867972 
+Q 172.8 127.867972 172.8 124.987972 
+L 172.8 115.441678 
+Q 172.8 112.561678 175.68 112.561678 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 172.8 112.561678 
+L 178.56 112.561678 
+L 178.56 127.867972 
+L 172.8 127.867972 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 175.68 143.174266 
+L 313.162971 143.174266 
+Q 316.042971 143.174266 316.042971 146.054266 
+L 316.042971 155.600559 
+Q 316.042971 158.480559 313.162971 158.480559 
+L 175.68 158.480559 
+Q 172.8 158.480559 172.8 155.600559 
+L 172.8 146.054266 
+Q 172.8 143.174266 175.68 143.174266 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 172.8 143.174266 
+L 178.56 143.174266 
+L 178.56 158.480559 
+L 172.8 158.480559 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 175.68 173.786853 
+L 296.310857 173.786853 
+Q 299.190857 173.786853 299.190857 176.666853 
+L 299.190857 186.213147 
+Q 299.190857 189.093147 296.310857 189.093147 
+L 175.68 189.093147 
+Q 172.8 189.093147 172.8 186.213147 
+L 172.8 176.666853 
+Q 172.8 173.786853 175.68 173.786853 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 172.8 173.786853 
+L 178.56 173.786853 
+L 178.56 189.093147 
+L 172.8 189.093147 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 175.68 204.399441 
+L 279.458743 204.399441 
+Q 282.338743 204.399441 282.338743 207.279441 
+L 282.338743 216.825734 
+Q 282.338743 219.705734 279.458743 219.705734 
+L 175.68 219.705734 
+Q 172.8 219.705734 172.8 216.825734 
+L 172.8 207.279441 
+Q 172.8 204.399441 175.68 204.399441 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 172.8 204.399441 
+L 178.56 204.399441 
+L 178.56 219.705734 
+L 172.8 219.705734 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 175.68 235.012028 
+L 258.3936 235.012028 
+Q 261.2736 235.012028 261.2736 237.892028 
+L 261.2736 247.438322 
+Q 261.2736 250.318322 258.3936 250.318322 
+L 175.68 250.318322 
+Q 172.8 250.318322 172.8 247.438322 
+L 172.8 237.892028 
+Q 172.8 235.012028 175.68 235.012028 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 172.8 235.012028 
+L 178.56 235.012028 
+L 178.56 250.318322 
+L 172.8 250.318322 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 175.68 265.624615 
+L 258.3936 265.624615 
+Q 261.2736 265.624615 261.2736 268.504615 
+L 261.2736 278.050909 
+Q 261.2736 280.930909 258.3936 280.930909 
+L 175.68 280.930909 
+Q 172.8 280.930909 172.8 278.050909 
+L 172.8 268.504615 
+Q 172.8 265.624615 175.68 265.624615 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 172.8 265.624615 
+L 178.56 265.624615 
+L 178.56 280.930909 
+L 172.8 280.930909 
+z
+" clip-path="url(#p6cab37e1fe)" style="fill: #1fa2b5"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 172.8 290.88 
+L 172.8 72 
+" style="fill: none; stroke: #9ccbd3; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <!-- 50% -->
+    <g style="fill: #0b3b43" transform="translate(444.540343 92.177238) scale(0.1 -0.1)">
+     <use xlink:href="#Outfit-Regular-35"/>
+     <use xlink:href="#Outfit-Regular-30" transform="translate(54.099991 0)"/>
+     <use xlink:href="#Outfit-Regular-25" transform="translate(119.699982 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <!-- 32% -->
+    <g style="fill: #0b3b43" transform="translate(347.640686 122.789825) scale(0.1 -0.1)">
+     <use xlink:href="#Outfit-Regular-33"/>
+     <use xlink:href="#Outfit-Regular-32" transform="translate(53.799988 0)"/>
+     <use xlink:href="#Outfit-Regular-25" transform="translate(107.899979 0)"/>
+    </g>
+   </g>
+   <g id="text_18">
+    <!-- 27% -->
+    <g style="fill: #0b3b43" transform="translate(322.362514 153.402413) scale(0.1 -0.1)">
+     <use xlink:href="#Outfit-Regular-32"/>
+     <use xlink:href="#Outfit-Regular-37" transform="translate(54.099991 0)"/>
+     <use xlink:href="#Outfit-Regular-25" transform="translate(106.599976 0)"/>
+    </g>
+   </g>
+   <g id="text_19">
+    <!-- 24% -->
+    <g style="fill: #0b3b43" transform="translate(305.5104 184.015) scale(0.1 -0.1)">
+     <use xlink:href="#Outfit-Regular-32"/>
+     <use xlink:href="#Outfit-Regular-34" transform="translate(54.099991 0)"/>
+     <use xlink:href="#Outfit-Regular-25" transform="translate(113.899979 0)"/>
+    </g>
+   </g>
+   <g id="text_20">
+    <!-- 21% -->
+    <g style="fill: #0b3b43" transform="translate(288.658286 214.627587) scale(0.1 -0.1)">
+     <use xlink:href="#Outfit-Regular-32"/>
+     <use xlink:href="#Outfit-Regular-31" transform="translate(54.099991 0)"/>
+     <use xlink:href="#Outfit-Regular-25" transform="translate(88.799988 0)"/>
+    </g>
+   </g>
+   <g id="text_21">
+    <!-- 17% -->
+    <g style="fill: #0b3b43" transform="translate(267.593143 245.240175) scale(0.1 -0.1)">
+     <use xlink:href="#Outfit-Regular-31"/>
+     <use xlink:href="#Outfit-Regular-37" transform="translate(34.699997 0)"/>
+     <use xlink:href="#Outfit-Regular-25" transform="translate(87.199982 0)"/>
+    </g>
+   </g>
+   <g id="text_22">
+    <!-- 17% -->
+    <g style="fill: #0b3b43" transform="translate(267.593143 275.852762) scale(0.1 -0.1)">
+     <use xlink:href="#Outfit-Regular-31"/>
+     <use xlink:href="#Outfit-Regular-37" transform="translate(34.699997 0)"/>
+     <use xlink:href="#Outfit-Regular-25" transform="translate(87.199982 0)"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_23">
+   <!-- Half of providers want government to share information -->
+   <g style="fill: #0e5a66" transform="translate(11.52 15.493106) scale(0.145 -0.145)">
+    <defs>
+     <path id="Outfit-SemiBold-48" d="M 461 0 
+L 461 4499 
+L 1331 4499 
+L 1331 2707 
+L 3283 2707 
+L 3283 4499 
+L 4154 4499 
+L 4154 0 
+L 3283 0 
+L 3283 1939 
+L 1331 1939 
+L 1331 0 
+L 461 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-61" d="M 1664 -64 
+Q 1242 -64 906 147 
+Q 570 358 374 723 
+Q 179 1088 179 1542 
+Q 179 1997 374 2365 
+Q 570 2733 906 2944 
+Q 1242 3155 1658 3155 
+Q 1933 3155 2166 3059 
+Q 2400 2963 2560 2797 
+L 2560 3091 
+L 3392 3091 
+L 3392 0 
+L 2560 0 
+L 2560 294 
+Q 2400 128 2169 32 
+Q 1939 -64 1664 -64 
+z
+M 1818 710 
+Q 2170 710 2387 944 
+Q 2605 1178 2605 1549 
+Q 2605 1914 2387 2147 
+Q 2170 2381 1818 2381 
+Q 1472 2381 1254 2147 
+Q 1037 1914 1037 1549 
+Q 1037 1178 1254 944 
+Q 1472 710 1818 710 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-6c" d="M 371 0 
+L 371 4627 
+L 1210 4627 
+L 1210 0 
+L 371 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-66" d="M 781 0 
+L 781 2355 
+L 64 2355 
+L 64 3091 
+L 781 3091 
+L 781 3424 
+Q 781 3789 941 4077 
+Q 1101 4365 1395 4531 
+Q 1690 4698 2086 4698 
+Q 2381 4698 2601 4595 
+Q 2822 4493 2995 4314 
+L 2464 3776 
+Q 2394 3846 2307 3884 
+Q 2221 3923 2099 3923 
+Q 1869 3923 1744 3798 
+Q 1619 3674 1619 3443 
+L 1619 3091 
+L 2534 3091 
+L 2534 2355 
+L 1619 2355 
+L 1619 0 
+L 781 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-20" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-6f" d="M 1824 -64 
+Q 1357 -64 982 150 
+Q 608 365 387 729 
+Q 166 1094 166 1555 
+Q 166 2003 384 2368 
+Q 602 2733 976 2947 
+Q 1350 3162 1818 3162 
+Q 2285 3162 2662 2947 
+Q 3040 2733 3257 2371 
+Q 3475 2010 3475 1555 
+Q 3475 1094 3257 726 
+Q 3040 358 2665 147 
+Q 2291 -64 1824 -64 
+z
+M 1818 717 
+Q 2176 717 2397 950 
+Q 2618 1184 2618 1549 
+Q 2618 1914 2394 2144 
+Q 2170 2374 1818 2374 
+Q 1472 2374 1248 2140 
+Q 1024 1907 1024 1549 
+Q 1024 1184 1248 950 
+Q 1472 717 1818 717 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-70" d="M 371 -1293 
+L 371 3091 
+L 1210 3091 
+L 1210 2816 
+Q 1376 2976 1600 3065 
+Q 1824 3155 2086 3155 
+Q 2515 3155 2854 2944 
+Q 3194 2733 3389 2365 
+Q 3584 1997 3584 1542 
+Q 3584 1088 3389 723 
+Q 3194 358 2854 147 
+Q 2515 -64 2086 -64 
+Q 1818 -64 1590 25 
+Q 1363 115 1203 269 
+L 1203 -1293 
+L 371 -1293 
+z
+M 1939 710 
+Q 2285 710 2505 944 
+Q 2726 1178 2726 1549 
+Q 2726 1914 2505 2147 
+Q 2285 2381 1946 2381 
+Q 1594 2381 1376 2147 
+Q 1158 1914 1158 1549 
+Q 1158 1178 1376 944 
+Q 1594 710 1939 710 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-72" d="M 371 0 
+L 371 3091 
+L 1210 3091 
+L 1210 2816 
+Q 1350 2976 1548 3065 
+Q 1747 3155 2010 3155 
+Q 2458 3155 2739 2842 
+L 2214 2240 
+Q 2061 2394 1818 2394 
+Q 1542 2394 1376 2224 
+Q 1210 2054 1210 1709 
+L 1210 0 
+L 371 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-76" d="M 1376 0 
+L 13 3091 
+L 934 3091 
+L 1683 1139 
+L 2445 3091 
+L 3334 3091 
+L 1978 0 
+L 1376 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-69" d="M 794 3590 
+Q 589 3590 454 3728 
+Q 320 3866 320 4070 
+Q 320 4269 454 4409 
+Q 589 4550 794 4550 
+Q 998 4550 1132 4409 
+Q 1267 4269 1267 4070 
+Q 1267 3866 1132 3728 
+Q 998 3590 794 3590 
+z
+M 371 0 
+L 371 3091 
+L 1216 3091 
+L 1216 0 
+L 371 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-64" d="M 1677 -64 
+Q 1248 -64 909 147 
+Q 570 358 374 723 
+Q 179 1088 179 1542 
+Q 179 1997 374 2365 
+Q 570 2733 909 2944 
+Q 1248 3155 1677 3155 
+Q 1933 3155 2160 3068 
+Q 2387 2982 2554 2829 
+L 2554 4627 
+L 3392 4627 
+L 3392 0 
+L 2560 0 
+L 2560 275 
+Q 2394 115 2166 25 
+Q 1939 -64 1677 -64 
+z
+M 1818 710 
+Q 2170 710 2387 944 
+Q 2605 1178 2605 1549 
+Q 2605 1914 2387 2147 
+Q 2170 2381 1818 2381 
+Q 1472 2381 1254 2147 
+Q 1037 1914 1037 1549 
+Q 1037 1178 1254 944 
+Q 1472 710 1818 710 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-65" d="M 1850 -64 
+Q 1363 -64 982 144 
+Q 602 352 384 717 
+Q 166 1082 166 1549 
+Q 166 2003 380 2368 
+Q 595 2733 966 2947 
+Q 1338 3162 1792 3162 
+Q 2234 3162 2576 2960 
+Q 2918 2758 3116 2409 
+Q 3315 2061 3315 1619 
+Q 3315 1459 3270 1254 
+L 1011 1248 
+Q 1088 960 1305 800 
+Q 1523 640 1843 640 
+Q 2074 640 2269 720 
+Q 2464 800 2605 960 
+L 3098 467 
+Q 2867 198 2547 67 
+Q 2227 -64 1850 -64 
+z
+M 1792 2464 
+Q 1491 2464 1289 2307 
+Q 1088 2150 1011 1875 
+L 2509 1875 
+Q 2381 2464 1792 2464 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-73" d="M 1434 -70 
+Q 1030 -70 675 80 
+Q 320 230 90 499 
+L 589 1005 
+Q 909 646 1427 646 
+Q 1843 646 1843 877 
+Q 1843 1005 1731 1075 
+Q 1619 1146 1440 1194 
+Q 1261 1242 1062 1302 
+Q 864 1363 688 1462 
+Q 512 1562 400 1738 
+Q 288 1914 288 2195 
+Q 288 2637 608 2902 
+Q 928 3168 1478 3168 
+Q 1862 3168 2172 3033 
+Q 2483 2899 2688 2630 
+L 2182 2125 
+Q 2042 2298 1866 2374 
+Q 1690 2451 1485 2451 
+Q 1101 2451 1101 2234 
+Q 1101 2118 1213 2054 
+Q 1325 1990 1501 1942 
+Q 1677 1894 1875 1833 
+Q 2074 1773 2250 1667 
+Q 2426 1562 2538 1379 
+Q 2650 1197 2650 915 
+Q 2650 454 2323 192 
+Q 1997 -70 1434 -70 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-77" d="M 1197 0 
+L 38 3091 
+L 883 3091 
+L 1510 1210 
+L 2157 3091 
+L 2765 3091 
+L 3411 1210 
+L 4038 3091 
+L 4883 3091 
+L 3731 0 
+L 3123 0 
+L 2464 1811 
+L 1798 0 
+L 1197 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-6e" d="M 371 0 
+L 371 3091 
+L 1210 3091 
+L 1210 2797 
+Q 1376 2970 1603 3062 
+Q 1830 3155 2106 3155 
+Q 2445 3155 2713 2985 
+Q 2982 2816 3136 2541 
+Q 3290 2266 3290 1958 
+L 3290 0 
+L 2451 0 
+L 2451 1773 
+Q 2451 2048 2275 2221 
+Q 2099 2394 1830 2394 
+Q 1562 2394 1386 2221 
+Q 1210 2048 1210 1773 
+L 1210 0 
+L 371 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-74" d="M 826 0 
+L 826 2355 
+L 102 2355 
+L 102 3091 
+L 826 3091 
+L 826 4378 
+L 1664 4378 
+L 1664 3091 
+L 2387 3091 
+L 2387 2355 
+L 1664 2355 
+L 1664 0 
+L 826 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-67" d="M 1626 83 
+Q 1210 83 877 284 
+Q 544 486 355 835 
+Q 166 1184 166 1626 
+Q 166 2054 355 2403 
+Q 544 2752 877 2953 
+Q 1210 3155 1626 3155 
+Q 1901 3155 2125 3068 
+Q 2349 2982 2509 2829 
+L 2509 3091 
+L 3341 3091 
+L 3341 160 
+Q 3341 -301 3126 -646 
+Q 2912 -992 2534 -1181 
+Q 2157 -1370 1664 -1370 
+Q 1171 -1370 793 -1194 
+Q 416 -1018 192 -698 
+L 723 -166 
+Q 896 -384 1120 -493 
+Q 1344 -602 1658 -602 
+Q 2048 -602 2275 -403 
+Q 2502 -205 2502 147 
+L 2502 403 
+Q 2342 250 2118 166 
+Q 1894 83 1626 83 
+z
+M 1792 845 
+Q 2138 845 2346 1062 
+Q 2554 1280 2554 1619 
+Q 2554 1958 2346 2176 
+Q 2138 2394 1792 2394 
+Q 1446 2394 1235 2173 
+Q 1024 1952 1024 1619 
+Q 1024 1286 1235 1065 
+Q 1446 845 1792 845 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-6d" d="M 371 0 
+L 371 3091 
+L 1210 3091 
+L 1210 2822 
+Q 1542 3155 2074 3155 
+Q 2368 3155 2614 3033 
+Q 2861 2912 3014 2688 
+Q 3194 2912 3453 3033 
+Q 3712 3155 4026 3155 
+Q 4365 3155 4640 3011 
+Q 4915 2867 5078 2598 
+Q 5242 2330 5242 1958 
+L 5242 0 
+L 4403 0 
+L 4403 1824 
+Q 4403 2093 4233 2243 
+Q 4064 2394 3814 2394 
+Q 3565 2394 3395 2243 
+Q 3226 2093 3226 1824 
+L 3226 0 
+L 2387 0 
+L 2387 1824 
+Q 2387 2093 2217 2243 
+Q 2048 2394 1798 2394 
+Q 1549 2394 1379 2243 
+Q 1210 2093 1210 1824 
+L 1210 0 
+L 371 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-SemiBold-68" d="M 371 0 
+L 371 4627 
+L 1210 4627 
+L 1210 2803 
+Q 1370 2970 1594 3062 
+Q 1818 3155 2086 3155 
+Q 2438 3155 2710 3001 
+Q 2982 2848 3136 2579 
+Q 3290 2310 3290 1958 
+L 3290 0 
+L 2451 0 
+L 2451 1773 
+Q 2451 2048 2275 2221 
+Q 2099 2394 1830 2394 
+Q 1562 2394 1386 2221 
+Q 1210 2048 1210 1773 
+L 1210 0 
+L 371 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Outfit-SemiBold-48"/>
+    <use xlink:href="#Outfit-SemiBold-61" transform="translate(72.099991 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6c" transform="translate(130.899979 0)"/>
+    <use xlink:href="#Outfit-SemiBold-66" transform="translate(155.599976 0)"/>
+    <use xlink:href="#Outfit-SemiBold-20" transform="translate(197.499969 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6f" transform="translate(216.999954 0)"/>
+    <use xlink:href="#Outfit-SemiBold-66" transform="translate(273.899948 0)"/>
+    <use xlink:href="#Outfit-SemiBold-20" transform="translate(315.799942 0)"/>
+    <use xlink:href="#Outfit-SemiBold-70" transform="translate(335.299927 0)"/>
+    <use xlink:href="#Outfit-SemiBold-72" transform="translate(394.099915 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6f" transform="translate(437.499908 0)"/>
+    <use xlink:href="#Outfit-SemiBold-76" transform="translate(494.399902 0)"/>
+    <use xlink:href="#Outfit-SemiBold-69" transform="translate(546.69989 0)"/>
+    <use xlink:href="#Outfit-SemiBold-64" transform="translate(571.499878 0)"/>
+    <use xlink:href="#Outfit-SemiBold-65" transform="translate(630.299866 0)"/>
+    <use xlink:href="#Outfit-SemiBold-72" transform="translate(684.399857 0)"/>
+    <use xlink:href="#Outfit-SemiBold-73" transform="translate(727.79985 0)"/>
+    <use xlink:href="#Outfit-SemiBold-20" transform="translate(772.199844 0)"/>
+    <use xlink:href="#Outfit-SemiBold-77" transform="translate(791.699829 0)"/>
+    <use xlink:href="#Outfit-SemiBold-61" transform="translate(868.599823 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6e" transform="translate(927.399811 0)"/>
+    <use xlink:href="#Outfit-SemiBold-74" transform="translate(983.599808 0)"/>
+    <use xlink:href="#Outfit-SemiBold-20" transform="translate(1022.499802 0)"/>
+    <use xlink:href="#Outfit-SemiBold-67" transform="translate(1041.999786 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6f" transform="translate(1099.89978 0)"/>
+    <use xlink:href="#Outfit-SemiBold-76" transform="translate(1156.799774 0)"/>
+    <use xlink:href="#Outfit-SemiBold-65" transform="translate(1209.099762 0)"/>
+    <use xlink:href="#Outfit-SemiBold-72" transform="translate(1263.199753 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6e" transform="translate(1306.599747 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6d" transform="translate(1362.799744 0)"/>
+    <use xlink:href="#Outfit-SemiBold-65" transform="translate(1449.499725 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6e" transform="translate(1503.599716 0)"/>
+    <use xlink:href="#Outfit-SemiBold-74" transform="translate(1559.799713 0)"/>
+    <use xlink:href="#Outfit-SemiBold-20" transform="translate(1598.699707 0)"/>
+    <use xlink:href="#Outfit-SemiBold-74" transform="translate(1618.199692 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6f" transform="translate(1657.099686 0)"/>
+    <use xlink:href="#Outfit-SemiBold-20" transform="translate(1713.99968 0)"/>
+    <use xlink:href="#Outfit-SemiBold-73" transform="translate(1733.499664 0)"/>
+    <use xlink:href="#Outfit-SemiBold-68" transform="translate(1777.899658 0)"/>
+    <use xlink:href="#Outfit-SemiBold-61" transform="translate(1834.099655 0)"/>
+    <use xlink:href="#Outfit-SemiBold-72" transform="translate(1892.899643 0)"/>
+    <use xlink:href="#Outfit-SemiBold-65" transform="translate(1936.299637 0)"/>
+    <use xlink:href="#Outfit-SemiBold-20" transform="translate(1990.399628 0)"/>
+    <use xlink:href="#Outfit-SemiBold-69" transform="translate(2009.899612 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6e" transform="translate(2034.6996 0)"/>
+    <use xlink:href="#Outfit-SemiBold-66" transform="translate(2090.899597 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6f" transform="translate(2132.799591 0)"/>
+    <use xlink:href="#Outfit-SemiBold-72" transform="translate(2189.699585 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6d" transform="translate(2233.099579 0)"/>
+    <use xlink:href="#Outfit-SemiBold-61" transform="translate(2319.799561 0)"/>
+    <use xlink:href="#Outfit-SemiBold-74" transform="translate(2378.599548 0)"/>
+    <use xlink:href="#Outfit-SemiBold-69" transform="translate(2417.499542 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6f" transform="translate(2442.29953 0)"/>
+    <use xlink:href="#Outfit-SemiBold-6e" transform="translate(2499.199524 0)"/>
+   </g>
+  </g>
+  <g id="text_24">
+   <!-- Top two things providers want government to do (n = 125; each picked two) -->
+   <g style="fill: #3f5e64" transform="translate(11.52 38.148888) scale(0.1 -0.1)">
+    <defs>
+     <path id="Outfit-Regular-54" d="M 1702 0 
+L 1702 3891 
+L 192 3891 
+L 192 4442 
+L 3808 4442 
+L 3808 3891 
+L 2304 3891 
+L 2304 0 
+L 1702 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-Regular-28" d="M 1414 -742 
+Q 1062 -448 812 -16 
+Q 563 416 428 928 
+Q 294 1440 294 1990 
+Q 294 2541 428 3053 
+Q 563 3565 812 3997 
+Q 1062 4429 1414 4723 
+L 1747 4422 
+Q 1293 4026 1046 3395 
+Q 800 2765 800 1990 
+Q 800 1216 1046 585 
+Q 1293 -45 1747 -442 
+L 1414 -742 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-Regular-3d" d="M 378 2618 
+L 378 3136 
+L 3091 3136 
+L 3091 2618 
+L 378 2618 
+z
+M 378 1146 
+L 378 1664 
+L 3091 1664 
+L 3091 1146 
+L 378 1146 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-Regular-3b" d="M 864 1933 
+Q 685 1933 569 2054 
+Q 454 2176 454 2355 
+Q 454 2528 569 2649 
+Q 685 2771 864 2771 
+Q 1050 2771 1165 2649 
+Q 1280 2528 1280 2355 
+Q 1280 2176 1165 2054 
+Q 1050 1933 864 1933 
+z
+M 422 -704 
+L 768 -45 
+Q 646 -26 556 80 
+Q 467 186 467 339 
+Q 467 518 592 646 
+Q 717 774 890 774 
+Q 1062 774 1190 649 
+Q 1318 525 1318 339 
+Q 1318 269 1289 169 
+Q 1261 70 1178 -83 
+L 749 -883 
+L 422 -704 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-Regular-6b" d="M 422 0 
+L 422 4570 
+L 998 4570 
+L 998 1606 
+L 2355 3040 
+L 3053 3040 
+L 1651 1581 
+L 3110 0 
+L 2368 0 
+L 998 1504 
+L 998 0 
+L 422 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-Regular-29" d="M 525 -742 
+L 192 -442 
+Q 646 -45 889 585 
+Q 1133 1216 1133 1990 
+Q 1133 2765 889 3395 
+Q 646 4026 192 4422 
+L 525 4723 
+Q 877 4429 1126 3997 
+Q 1376 3565 1510 3053 
+Q 1645 2541 1645 1990 
+Q 1645 1440 1510 928 
+Q 1376 416 1126 -16 
+Q 877 -448 525 -742 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Outfit-Regular-54"/>
+    <use xlink:href="#Outfit-Regular-6f" transform="translate(62.499985 0)"/>
+    <use xlink:href="#Outfit-Regular-70" transform="translate(119.099976 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(177.299973 0)"/>
+    <use xlink:href="#Outfit-Regular-74" transform="translate(198.09996 0)"/>
+    <use xlink:href="#Outfit-Regular-77" transform="translate(234.899948 0)"/>
+    <use xlink:href="#Outfit-Regular-6f" transform="translate(309.899933 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(366.499924 0)"/>
+    <use xlink:href="#Outfit-Regular-74" transform="translate(387.299911 0)"/>
+    <use xlink:href="#Outfit-Regular-68" transform="translate(424.099899 0)"/>
+    <use xlink:href="#Outfit-Regular-69" transform="translate(478.899887 0)"/>
+    <use xlink:href="#Outfit-Regular-6e" transform="translate(501.299881 0)"/>
+    <use xlink:href="#Outfit-Regular-67" transform="translate(556.099869 0)"/>
+    <use xlink:href="#Outfit-Regular-73" transform="translate(613.999863 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(656.69986 0)"/>
+    <use xlink:href="#Outfit-Regular-70" transform="translate(677.499847 0)"/>
+    <use xlink:href="#Outfit-Regular-72" transform="translate(735.699844 0)"/>
+    <use xlink:href="#Outfit-Regular-6f" transform="translate(777.599838 0)"/>
+    <use xlink:href="#Outfit-Regular-76" transform="translate(834.199829 0)"/>
+    <use xlink:href="#Outfit-Regular-69" transform="translate(885.29982 0)"/>
+    <use xlink:href="#Outfit-Regular-64" transform="translate(907.699814 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(965.899811 0)"/>
+    <use xlink:href="#Outfit-Regular-72" transform="translate(1019.499802 0)"/>
+    <use xlink:href="#Outfit-Regular-73" transform="translate(1061.399796 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(1104.099792 0)"/>
+    <use xlink:href="#Outfit-Regular-77" transform="translate(1124.89978 0)"/>
+    <use xlink:href="#Outfit-Regular-61" transform="translate(1199.899765 0)"/>
+    <use xlink:href="#Outfit-Regular-6e" transform="translate(1258.099762 0)"/>
+    <use xlink:href="#Outfit-Regular-74" transform="translate(1312.89975 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(1349.699738 0)"/>
+    <use xlink:href="#Outfit-Regular-67" transform="translate(1370.499725 0)"/>
+    <use xlink:href="#Outfit-Regular-6f" transform="translate(1428.399719 0)"/>
+    <use xlink:href="#Outfit-Regular-76" transform="translate(1484.99971 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(1536.099701 0)"/>
+    <use xlink:href="#Outfit-Regular-72" transform="translate(1589.699692 0)"/>
+    <use xlink:href="#Outfit-Regular-6e" transform="translate(1631.599686 0)"/>
+    <use xlink:href="#Outfit-Regular-6d" transform="translate(1686.399673 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(1771.899658 0)"/>
+    <use xlink:href="#Outfit-Regular-6e" transform="translate(1825.499649 0)"/>
+    <use xlink:href="#Outfit-Regular-74" transform="translate(1880.299637 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(1917.099625 0)"/>
+    <use xlink:href="#Outfit-Regular-74" transform="translate(1937.899612 0)"/>
+    <use xlink:href="#Outfit-Regular-6f" transform="translate(1974.6996 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(2031.299591 0)"/>
+    <use xlink:href="#Outfit-Regular-64" transform="translate(2052.099579 0)"/>
+    <use xlink:href="#Outfit-Regular-6f" transform="translate(2110.299576 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(2166.899567 0)"/>
+    <use xlink:href="#Outfit-Regular-28" transform="translate(2187.699554 0)"/>
+    <use xlink:href="#Outfit-Regular-6e" transform="translate(2217.999542 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(2272.79953 0)"/>
+    <use xlink:href="#Outfit-Regular-3d" transform="translate(2293.599518 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(2347.799515 0)"/>
+    <use xlink:href="#Outfit-Regular-31" transform="translate(2368.599503 0)"/>
+    <use xlink:href="#Outfit-Regular-32" transform="translate(2403.2995 0)"/>
+    <use xlink:href="#Outfit-Regular-35" transform="translate(2457.39949 0)"/>
+    <use xlink:href="#Outfit-Regular-3b" transform="translate(2511.499481 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(2538.399475 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(2559.199463 0)"/>
+    <use xlink:href="#Outfit-Regular-61" transform="translate(2612.799454 0)"/>
+    <use xlink:href="#Outfit-Regular-63" transform="translate(2670.999451 0)"/>
+    <use xlink:href="#Outfit-Regular-68" transform="translate(2719.899445 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(2774.699432 0)"/>
+    <use xlink:href="#Outfit-Regular-70" transform="translate(2795.49942 0)"/>
+    <use xlink:href="#Outfit-Regular-69" transform="translate(2853.699417 0)"/>
+    <use xlink:href="#Outfit-Regular-63" transform="translate(2876.099411 0)"/>
+    <use xlink:href="#Outfit-Regular-6b" transform="translate(2924.999405 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(2974.799393 0)"/>
+    <use xlink:href="#Outfit-Regular-64" transform="translate(3028.399384 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(3086.59938 0)"/>
+    <use xlink:href="#Outfit-Regular-74" transform="translate(3107.399368 0)"/>
+    <use xlink:href="#Outfit-Regular-77" transform="translate(3144.199356 0)"/>
+    <use xlink:href="#Outfit-Regular-6f" transform="translate(3219.199341 0)"/>
+    <use xlink:href="#Outfit-Regular-29" transform="translate(3275.799332 0)"/>
+   </g>
+  </g>
+  <g id="text_25">
+   <!-- Source: Clear Air Childcare survey, Seattle, 2023, N=134 -->
+   <g style="fill: #5e7a80" transform="translate(11.52 316.738769) scale(0.085 -0.085)">
+    <defs>
+     <path id="Outfit-Regular-3a" d="M 864 1933 
+Q 678 1933 563 2054 
+Q 448 2176 448 2355 
+Q 448 2528 563 2649 
+Q 678 2771 864 2771 
+Q 1043 2771 1161 2649 
+Q 1280 2528 1280 2355 
+Q 1280 2176 1161 2054 
+Q 1043 1933 864 1933 
+z
+M 864 -64 
+Q 678 -64 563 57 
+Q 448 179 448 358 
+Q 448 538 563 656 
+Q 678 774 864 774 
+Q 1043 774 1161 656 
+Q 1280 538 1280 358 
+Q 1280 179 1161 57 
+Q 1043 -64 864 -64 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-Regular-43" d="M 2541 -64 
+Q 2054 -64 1648 112 
+Q 1242 288 938 601 
+Q 634 915 467 1328 
+Q 301 1741 301 2221 
+Q 301 2701 467 3113 
+Q 634 3526 934 3840 
+Q 1235 4154 1641 4330 
+Q 2048 4506 2534 4506 
+Q 3053 4506 3453 4326 
+Q 3853 4147 4160 3840 
+L 3744 3424 
+Q 3533 3661 3225 3795 
+Q 2918 3930 2534 3930 
+Q 2061 3930 1699 3709 
+Q 1338 3488 1130 3104 
+Q 922 2720 922 2221 
+Q 922 1722 1130 1338 
+Q 1338 954 1702 733 
+Q 2067 512 2534 512 
+Q 2950 512 3257 649 
+Q 3565 787 3776 1024 
+L 4192 614 
+Q 3885 294 3472 115 
+Q 3059 -64 2541 -64 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-Regular-2c" d="M 454 -704 
+L 800 -45 
+Q 678 -26 588 80 
+Q 499 186 499 339 
+Q 499 518 620 646 
+Q 742 774 928 774 
+Q 1094 774 1222 649 
+Q 1350 525 1350 339 
+Q 1350 269 1321 169 
+Q 1293 70 1210 -83 
+L 787 -883 
+L 454 -704 
+z
+" transform="scale(0.015625)"/>
+     <path id="Outfit-Regular-4e" d="M 525 0 
+L 525 4442 
+L 947 4442 
+L 3418 1146 
+L 3418 4442 
+L 4019 4442 
+L 4019 0 
+L 3597 0 
+L 1126 3296 
+L 1126 0 
+L 525 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#Outfit-Regular-53"/>
+    <use xlink:href="#Outfit-Regular-6f" transform="translate(55.499985 0)"/>
+    <use xlink:href="#Outfit-Regular-75" transform="translate(112.099976 0)"/>
+    <use xlink:href="#Outfit-Regular-72" transform="translate(163.699966 0)"/>
+    <use xlink:href="#Outfit-Regular-63" transform="translate(205.59996 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(254.499954 0)"/>
+    <use xlink:href="#Outfit-Regular-3a" transform="translate(308.099945 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(335.199936 0)"/>
+    <use xlink:href="#Outfit-Regular-43" transform="translate(355.999924 0)"/>
+    <use xlink:href="#Outfit-Regular-6c" transform="translate(424.799911 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(446.999908 0)"/>
+    <use xlink:href="#Outfit-Regular-61" transform="translate(500.599899 0)"/>
+    <use xlink:href="#Outfit-Regular-72" transform="translate(558.799896 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(600.69989 0)"/>
+    <use xlink:href="#Outfit-Regular-41" transform="translate(621.499878 0)"/>
+    <use xlink:href="#Outfit-Regular-69" transform="translate(691.099869 0)"/>
+    <use xlink:href="#Outfit-Regular-72" transform="translate(713.499863 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(755.399857 0)"/>
+    <use xlink:href="#Outfit-Regular-43" transform="translate(776.199844 0)"/>
+    <use xlink:href="#Outfit-Regular-68" transform="translate(844.999832 0)"/>
+    <use xlink:href="#Outfit-Regular-69" transform="translate(899.79982 0)"/>
+    <use xlink:href="#Outfit-Regular-6c" transform="translate(922.199814 0)"/>
+    <use xlink:href="#Outfit-Regular-64" transform="translate(944.399811 0)"/>
+    <use xlink:href="#Outfit-Regular-63" transform="translate(1002.599808 0)"/>
+    <use xlink:href="#Outfit-Regular-61" transform="translate(1051.499802 0)"/>
+    <use xlink:href="#Outfit-Regular-72" transform="translate(1109.699799 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(1151.599792 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(1205.199783 0)"/>
+    <use xlink:href="#Outfit-Regular-73" transform="translate(1225.999771 0)"/>
+    <use xlink:href="#Outfit-Regular-75" transform="translate(1268.699768 0)"/>
+    <use xlink:href="#Outfit-Regular-72" transform="translate(1320.299759 0)"/>
+    <use xlink:href="#Outfit-Regular-76" transform="translate(1362.199753 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(1413.299744 0)"/>
+    <use xlink:href="#Outfit-Regular-79" transform="translate(1466.899734 0)"/>
+    <use xlink:href="#Outfit-Regular-2c" transform="translate(1518.299728 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(1545.799713 0)"/>
+    <use xlink:href="#Outfit-Regular-53" transform="translate(1566.599701 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(1622.099686 0)"/>
+    <use xlink:href="#Outfit-Regular-61" transform="translate(1675.699677 0)"/>
+    <use xlink:href="#Outfit-Regular-74" transform="translate(1733.899673 0)"/>
+    <use xlink:href="#Outfit-Regular-74" transform="translate(1770.699661 0)"/>
+    <use xlink:href="#Outfit-Regular-6c" transform="translate(1807.499649 0)"/>
+    <use xlink:href="#Outfit-Regular-65" transform="translate(1829.699646 0)"/>
+    <use xlink:href="#Outfit-Regular-2c" transform="translate(1883.299637 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(1910.799622 0)"/>
+    <use xlink:href="#Outfit-Regular-32" transform="translate(1931.599609 0)"/>
+    <use xlink:href="#Outfit-Regular-30" transform="translate(1985.6996 0)"/>
+    <use xlink:href="#Outfit-Regular-32" transform="translate(2051.299591 0)"/>
+    <use xlink:href="#Outfit-Regular-33" transform="translate(2105.399582 0)"/>
+    <use xlink:href="#Outfit-Regular-2c" transform="translate(2159.19957 0)"/>
+    <use xlink:href="#Outfit-Regular-20" transform="translate(2186.699554 0)"/>
+    <use xlink:href="#Outfit-Regular-4e" transform="translate(2207.499542 0)"/>
+    <use xlink:href="#Outfit-Regular-3d" transform="translate(2278.499527 0)"/>
+    <use xlink:href="#Outfit-Regular-31" transform="translate(2332.699524 0)"/>
+    <use xlink:href="#Outfit-Regular-33" transform="translate(2367.399521 0)"/>
+    <use xlink:href="#Outfit-Regular-34" transform="translate(2421.199509 0)"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6cab37e1fe">
+   <rect x="172.8" y="72" width="368.64" height="218.88"/>
+  </clipPath>
+ </defs>
+</svg>
