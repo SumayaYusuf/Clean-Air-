@@ -35,6 +35,13 @@ const kidsSvg = kidsSource
   </div>
 
   <div class="hero__kids" set:html={kidsSvg} />
+
+  <!-- Decorative hint that the page continues below the fold -->
+  <span class="hero__cue" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+      <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </span>
 </section>
 
 <script>
@@ -48,25 +55,33 @@ const kidsSvg = kidsSource
 </script>
 
 <style>
+  /* Fills the window on load, header included (it is laid over the top
+     72px). svh, so the mobile address bar can't make it jump; vh first for
+     browsers without it. A minimum, so short screens grow instead of clip. */
   .hero {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
     overflow: hidden;
     background: #0e5a66;
     color: #ffffff;
   }
 
   /* ------------------------------------------------------------- text side */
-  /* Sized by its content, not the viewport. The header is laid over the top
-     72px; the text block centres in the space below it as one group. */
+  /* Takes the hero's full height; the text block centres in it as one group.
+     Top padding clears the header, bottom padding clears the scroll cue. */
   .hero__inner {
     position: relative;
     z-index: 2;
     display: flex;
+    flex: 1 0 auto;
     align-items: center;
+    width: 100%;
     max-width: 1280px;
-    min-height: 500px;
     margin: 0 auto;
-    padding: 96px 24px 64px;
+    padding: 104px 24px 88px;
   }
 
   .hero__text {
@@ -182,14 +197,17 @@ const kidsSvg = kidsSource
   }
 
   /* ------------------------------------------------------------ kids scene */
-  /* Right 45%, sitting on the hero's bottom edge. Capped at the SVG's own
-     760px so on wide screens it stays shorter (460px) than the hero. */
+  /* Sitting on the hero's bottom edge, sized with the hero: 52% of the width,
+     or whatever keeps the 760x460 scene at ~62% of the window's height,
+     whichever is smaller, so the taller right side has no empty band. At 52%
+     the first child stays right of centre, clear of the scroll cue. */
   .hero__kids {
     position: absolute;
     right: 0;
     bottom: 0;
     z-index: 1;
-    width: min(45%, 760px);
+    width: min(52%, 102vh);
+    width: min(52%, 102svh);
     pointer-events: none;
     /* The SVG's blob runs past its top edge and its wind lines (from 18% in)
        and ground (from 8%) start abruptly on the left, so those edges would
@@ -212,8 +230,40 @@ const kidsSvg = kidsSource
     height: auto;
   }
 
-  .hero.is-paused .hero__kids :global(*) {
+  .hero.is-paused .hero__kids :global(*),
+  .hero.is-paused .hero__cue {
     animation-play-state: paused;
+  }
+
+  /* ------------------------------------------------------------ scroll cue */
+  .hero__cue {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    border-radius: 50%;
+    background: rgb(11 59 67 / 0.35);
+    color: #e3f5f7;
+    pointer-events: none;
+    animation: hero-cue 2.4s ease-in-out 1.2s infinite both;
+  }
+
+  @keyframes hero-cue {
+    0%,
+    100% {
+      opacity: 0.6;
+      transform: translateY(0);
+    }
+
+    50% {
+      opacity: 1;
+      transform: translateY(6px);
+    }
   }
 
   /* ------------------------------------------------------------ responsive */
@@ -224,14 +274,13 @@ const kidsSvg = kidsSource
     }
   }
 
-  /* Stacked: text first, then the scene below it at full strength. Side by
-     side needs ~1000px: below that the scene's box reaches the subtext. */
+  /* Stacked: text centred in the space left over, then the scene below it,
+     quietened so it reads as backdrop. Side by side needs ~1000px: below
+     that the scene's box reaches the subtext. */
   @media screen and (max-width: 999px) {
     .hero__inner {
-      min-height: 0;
-      align-items: flex-start;
       padding-top: 96px;
-      padding-bottom: 8px;
+      padding-bottom: 24px;
     }
 
     .hero__title {
@@ -250,13 +299,43 @@ const kidsSvg = kidsSource
       position: relative;
       width: min(100%, 560px);
       margin-left: auto;
+      /* Kids are spaced closer than the cue is wide, so the scene stands
+         clear of it and its ground fades out instead of ending in a line. */
+      margin-bottom: 64px;
+      opacity: 0.55;
+    }
+
+    .hero__kids::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 0;
+      height: 22%;
+      background: linear-gradient(to bottom, transparent, #0e5a66);
     }
   }
 
-  /* The scene freezes itself under reduced motion; this covers the button. */
+  /* Short landscape phones: the hero already runs past the fold, so the cue
+     would only sit on top of the scene. */
+  @media screen and (max-height: 520px) {
+    .hero__cue {
+      display: none;
+    }
+
+    .hero__kids {
+      margin-bottom: 0;
+    }
+  }
+
+  /* The scene freezes itself under reduced motion; this covers the button
+     and holds the cue still. */
   @media (prefers-reduced-motion: reduce) {
     .hero__primary {
       transition: none;
+    }
+
+    .hero__cue {
+      animation: none;
+      opacity: 0.85;
     }
   }
 </style>
