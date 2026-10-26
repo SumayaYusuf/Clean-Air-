@@ -554,11 +554,19 @@ const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.
     transition:
       background-color 200ms ease,
       color 200ms ease,
-      box-shadow 200ms ease;
+      box-shadow 200ms ease,
+      transform 150ms ease;
   }
 
   .cac-cta:hover {
     background: var(--aqua);
+  }
+
+  /* Scale only: box-shadow is already the stuck state's ring */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .cac-cta:hover {
+      transform: scale(1.02);
+    }
   }
 
   /* Scrolled: white on brand teal is only 3.05:1, which fails AA for 16px

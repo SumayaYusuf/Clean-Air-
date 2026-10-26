@@ -24,7 +24,7 @@ const { title } = Astro.props;
          and stays a top-level banner landmark rather than sitting in <main>. -->
     <Header variant="overlay" />
 
-    <main>
+    <main class="home">
       <HomeHero />
 
       <!-- stakes -> how to read the air -> proof -> who -> what we want -> where to go -->
@@ -45,32 +45,67 @@ const { title } = Astro.props;
 <script>
   // Scroll reveal for every section below the hero (styles in global.css).
   // Each item reveals once; items that come into view together stagger, so a
-  // row of cards arrives left to right.
+  // row of cards arrives left to right. Figures marked [data-count] count up
+  // as their item arrives, and [data-draw] blocks (the AQI bar) draw in
+  // instead of fading. Without motion, the server-rendered finals just show.
   const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
   if (motionOK && 'IntersectionObserver' in window) {
     const targets: Element[] = [];
+    const drawn: Element[] = [];
 
     // A container's children are the targets, except that lists contribute
     // their items, and wrappers holding a list are opened up to reach it.
     const collect = (el: Element) => {
       for (const child of el.children) {
-        if (child.matches('ul, ol')) targets.push(...child.children);
+        if (child.matches('[data-draw]')) drawn.push(child);
+        else if (child.matches('ul, ol')) targets.push(...child.children);
         else if (child.querySelector('ul, ol')) collect(child);
         else targets.push(child);
       }
     };
     document.querySelectorAll('main .cac-container').forEach(collect);
 
+    // 0 to the figure in 800ms, ease-out, after the item's own delay.
+    const countUp = (el: HTMLElement, delay: number) => {
+      const to = Number(el.dataset.count);
+      const start = performance.now() + delay;
+      const step = (now: number) => {
+        const t = Math.min(Math.max((now - start) / 800, 0), 1);
+        el.textContent = String(Math.round(to * (1 - (1 - t) ** 3)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const counters = document.querySelectorAll<HTMLElement>('main [data-count]');
+    counters.forEach((el) => (el.textContent = '0'));
+
     const io = new IntersectionObserver(
       (entries) => {
         entries
           .filter((e) => e.isIntersecting)
           .forEach((e, i) => {
-            (e.target as HTMLElement).style.setProperty('--reveal-delay', `${Math.min(i, 5) * 80}ms`);
+            const delay = Math.min(i, 5) * 80;
+            (e.target as HTMLElement).style.setProperty('--reveal-delay', `${delay}ms`);
             e.target.classList.add('is-revealed');
+            e.target.querySelectorAll<HTMLElement>('[data-count]').forEach((c) => countUp(c, delay));
             io.unobserve(e.target);
           });
+      },
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+
+    // Each part of a drawn block starts --i steps (120ms) after the first.
+    const drawIO = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries.filter((x) => x.isIntersecting)) {
+          e.target.classList.add('is-drawn');
+          e.target.querySelectorAll<HTMLElement>('[style*="--i"]').forEach((part) => {
+            const delay = Number(part.style.getPropertyValue('--i')) * 120;
+            part.querySelectorAll<HTMLElement>('[data-count]').forEach((c) => countUp(c, delay));
+          });
+          drawIO.unobserve(e.target);
+        }
       },
       { rootMargin: '0px 0px -8% 0px' },
     );
@@ -79,6 +114,7 @@ const { title } = Astro.props;
       t.setAttribute('data-reveal', '');
       io.observe(t);
     }
+    for (const d of drawn) drawIO.observe(d);
     document.documentElement.classList.add('reveal-on');
   }
 </script>

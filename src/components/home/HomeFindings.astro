@@ -7,7 +7,7 @@ const findings = [
   },
   {
     title: "Real-time indoor air quality data is providers' most urgent need",
-    detail: "Few facilities have their own monitors — only about 30% have an indoor monitor.",
+    detail: "Few facilities have their own monitors — only about <span data-count='30'>30</span>% have an indoor monitor.",
   },
   {
     title: "Providers in historically redlined areas rely more on informal networks",
@@ -25,14 +25,14 @@ const findings = [
         findings.map((f) => (
           <li class="finding">
             <h3 class="finding__title">{f.title}</h3>
-            <p class="finding__detail">{f.detail}</p>
+            <p class="finding__detail" set:html={f.detail} />
           </li>
         ))
       }
     </ul>
 
     <!-- TODO: point at the Research page once it exists -->
-    <a class="cac-textlink" href="#research">Read the full research →</a>
+    <a class="cac-textlink" href="#research">Read the full research&nbsp;<span class="cac-arrow" aria-hidden="true">→</span></a>
   </div>
 </section>
 

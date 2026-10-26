@@ -29,7 +29,7 @@ const kidsSvg = kidsSource
       <div class="hero__actions">
         <a class="hero__primary" href="/resources">Get resources</a>
         <!-- TODO: point at the Research page once it exists -->
-        <a class="hero__link" href="#research">Read the research →</a>
+        <a class="hero__link" href="#research">Read the research&nbsp;<span class="cac-arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -161,11 +161,21 @@ const kidsSvg = kidsSource
     font-size: 1.0625rem;
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 150ms ease;
+    transition:
+      background-color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
   }
 
   .hero__primary:hover {
     background: #f5bb62;
+    box-shadow: 0 10px 22px -10px rgb(0 0 0 / 0.45);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .hero__primary:hover {
+      transform: scale(1.02);
+    }
   }
 
   .hero__link {

@@ -150,6 +150,72 @@ textarea {
   }
 }
 
+/* A counting figure holds its final width (a zero-height, invisible copy of
+   it sits on top), so the words around it never shift while it counts. */
+[data-count] {
+  display: inline-block;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-count]::before {
+  content: attr(data-count);
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* Homepage section headings carry a short brand-teal accent that wipes in
+   from the left just after the heading arrives. Static without motion. */
+.home .cac-h2::after {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 2px;
+  background: var(--cac-brand);
+  transform-origin: left;
+}
+
+.reveal-on :is([data-reveal].cac-h2, [data-reveal] .cac-h2)::after {
+  transform: scaleX(0);
+}
+
+.reveal-on :is(.is-revealed.cac-h2, .is-revealed .cac-h2)::after {
+  animation: accent-wipe 420ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--reveal-delay, 0ms) + 260ms) both;
+}
+
+@keyframes accent-wipe {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .cac-h2::after {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* Text links: the trailing arrow nudges right on hover */
+.cac-arrow {
+  display: inline-block;
+  transition: transform 150ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover > .cac-arrow {
+    transform: translateX(3px);
+  }
+}
+
 /* main container of entire page */
 .main-container {
   display: flex;

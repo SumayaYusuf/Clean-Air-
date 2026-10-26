@@ -66,11 +66,26 @@ import PleatEdge from "../PleatEdge.astro";
     font-size: var(--step-0);
     font-weight: 600;
     text-decoration: none;
-    transition: background-color 150ms ease;
+    transition:
+      background-color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
   }
 
   .band__button:hover {
     background: var(--cac-aqua);
+    box-shadow: 0 10px 22px -10px rgb(0 0 0 / 0.45);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .band__button:hover {
+      transform: scale(1.02);
+    }
+  }
+
+  /* The shared heading accent is brand teal, which disappears on deep teal */
+  .band .band__title::after {
+    background: var(--cac-haze);
   }
 
   .band .band__button:focus-visible {
