@@ -1,0 +1,354 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SurveyExplorer from '../components/survey/SurveyExplorer.tsx';
+import BaseLayout from '../layouts/Layout.astro';
+
+const sub = 'Explore what Seattle childcare providers told us about wildfire smoke: how they hear about it, how they protect children, and what help they want.';
+
+// Static charts from scripts/make_summary_charts.py. Alt text carries the numbers.
+const findings = [
+  {
+    file: '01-alert-tech-vs-word-of-mouth',
+    w: 1600, h: 619,
+    caption: 'Over 1 in 5 providers hear about wildfire smoke by word of mouth.',
+    alt: 'Bar chart: 70% of providers hear about wildfire smoke through media or a device, and 24% by word of mouth (n = 123).',
+    q: 'alerts-smoke-type',
+  },
+  {
+    file: '02-monitor-ownership',
+    w: 1600, h: 610,
+    caption: 'About 30% have an indoor air monitor; 12% have an outdoor one.',
+    alt: 'Bar chart: 30% of providers have an indoor air quality monitor (n = 118) and 12% have an outdoor monitor (n = 119).',
+    q: 'monitor-indoor-own',
+  },
+  {
+    file: '03-alerts-preferred-vs-actual',
+    w: 1600, h: 1268,
+    caption: 'How providers get smoke alerts now, next to how they would prefer to.',
+    alt: 'Paired bar chart of alert sources, now vs. preferred: cell phone alert 45% vs. 63%; computer or news site 35% vs. 46%; TV or radio 54% vs. 24%; family or friends 14% vs. 4%; supervisor 14% vs. 4%; a child’s parent or guardian 6% now, preferred suppressed (fewer than 5); an air monitor showing risk was offered only as a preference, 29%.',
+    q: 'alerts-smoke-sources',
+    compare: true,
+  },
+  {
+    file: '04-protective-actions-indoors',
+    w: 1600, h: 1110,
+    caption: 'Closing windows (88%) and portable air cleaners (71%) lead the steps taken indoors.',
+    alt: 'Bar chart of what providers do inside on smoky days (n = 120): close windows 88%, portable air cleaner 71%, central AC 31%, seal windows and doors 17%, avoid the stove 17%, masks 14%, another kind of AC 10%, clean indoor room 9%; other and nothing suppressed (fewer than 5).',
+    q: 'protect-indoors',
+  },
+  {
+    file: '05-government-support',
+    w: 1600, h: 898,
+    caption: 'Half of providers want government to share information; monitor funding comes next.',
+    alt: 'Bar chart of the top two things providers want government to do (n = 125): provide information 50%, fund air quality monitors 32%, fund a clean indoor space 27%, fund portable air cleaners 24%, send phone alerts 21%, fund building improvements 17%, a neighborhood center with clean air 17%.',
+    q: 'gov-top-two',
+  },
+  {
+    file: '06-zone-facility-affected',
+    w: 1600, h: 832,
+    caption: 'Whether smoke affects the facility differs significantly across HOLC zones (p = 0.007).',
+    alt: 'Stacked bars by HOLC zone, showing only published cells: zone B 54% affected; zone C 39% affected but not a problem; zone D 39% not affected. The rest of each bar is suppressed because a category has fewer than 5 providers. Chi-square p = 0.007.',
+    q: 'risk-facility-affected',
+    view: 'zone',
+  },
+];
+
+const exploreHref = (f: (typeof findings)[number]) =>
+  `?q=${f.q}${f.view ? `&view=${f.view}` : ''}${f.compare ? '&compare=1' : ''}#explore`;
+---
+
+<BaseLayout title="Survey data | Clear Air Childcare" description={sub}>
+  <div class="main-container">
+    <Header />
+
+    <main>
+      <section class="cac-section cac-section--aqua cac-section--tight-bottom data-head" aria-labelledby="data-heading">
+        <div class="cac-container data-head__grid">
+          <div>
+            <h1 class="data-head__title" id="data-heading">What providers told us about wildfire smoke</h1>
+            <p class="cac-intro">{sub}</p>
+          </div>
+
+          <aside class="about-data" aria-labelledby="about-data-heading">
+            <h2 class="about-data__title" id="about-data-heading">About this data</h2>
+            <dl>
+              <div><dt>Who</dt><dd>Licensed childcare providers in Seattle</dd></div>
+              <div><dt>When</dt><dd>A one-time survey in 2023</dd></div>
+              <div><dt>How many</dt><dd>N = 134, in HOLC zones B, C and D</dd></div>
+              <div><dt>What’s shown</dt><dd>Aggregate results only, with no personal information. Counts under 5 are hidden as “n&lt;5”.</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section class="cac-section cac-section--tight-bottom findings" aria-labelledby="findings-heading">
+        <div class="cac-container">
+          <div class="findings__top">
+            <h2 class="cac-h2" id="findings-heading">Key findings at a glance</h2>
+            <div class="findings__nav">
+              <button type="button" class="findings__btn" data-strip-prev aria-label="Previous findings">
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3.5 5.5 9l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+              </button>
+              <button type="button" class="findings__btn" data-strip-next aria-label="Next findings">
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="m7 3.5 5.5 5.5L7 14.5" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <ol class="findings__strip" data-strip tabindex="0" aria-label="Key findings, scroll sideways for more">
+          {findings.map((f) => (
+            <li class="finding">
+              <figure>
+                <a class="finding__img" href={`/img/summary/${f.file}.svg`} aria-label={`Open full-size chart: ${f.caption}`}>
+                  <img src={`/img/summary/${f.file}.svg`} width={f.w} height={f.h} alt={f.alt} loading="lazy" decoding="async" />
+                </a>
+                <figcaption>
+                  <p>{f.caption}</p>
+                  <a class="finding__link" href={exploreHref(f)}>Explore this question</a>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="cac-section explore" id="explore" aria-labelledby="explore-heading">
+        <div class="cac-container">
+          <h2 class="cac-h2" id="explore-heading">Explore the survey</h2>
+          <p class="cac-intro explore__intro">Pick a question, then compare all providers with results by HOLC zone. Where we asked both, compare what providers do now with what they would prefer.</p>
+          <div class="explore__app">
+            <SurveyExplorer client:load />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="footer-section">
+      <Footer />
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Prev/next for the findings strip: scroll by one card. Reduced motion jumps.
+  const strip = document.querySelector<HTMLElement>('[data-strip]');
+  const step = (dir: number) => {
+    if (!strip) return;
+    const card = strip.querySelector<HTMLElement>('.finding');
+    const by = card ? card.offsetWidth + 24 : strip.clientWidth * 0.8;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    strip.scrollBy({ left: dir * by, behavior: smooth ? 'smooth' : 'auto' });
+  };
+  document.querySelector('[data-strip-prev]')?.addEventListener('click', () => step(-1));
+  document.querySelector('[data-strip-next]')?.addEventListener('click', () => step(1));
+</script>
+
+<style>
+  .data-head {
+    padding-top: clamp(40px, 5vw, 64px);
+  }
+
+  .data-head__grid {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .data-head__grid {
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 64px;
+    }
+  }
+
+  .data-head__title {
+    max-width: 20ch;
+    font-size: var(--step-4);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--cac-deep);
+  }
+
+  .about-data {
+    padding: 22px 24px;
+    border-left: 3px solid var(--cac-deep);
+    border-radius: 0 12px 12px 0;
+    background: var(--cac-white);
+  }
+
+  .about-data__title {
+    font-size: var(--step-0);
+    font-weight: 700;
+    color: var(--cac-deep);
+  }
+
+  .about-data dl {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .about-data dl div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+  }
+
+  .about-data dt {
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--cac-slate);
+  }
+
+  .about-data dd {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--cac-ink);
+  }
+
+  .findings__top {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .findings__nav {
+    display: flex;
+    gap: 8px;
+  }
+
+  .findings__btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--cac-haze);
+    border-radius: 50%;
+    background: var(--cac-white);
+    color: var(--cac-deep);
+    cursor: pointer;
+  }
+
+  .findings__btn:hover {
+    border-color: var(--cac-deep);
+  }
+
+  .findings__btn:focus-visible {
+    outline: 2px solid var(--cac-deep);
+    outline-offset: 2px;
+  }
+
+  /* The strip bleeds to the viewport edge but its first card lines up with the container. */
+  .findings__strip {
+    --gutter: max(24px, calc((100vw - 1280px) / 2 + 24px));
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    padding: 4px var(--gutter) 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    list-style: none;
+    scrollbar-color: var(--cac-haze) transparent;
+  }
+
+  @media (min-width: 768px) {
+    .findings__strip {
+      --gutter: max(48px, calc((100vw - 1280px) / 2 + 48px));
+    }
+  }
+
+  .findings__strip:focus-visible {
+    outline: 2px solid var(--cac-deep);
+    outline-offset: -2px;
+  }
+
+  .finding {
+    flex: none;
+    width: min(560px, 84vw);
+    scroll-snap-align: start;
+  }
+
+  .finding figure {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .finding__img {
+    display: block;
+    padding: 14px;
+    border: 1px solid #d5e8eb;
+    border-radius: 12px;
+    background: var(--cac-white);
+  }
+
+  .finding__img:hover {
+    border-color: var(--cac-haze);
+  }
+
+  .finding__img:focus-visible,
+  .finding__link:focus-visible {
+    outline: 2px solid var(--cac-deep);
+    outline-offset: 3px;
+  }
+
+  /* One frame size for every card so a tall chart doesn't stretch the strip;
+     the full-size chart is a click away. */
+  .finding img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: left top;
+  }
+
+  .finding figcaption {
+    margin-top: 12px;
+  }
+
+  .finding figcaption p {
+    font-size: var(--step-0);
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--cac-ink);
+  }
+
+  .finding__link {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: var(--step--1);
+    font-weight: 600;
+    color: var(--cac-deep);
+    text-decoration: underline;
+    text-decoration-color: var(--cac-brand);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .explore {
+    border-top: 1px solid #d5e8eb;
+    scroll-margin-top: 72px;
+  }
+
+  .explore__intro {
+    max-width: 64ch;
+  }
+
+  .explore__app {
+    margin-top: 40px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .findings__strip {
+      scroll-behavior: auto;
+    }
+  }
+</style>

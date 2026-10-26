@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import urllib.request
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import matplotlib
@@ -69,6 +70,11 @@ def questions() -> dict:
 
 def cat(q: dict, key: str) -> dict:
     return next(c for c in q["categories"] if c["key"] == key)
+
+
+def whole(v: float) -> str:
+    """Round half up, matching the explorer's Math.round (Python's round() goes to even)."""
+    return str(Decimal(str(v)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
 
 
 def pct(c: dict, group: str = "overall") -> float | None:
@@ -135,7 +141,7 @@ def label_bars(ax, values: list, positions: list, offset: float = 1.2, bold_inde
         if v is None:
             ax.text(offset, y, "n<5, suppressed", va="center", ha="left", fontsize=9, color=MUTED, style="italic")
         else:
-            ax.text(v + offset, y, f"{v:.0f}%", va="center", ha="left", fontsize=10,
+            ax.text(v + offset, y, f"{whole(v)}%", va="center", ha="left", fontsize=10,
                     color=INK, fontweight="semibold" if i == bold_index else "regular")
 
 
@@ -264,7 +270,7 @@ def chart_zone_facility(qs: dict) -> None:
             if v["suppressed"]:
                 continue
             ax.barh(i, v["pct"], left=left, height=0.5, color=colors[c["key"]], edgecolor="white", linewidth=2, zorder=2)
-            ax.text(left + 1.5, i, f"{v['pct']:.0f}% {c['label'].lower()}", va="center", ha="left", fontsize=9.5,
+            ax.text(left + 1.5, i, f"{whole(v['pct'])}% {c['label'].lower()}", va="center", ha="left", fontsize=9.5,
                     color=INK, fontweight="medium", zorder=3)
             left += v["pct"]
         hidden = 100 - left
