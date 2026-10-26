@@ -41,3 +41,9 @@ pnpm-lock.yaml.claude/
 .wrangler/
 .dev.vars
 worker-configuration.d.ts
+
+# Survey source data — human-subjects, never commit (aggregate output lives in public/data/survey)
+*.xlsx
+*.xls
+src/data/*Survey*
+scripts/.cache/
