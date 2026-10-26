@@ -48,6 +48,14 @@ const findings = [
   .finding {
     padding-top: 20px;
     border-top: 4px solid var(--cac-brand);
+    transition: transform 150ms ease;
+  }
+
+  /* Lift only: there's no card surface here for a shadow to sit under. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .finding:hover {
+      transform: translateY(-4px);
+    }
   }
 
   .finding__title {

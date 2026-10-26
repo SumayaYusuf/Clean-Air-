@@ -172,6 +172,23 @@ const facts = [
     gap: 18px;
     align-items: start;
     padding: 24px;
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  @media (hover: hover) {
+    .fact:hover {
+      box-shadow:
+        0 2px 4px rgb(11 59 67 / 0.08),
+        0 22px 40px -18px rgb(11 59 67 / 0.34);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .fact:hover {
+      transform: translateY(-4px);
+    }
   }
 
   .fact__icon {
