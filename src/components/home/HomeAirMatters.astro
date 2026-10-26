@@ -1,0 +1,220 @@
+---
+// Problem: what PM2.5 is and why smoke reaches young children. Copy is
+// verbatim from the paper; do not alter numbers or add claims.
+import { Icon } from 'astro-icon/components';
+
+const facts = [
+  {
+    icon: 'hugeicons:home-01',
+    tone: 'var(--tone-brand)',
+    title: 'Smoke gets indoors fast',
+    detail: 'Indoor smoke levels can rise almost as quickly as the air outside.',
+  },
+  {
+    icon: 'hugeicons:lungs',
+    tone: 'var(--tone-amber)',
+    title: 'Children take in more',
+    detail: 'They breathe faster and play harder, so they inhale more smoke for their size.',
+  },
+  {
+    icon: 'hugeicons:view',
+    tone: 'var(--tone-ember)',
+    title: "You can't always see it",
+    detail: 'Hazy — or even clear-looking — air can still be unhealthy.',
+  },
+  {
+    icon: 'hugeicons:dashboard-speed-01',
+    tone: 'var(--tone-blue)',
+    title: "Most facilities can't measure it",
+    detail: 'Only about 30% of facilities have an indoor air monitor.',
+  },
+];
+---
+
+<section class="cac-section cac-section--aqua air" aria-labelledby="air-heading">
+  <div class="cac-container">
+    <h2 class="cac-h2" id="air-heading">Why air quality matters for young children</h2>
+    <p class="cac-intro">What wildfire smoke is, how it reaches children, and why it's easy to miss.</p>
+
+    <div class="air-card pm">
+      <div class="pm__text">
+        <h3 class="pm__title">What is PM2.5?</h3>
+        <p class="pm__body">
+          PM2.5 is fine particle pollution — specks smaller than 2.5 microns, about 30 times
+          thinner than a human hair. It's small enough to reach deep into the lungs and the
+          bloodstream, and it's the main reason wildfire smoke is harmful.
+        </p>
+      </div>
+
+      <!-- Each label sits on its own row above its mark, so they can't collide.
+           The dot's diameter is the bar's thickness / 30. -->
+      <div class="pm__compare">
+        <p class="pm__label">Human hair</p>
+        <div class="pm__hair" aria-hidden="true"></div>
+        <p class="pm__label">PM2.5 — ~30x smaller</p>
+        <div class="pm__speck" aria-hidden="true"><span class="pm__dot"></span></div>
+      </div>
+    </div>
+
+    <ul class="facts" role="list">
+      {
+        facts.map((f) => (
+          <li class="air-card fact" style={`--tone: ${f.tone}`}>
+            <span class="fact__icon" aria-hidden="true">
+              <Icon name={f.icon} aria-hidden="true" />
+            </span>
+            <div>
+              <h3 class="fact__title">{f.title}</h3>
+              <p class="fact__detail">{f.detail}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .air {
+    --tone-brand: var(--cac-brand);
+    --tone-amber: #f2a93b;
+    --tone-ember: #ec6a42;
+    --tone-blue: #6c8ae0;
+  }
+
+  .air-card {
+    background: var(--cac-white);
+    border-radius: 18px;
+    box-shadow:
+      0 1px 2px rgb(11 59 67 / 0.06),
+      0 14px 32px -16px rgb(11 59 67 / 0.22);
+  }
+
+  /* PM2.5 explainer */
+  .pm {
+    display: grid;
+    gap: 32px;
+    margin-top: 40px;
+    padding: clamp(24px, 4vw, 48px);
+  }
+
+  .pm__title,
+  .fact__title {
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--cac-deep);
+  }
+
+  .pm__title {
+    font-size: var(--step-2);
+  }
+
+  .pm__body {
+    margin-top: 14px;
+    max-width: 52ch;
+    font-size: var(--step-0);
+    line-height: 1.6;
+    color: var(--cac-slate);
+  }
+
+  .pm__compare {
+    --hair: 64px;
+    display: grid;
+    align-content: center;
+  }
+
+  .pm__label {
+    font-size: var(--step-0);
+    font-weight: 600;
+    color: var(--cac-deep);
+  }
+
+  .pm__hair {
+    margin-top: 10px;
+    height: var(--hair);
+    border-radius: 999px;
+    background: var(--cac-haze);
+  }
+
+  .pm__hair + .pm__label {
+    margin-top: 28px;
+  }
+
+  /* A ring marks where the speck is; the speck itself is true to the bar. */
+  .pm__speck {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-top: 10px;
+    border: 1.5px dashed var(--cac-slate);
+    border-radius: 50%;
+  }
+
+  .pm__dot {
+    width: calc(var(--hair) / 30);
+    height: calc(var(--hair) / 30);
+    border-radius: 50%;
+    background: var(--cac-ink);
+  }
+
+  /* Fact cards */
+  .facts {
+    display: grid;
+    gap: 20px;
+    margin-top: 24px;
+    list-style: none;
+  }
+
+  .fact {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 24px;
+  }
+
+  .fact__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tone) 18%, white);
+    color: color-mix(in srgb, var(--tone) 72%, var(--cac-ink));
+    font-size: 26px;
+  }
+
+  .fact__title {
+    font-size: var(--step-1);
+  }
+
+  .fact__detail {
+    margin-top: 6px;
+    font-size: var(--step-0);
+    line-height: 1.55;
+    color: var(--cac-slate);
+  }
+
+  @media screen and (min-width: 720px) {
+    .facts {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .fact {
+      padding: 28px;
+    }
+  }
+
+  @media screen and (min-width: 900px) {
+    .pm {
+      grid-template-columns: 7fr 5fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .pm__compare {
+      --hair: 90px;
+    }
+  }
+</style>
