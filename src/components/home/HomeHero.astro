@@ -1,67 +1,23 @@
 ---
-// Homepage hero: quiet type on the left, one soft "clean-air" shape with thin
-// air currents on the right. No photo, no illustration.
-//
-// Performance: the blob is a small SVG with the blur baked in (an SVG filter on
-// a shape that never changes), and only its wrapper moves, via CSS transform.
-// The browser rasterises it once and the compositor moves it, so the drift
-// costs no per-frame painting or JavaScript.
+// Homepage hero: quiet type on the left, the kids scene (brand/hero-kids.svg)
+// anchored to the lower right. The SVG brings its own blob, wind lines,
+// animation and reduced-motion freeze, so it is inlined, not an <img>.
+import kidsSource from '../../../brand/hero-kids.svg?raw';
 
-// One organic, lobed outline in a 400x400 box: irregular on purpose, so the
-// blurred result reads as a drift of air rather than a glowing circle.
-const blobShape =
-  'M262 34c52 10 104 48 118 102 12 46-14 82-8 124 6 44-18 92-66 108-46 15-88-14-134-6-50 9-98-4-122-48-24-44-6-96 20-134 24-36 26-82 66-108 38-25 82-46 126-38Z';
-
-// Blur target ~28px on screen at the largest size (480px, set in CSS); the
-// filter works in viewBox units, so scale it.
-const blobSize = 480;
-const blobBlur = +((28 * 400) / blobSize).toFixed(1);
-
-// One wave period is 300 units; the track is 1200 wide and slides by half
-// (two periods), so the loop is seamless.
-const wave = (y: number, amp: number) =>
-  `M0 ${y}` + [0, 300, 600, 900].map((x) => ` C${x + 75} ${y - amp} ${x + 225} ${y + amp} ${x + 300} ${y}`).join('');
+// Inlined, the SVG's <style> applies to the whole page, and its names are
+// generic (drift, wind, ball, soft, ground...). Prefix every id, class and
+// keyframe it defines so nothing leaks out of it or into it.
+const svgNames = [
+  'bgrad', 'ground', 'soft',
+  'bobA', 'bobB', 'drift', 'wind',
+  'k0', 'k1', 'k2', 'k3', 'k4', 'blob1', 'blob2', 'ball', 'arm',
+];
+const kidsSvg = kidsSource
+  .replace(new RegExp(`\\b(${svgNames.join('|')})\\b`, 'g'), 'hk-$1')
+  .replace('<svg ', '<svg focusable="false" ');
 ---
 
 <section class="hero" aria-labelledby="hero-heading" data-hero>
-  <div class="hero__field" aria-hidden="true">
-    <div class="blob">
-      <div class="blob__drift">
-        <svg viewBox="0 0 400 400" overflow="visible" focusable="false">
-          <defs>
-            <linearGradient id="hero-blob-g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#1FA2B5" />
-              <stop offset="1" stop-color="#2CC5D6" />
-            </linearGradient>
-            <filter id="hero-blob-f" x="-40%" y="-40%" width="180%" height="180%">
-              <feGaussianBlur stdDeviation={blobBlur} />
-            </filter>
-          </defs>
-          <path d={blobShape} fill="url(#hero-blob-g)" filter="url(#hero-blob-f)" />
-        </svg>
-      </div>
-    </div>
-
-    <!-- Moving air: three thin currents drifting sideways, faded at both ends. -->
-    <div class="flow">
-      <div class="flow__sway">
-      </div>
-    </div>
-
-    <!-- Moving air: three thin currents drifting sideways, faded at both ends. -->
-    <div class="flow">
-      <div class="flow__sway">
-      <svg class="flow__track" viewBox="0 0 1200 200" preserveAspectRatio="none" focusable="false">
-        <g fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="2" vector-effect="non-scaling-stroke">
-          <path d={wave(60, 22)} vector-effect="non-scaling-stroke" />
-          <path d={wave(105, 30)} vector-effect="non-scaling-stroke" />
-          <path d={wave(150, 18)} vector-effect="non-scaling-stroke" />
-        </g>
-      </svg>
-      </div>
-    </div>
-  </div>
-
   <div class="hero__inner">
     <div class="hero__text">
       <p class="hero__eyebrow">Smoke-ready childcare</p>
@@ -77,10 +33,12 @@ const wave = (y: number, amp: number) =>
       </div>
     </div>
   </div>
+
+  <div class="hero__kids" set:html={kidsSvg} />
 </section>
 
 <script>
-  // Only job: stop the drift while the hero is off screen.
+  // Only job: stop the scene's animation while the hero is off screen.
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -106,7 +64,7 @@ const wave = (y: number, amp: number) =>
     display: flex;
     align-items: center;
     max-width: 1280px;
-    min-height: clamp(440px, 56vh, 540px);
+    min-height: 500px;
     margin: 0 auto;
     padding: 96px 24px 64px;
   }
@@ -223,98 +181,38 @@ const wave = (y: number, amp: number) =>
     border-radius: 4px;
   }
 
-  /* ---------------------------------------------------------- shape field */
-  /* Right side only: starts at 58% so the blurred edge stays clear of the
-     headline, and the blob bleeds off the right edge (clipped by the hero). */
-  .hero__field {
+  /* ------------------------------------------------------------ kids scene */
+  /* Right 45%, sitting on the hero's bottom edge. Capped at the SVG's own
+     760px so on wide screens it stays shorter (460px) than the hero. */
+  .hero__kids {
     position: absolute;
-    top: 0;
     right: 0;
     bottom: 0;
-    left: 58%;
     z-index: 1;
+    width: min(45%, 760px);
     pointer-events: none;
+    /* The SVG's blob runs past its top edge and its wind lines (from 18% in)
+       and ground (from 8%) start abruptly on the left, so those edges would
+       cut hard into the teal. Mask = top fade ∩ (wide left fade ∪ the
+       bottom strip with the kids, which keeps a narrow left fade only).
+       The kids sit below 70% and right of 13%. */
+    --fade-top: linear-gradient(to bottom, transparent, #000 30%);
+    --fade-left: linear-gradient(to right, transparent 10%, #000 30%);
+    --kids-strip: linear-gradient(to bottom, transparent 68%, #000 72%);
+    --fade-ground: linear-gradient(to right, transparent 6%, #000 12%);
+    -webkit-mask-image: var(--fade-top), var(--fade-left), var(--kids-strip), var(--fade-ground);
+    -webkit-mask-composite: source-in, source-over, source-in;
+    mask-image: var(--fade-top), var(--fade-left), var(--kids-strip), var(--fade-ground);
+    mask-composite: intersect, add, intersect;
   }
 
-  /* Scales with the viewport so it never walls off the right side, centred
-     on the hero's height so its blurred edge fades before the bottom edge. */
-  .blob {
-    --size: clamp(340px, 34vw, 480px);
-    position: absolute;
-    top: 50%;
-    right: calc(var(--size) * -0.28);
-    width: var(--size);
-    aspect-ratio: 1;
-    margin-top: calc(var(--size) / -2);
-    animation: blob-in 600ms ease-out both;
-  }
-
-  .blob__drift,
-  .blob svg {
+  .hero__kids :global(svg) {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
   }
 
-  /* A slow breath: a few px of travel, a little scale, a touch of turn so the
-     irregular edge shifts shape. */
-  .blob__drift {
-    will-change: transform;
-    animation: drift 20s ease-in-out infinite alternate;
-  }
-
-  @keyframes drift {
-    from { transform: translate3d(0, 0, 0) scale(0.97) rotate(0deg); }
-    to { transform: translate3d(-16px, 10px, 0) scale(1.03) rotate(6deg); }
-  }
-
-  @keyframes blob-in {
-    from { opacity: 0; transform: scale(0.94); }
-    to { opacity: 1; transform: scale(1); }
-  }
-
-  /* Air currents across the middle of the field; the track is twice as wide
-     as the window onto it and slides by half, so the loop is seamless. The
-     sway runs on its own, shorter cycle so the two never line up. */
-  .flow {
-    position: absolute;
-    top: 44%;
-    left: 0;
-    right: 0;
-    height: 160px;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
-  }
-
-  .flow__sway {
-    height: 100%;
-    will-change: transform;
-    animation: sway 9s ease-in-out infinite alternate;
-  }
-
-  .flow__track {
-    display: block;
-    width: 200%;
-    height: 100%;
-    will-change: transform;
-    animation: flow 20s linear infinite;
-  }
-
-  @keyframes flow {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-50%, 0, 0); }
-  }
-
-  @keyframes sway {
-    from { transform: translate3d(0, -5px, 0); }
-    to { transform: translate3d(0, 5px, 0); }
-  }
-
-  .hero.is-paused .blob,
-  .hero.is-paused .blob__drift,
-  .hero.is-paused .flow__sway,
-  .hero.is-paused .flow__track {
+  .hero.is-paused .hero__kids :global(*) {
     animation-play-state: paused;
   }
 
@@ -326,29 +224,14 @@ const wave = (y: number, amp: number) =>
     }
   }
 
-  /* Stacked: text first; the shapes shrink and sit low and behind at reduced
-     strength so they never undercut the text. */
-  @media screen and (max-width: 899px) {
+  /* Stacked: text first, then the scene below it at full strength. Side by
+     side needs ~1000px: below that the scene's box reaches the subtext. */
+  @media screen and (max-width: 999px) {
     .hero__inner {
-      min-height: 420px;
+      min-height: 0;
       align-items: flex-start;
       padding-top: 96px;
-      padding-bottom: 44px;
-    }
-
-    .hero__field {
-      top: auto;
-      left: 0;
-      height: 62%;
-      opacity: 0.35;
-    }
-
-    .blob {
-      --size: 320px;
-      top: auto;
-      bottom: -110px;
-      right: -110px;
-      margin-top: 0;
+      padding-bottom: 8px;
     }
 
     .hero__title {
@@ -363,23 +246,15 @@ const wave = (y: number, amp: number) =>
       margin-top: 26px;
     }
 
-    .flow {
-      top: auto;
-      bottom: 12%;
-      height: 110px;
+    .hero__kids {
+      position: relative;
+      width: min(100%, 560px);
+      margin-left: auto;
     }
   }
 
-  /* Reduced motion: one still, composed frame. No intro, no drift, no flow. */
+  /* The scene freezes itself under reduced motion; this covers the button. */
   @media (prefers-reduced-motion: reduce) {
-    .blob,
-    .blob__drift,
-    .flow__sway,
-    .flow__track {
-      animation: none;
-      will-change: auto;
-    }
-
     .hero__primary {
       transition: none;
     }
