@@ -1,0 +1,163 @@
+---
+// How-to: the EPA AQI scale. Levels and colours are EPA's; copy is verbatim.
+// Range text is ink on the three light levels and white on the three dark
+// ones, set at 20px bold (WCAG large text): ink is 5.4–7.5:1 on the light
+// ones, white is 3.6–7.6:1 on the dark ones.
+const levels = [
+  { range: '0–50', category: 'Good', color: '#7DC46A', ink: 'dark' },
+  { range: '51–100', category: 'Moderate', color: '#F6C43C', ink: 'dark' },
+  { range: '101–150', category: 'Unhealthy for Sensitive Groups', color: '#F0993C', ink: 'dark' },
+  { range: '151–200', category: 'Unhealthy', color: '#E8553C', ink: 'light' },
+  { range: '201–300', category: 'Very Unhealthy', color: '#A05EB5', ink: 'light' },
+  { range: '301+', category: 'Hazardous', color: '#8B3A3A', ink: 'light' },
+];
+---
+
+<section class="cac-section read" aria-labelledby="read-heading">
+  <div class="cac-container">
+    <h2 class="cac-h2" id="read-heading">How to read the air</h2>
+    <p class="cac-intro">
+      Air quality is reported as an AQI number from 0 to 500. Here's what the levels mean.
+    </p>
+
+    <!-- TODO: optional future enhancement — show live Seattle AQI here via AirNow API (needs API key + caching). Static scale for now. -->
+    <ol class="aqi" role="list" aria-label="AQI levels">
+      {
+        levels.map((l) => (
+          <li class="aqi__level">
+            <span class={`aqi__seg aqi__seg--${l.ink}`} style={`--level: ${l.color}`}>
+              {l.range}
+            </span>
+            <span class="aqi__cat">{l.category}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="read__note">
+      Orange (101+) and above is unsafe for young children and other sensitive groups.
+    </p>
+
+    <a class="read__button" href="https://www.airnow.gov" target="_blank" rel="noopener">
+      Check your local air quality at AirNow →<span class="sr-only"> (opens in a new tab)</span>
+    </a>
+
+    <p class="read__fineprint">
+      This site shares general information, not medical advice. For current air quality and
+      health guidance, follow AirNow and the Washington State Department of Health.
+    </p>
+  </div>
+</section>
+
+<style>
+  .read {
+    background: var(--cac-white);
+  }
+
+  /* Mobile first: one row per level, swatch carrying the range. */
+  .aqi {
+    display: grid;
+    gap: 6px;
+    margin-top: 40px;
+    list-style: none;
+  }
+
+  .aqi__level {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .aqi__seg {
+    display: grid;
+    place-items: center;
+    min-height: 48px;
+    border-radius: 10px;
+    background: var(--level);
+    font-size: 1.25rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .aqi__seg--dark {
+    color: var(--cac-ink);
+  }
+
+  .aqi__seg--light {
+    color: var(--cac-white);
+  }
+
+  .aqi__cat {
+    font-size: var(--step-0);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--cac-ink);
+  }
+
+  .read__note {
+    margin-top: 28px;
+    max-width: 60ch;
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--cac-deep);
+  }
+
+  .read__button {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: var(--cac-deep);
+    color: var(--cac-white);
+    font-size: var(--step-0);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .read__button:hover {
+    background: var(--cac-ink);
+  }
+
+  .read__fineprint {
+    margin-top: 48px;
+    padding-top: 20px;
+    max-width: 72ch;
+    border-top: 1px solid var(--cac-haze);
+    font-size: var(--step--1);
+    line-height: 1.55;
+    color: var(--cac-slate);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* Wide enough for six equal segments with their categories underneath. */
+  @media screen and (min-width: 900px) {
+    .aqi {
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
+    .aqi__level {
+      grid-template-columns: none;
+      align-content: start;
+      gap: 12px;
+    }
+
+    .aqi__seg {
+      min-height: 60px;
+    }
+
+    .aqi__cat {
+      padding-inline: 4px;
+    }
+  }
+</style>
