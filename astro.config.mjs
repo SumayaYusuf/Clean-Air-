@@ -19,7 +19,7 @@ export default defineConfig({
   // built from it, so it must be the real domain in production.
   // PLACEHOLDER: change this once the domain is confirmed.
   site: 'https://clearairchildcare.org',
-  output: 'server',
+  output: 'static',
   env: {
     schema: {
       // CMS base URL. Not read by any page since the template pages were removed;
