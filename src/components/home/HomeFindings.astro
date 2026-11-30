@@ -1,83 +1,151 @@
 ---
-// Proof: three findings from the paper. Wording is verbatim; do not alter.
-const findings = [
-  {
-    title: "Over 1 in 5 providers still rely on word of mouth for smoke alerts",
-    detail: "Most prefer tech-based alerts, but interpersonal networks remain common.",
-  },
-  {
-    title: "Real-time indoor air quality data is providers' most urgent need",
-    detail: "Few facilities have their own monitors — only about 30% have an indoor monitor.",
-  },
-  {
-    title: "Providers in historically redlined areas rely more on informal networks",
-    detail: "Those in former HOLC C/D zones also more often seek funding for facility upgrades.",
-  },
+// OUR STUDY — "What our research found". Split layout; three stats in a row
+// separated by vertical hairlines. "1 in 5" and "~30%" count up once as they
+// come into view and always end on the value written here (also what screen
+// readers and no-JS / reduced-motion visitors get).
+const stats = [
+  { before: '1 in ', to: 5, from: 1, after: '', text: 'providers still rely on word of mouth for smoke alerts' },
+  { before: '~', to: 30, from: 0, after: '%', text: 'of facilities have an indoor air monitor' },
+  { label: 'HOLC C/D', text: 'redlined-area providers rely more on informal networks' },
 ];
 ---
 
-<section class="cac-section cac-section--aqua" aria-labelledby="findings-heading">
-  <div class="cac-container">
-    <h2 class="cac-h2" id="findings-heading">What our research found</h2>
+<section class="cac-section cac-section--alt" aria-labelledby="findings-heading">
+  <div class="cac-container split">
+    <header class="split__head" data-reveal>
+      <span class="eyebrow">Our study</span>
+      <h2 class="cac-h2" id="findings-heading">What our research found</h2>
+      <p class="lede">Survey of 134 licensed Seattle childcare providers (IJDRR, 2026)</p>
+      <a class="textlink findings__link" href="/research#explore">Read the full research →</a>
+    </header>
 
-    <ul class="findings" role="list">
+    <ul class="split__body stats" role="list">
       {
-        findings.map((f) => (
-          <li class="finding">
-            <h3 class="finding__title">{f.title}</h3>
-            <p class="finding__detail">{f.detail}</p>
+        stats.map((s) => (
+          <li class="stat" data-reveal>
+            <p class="stat__num">
+              {s.label ? (
+                s.label
+              ) : (
+                <>
+                  <span class="sr-only">{`${s.before}${s.to}${s.after}`}</span>
+                  {/* One line: whitespace here would render as "~ 30 %". */}
+                  <span aria-hidden="true">{s.before}<span data-count-to={s.to} data-count-from={s.from}>{s.to}</span>{s.after}</span>
+                </>
+              )}
+            </p>
+            <p class="stat__text">{s.text}</p>
           </li>
         ))
       }
     </ul>
-
-    <!-- TODO: point at the Research page once it exists -->
-    <a class="cac-textlink" href="#research">Read the full research →</a>
   </div>
 </section>
 
+<script>
+  // Count up once, ending exactly on data-count-to. The final value is in the
+  // HTML, so without JS (or with reduced motion) it simply shows.
+  const els = document.querySelectorAll<HTMLElement>('[data-count-to]');
+  const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+  if (motionOK && 'IntersectionObserver' in window && els.length) {
+    const run = (el: HTMLElement) => {
+      const to = Number(el.dataset.countTo);
+      const from = Number(el.dataset.countFrom ?? 0);
+      const dur = 1000;
+      const t0 = performance.now();
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(p < 1 ? Math.round(from + (to - from) * eased) : to);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          run(e.target as HTMLElement);
+        }),
+      { threshold: 0.6 },
+    );
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      // Already on screen at load: leave the final value as is.
+      if (r.top < window.innerHeight && r.bottom > 0) return;
+      el.textContent = el.dataset.countFrom ?? '0';
+      io.observe(el);
+    });
+  }
+</script>
+
 <style>
-  .findings {
+  .findings__link {
+    margin-top: 12px;
+  }
+
+  .stats {
     display: grid;
-    gap: 36px;
-    margin-top: 40px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     list-style: none;
+    border-top: 1px solid var(--cac-line);
+    border-bottom: 1px solid var(--cac-line);
   }
 
-  /* A brand-teal rule reads like a reading on a panel; no card, no shadow. */
-  .finding {
-    padding-top: 20px;
-    border-top: 4px solid var(--cac-brand);
-    transition: transform 150ms ease;
+  .stat {
+    padding: 24px 28px 28px;
+    border-left: 1px solid var(--cac-line);
   }
 
-  /* Lift only: there's no card surface here for a shadow to sit under. */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .finding:hover {
-      transform: translateY(-4px);
-    }
+  .stat:first-child {
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .finding__title {
-    max-width: 24ch;
-    font-size: var(--step-2);
+  .stat:last-child {
+    padding-right: 0;
+  }
+
+  /* Two-line slot, bottom-aligned, so "HOLC C/D" can wrap while all three
+     descriptions start on the same line. */
+  .stat__num {
+    display: flex;
+    align-items: flex-end;
+    min-height: 1.9em;
+    font-size: clamp(48px, 5vw, 72px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--cac-orange);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat__text {
+    margin-top: 14px;
+    font-size: var(--fs-body);
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.4;
     color: var(--cac-deep);
   }
 
-  .finding__detail {
-    margin-top: 12px;
-    max-width: 40ch;
-    font-size: var(--step-0);
-    line-height: 1.55;
-    color: var(--cac-slate);
-  }
+  @media screen and (max-width: 699px) {
+    .stats {
+      grid-template-columns: minmax(0, 1fr);
+      border-bottom: 0;
+    }
 
-  @media screen and (min-width: 900px) {
-    .findings {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 40px;
+    .stat,
+    .stat:first-child,
+    .stat:last-child {
+      padding: 20px 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--cac-line);
+    }
+
+    .stat__num {
+      min-height: 0;
     }
   }
 </style>

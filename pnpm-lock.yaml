@@ -81,9 +81,15 @@ importers:
       '@types/ws':
         specifier: ^8.18.1
         version: 8.18.1
+      fontkitten:
+        specifier: 1.0.3
+        version: 1.0.3
       lefthook:
         specifier: ^1.13.6
         version: 1.13.6
+      sharp:
+        specifier: 0.34.5
+        version: 0.34.5
       wrangler:
         specifier: ^4.131.0
         version: 4.135.0(@cloudflare/workers-types@4.20260702.1)(@types/node@22.20.4)

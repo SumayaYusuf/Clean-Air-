@@ -1,0 +1,1037 @@
+---
+// EXPLORE THE DATA (/research#explore). Interactive charts of the published
+// survey (Dittrich et al. 2026, IJDRR). Every value is read from
+// src/data/research.json; see lib.ts for what "formatting only" means.
+//
+// Charts are hand-written SVG; the <script> at the end is the only JS:
+// count-up, bar grow-in, the channel toggle, tabs, the legend filter and the
+// sub-nav scrollspy. Without JS everything renders, all tab panels show, and
+// numbers sit at their final values.
+import BarList from './BarList.astro';
+import ChartFrame from './ChartFrame.astro';
+import DataTable from './DataTable.astro';
+import { CORRIGENDUM, DOI, cite, data, fmtRate, isUnlabeled, listValues, sortDesc, stars, starsText, sum, withUnlabeledLast } from './lib';
+import type { Bar } from './lib';
+import './explore.css';
+
+const { study, harm, monitors, figure3: f3, responseRateByZone: rr, facilitiesByZone: fz, zoneDifferences: zd } = data;
+const N = `n = ${study.responses} responses`;
+const affected = data.profile.affectedOnSmokyDays.find((d) => d.label === 'Yes')!.pct;
+const infoShare = sum(f3.e_governmentActions.data.filter((d) => d.group === 'information'));
+
+const nav = [
+  { id: 'xd-glance', label: 'At a glance' },
+  { id: 'xd-channels', label: 'Alerts' },
+  { id: 'xd-actions', label: 'Actions' },
+  { id: 'xd-indoor', label: 'Indoors' },
+  { id: 'xd-government', label: 'Government' },
+  { id: 'xd-building', label: 'Buildings' },
+  { id: 'xd-zones', label: 'Neighborhoods' },
+  { id: 'xd-about', label: 'About the data' },
+];
+
+// ── 1. At a glance ─────────────────────────────────────────────────────────
+type Stat = { parts: { to: number; suffix: string }[]; text: string };
+const glance: Stat[] = [
+  { parts: [{ to: study.responses, suffix: '' }], text: `survey responses from ${study.surveyed} licensed Seattle childcare facilities` },
+  { parts: [{ to: affected, suffix: '%' }], text: 'of providers say smoky days affect their program' },
+  {
+    parts: [
+      { to: harm.tenPctOrMoreAffectedOutdoors, suffix: '%' },
+      { to: harm.tenPctOrMoreAffectedIndoors, suffix: '%' },
+    ],
+    text: 'report 10% or more of children affected outdoors vs indoors',
+  },
+  { parts: [{ to: monitors.haveIndoorMonitor, suffix: '%' }], text: 'have an indoor air quality monitor' },
+  { parts: [{ to: monitors.findIndoorInfoUseful, suffix: '%' }], text: 'of those with an indoor monitor find its information useful' },
+  { parts: [{ to: infoShare, suffix: '%' }], text: 'of answers asked government for information: alerts, monitors or guidance' },
+];
+
+// ── 2. Channels: now (3a) vs preferred (3b) ────────────────────────────────
+const A = f3.a_howTheyFindOut.data;
+const B = f3.b_bestWaysToBeInformed.data;
+const groupName: Record<string, string> = {
+  media: 'Media & devices',
+  interpersonal: 'People (interpersonal)',
+  none: 'Does not always find out',
+};
+const channelLabels = [...new Set([...A.map((d) => d.label), ...B.map((d) => d.label)])];
+const channelRows = channelLabels.map((label) => {
+  const a = A.find((d) => d.label === label);
+  const b = B.find((d) => d.label === label);
+  return { label, now: a?.pct ?? null, pref: b?.pct ?? null, group: (a ?? b)!.group };
+});
+// Sorted by the size of the gap; rows asked in only one question go last.
+const complete = channelRows
+  .filter((r) => r.now !== null && r.pref !== null)
+  .sort((x, y) => Math.abs(y.now! - y.pref!) - Math.abs(x.now! - x.pref!));
+const partial = channelRows.filter((r) => r.now === null || r.pref === null);
+const channels = [...complete, ...partial];
+const DB_MAX = 40; // axis runs 0–40%; the largest value is 33%
+const dx = (p: number) => `${(p / DB_MAX) * 100}%`;
+const ticks = [0, 10, 20, 30, 40];
+const fmtOrNA = (v: number | null) => (v === null ? 'not asked' : `${v}%`);
+const groupTotals = ['media', 'interpersonal'].map((g) => ({
+  g,
+  name: groupName[g],
+  now: sum(A.filter((d) => d.group === g)),
+  pref: sum(B.filter((d) => d.group === g)),
+}));
+const channelSummary =
+  'Dot chart comparing how providers find out about smoke now (Fig. 3a) with the two best ways to be informed (Fig. 3b), share of answers. ' +
+  channels.map((r) => `${r.label}: now ${fmtOrNA(r.now)}, preferred ${fmtOrNA(r.pref)}`).join('; ') +
+  '.';
+
+// ── 3. Actions: tabs ───────────────────────────────────────────────────────
+const recommended = new Set(['Close windows', 'Portable air cleaners']);
+const indoorItems: Bar[] = sortDesc([
+  ...f3.indoorActions.data.map((d) => ({ ...d })),
+  ...f3.indoorActions.building.map((d) => ({ ...d, kind: 'building', tag: 'Building feature' })),
+]).map((d: Bar) => (recommended.has(d.label) ? { ...d, kind: 'em', tag: 'Recommended' } : d));
+const outdoorItems: Bar[] = sortDesc(f3.d_whatTheyDoOutdoors.data).map((d) =>
+  d.label === 'Nothing' ? { ...d, kind: 'neutral' } : d,
+);
+const worksItems = withUnlabeledLast(f3.c_bestWaysToProtect.data);
+const ACT_MAX = Math.max(...[...indoorItems, ...outdoorItems, ...worksItems].map((d) => d.pct));
+const indoorQuestion = zd.significant.find((s) => /indoors on smoky days/i.test(s.question))!.question;
+const actionTabs = [
+  {
+    id: 'outdoors',
+    tab: 'Outdoors: what they do',
+    question: f3.d_whatTheyDoOutdoors.question,
+    qnote: '',
+    source: 'Fig. 3d',
+    items: outdoorItems,
+  },
+  {
+    id: 'indoors',
+    tab: 'Indoors: what they do',
+    question: indoorQuestion,
+    qnote: 'Wording as listed in Table 2. Section 5.5 reports these current indoor actions; they are not a figure in the paper.',
+    source: 'Section 5.5',
+    items: indoorItems,
+  },
+  {
+    id: 'works',
+    tab: 'What they think works best',
+    question: f3.c_bestWaysToProtect.question,
+    qnote: 'Providers could choose two.',
+    source: 'Fig. 3c',
+    items: worksItems,
+  },
+];
+
+// ── 4. Indoor blind spot ───────────────────────────────────────────────────
+const harmQuestion = zd.significant.find((s) => /negatively affected outdoors/i.test(s.question))!.question;
+const indoorUsefulQ = zd.significant.find((s) => /indoor air quality information/i.test(s.question))!.question;
+const outdoorUsefulQ = zd.significant.find((s) => /outdoor air quality information/i.test(s.question))!.question;
+const haveMonitorQ = zd.notSignificant.find((s) => /monitor/i.test(s))!;
+const funnels = [
+  { key: 'Indoor', have: monitors.haveIndoorMonitor, useful: monitors.findIndoorInfoUseful },
+  { key: 'Outdoor', have: monitors.haveOutdoorMonitor, useful: monitors.findOutdoorInfoUseful },
+];
+// The corrected "No" share stated in the file's _flag (Table 1 prints 88%).
+const outdoorNo = 78;
+
+// ── 5. Government ──────────────────────────────────────────────────────────
+const govGroups = [
+  { g: 'information', name: 'Information', kind: 'info' },
+  { g: 'building', name: 'Building', kind: 'build' },
+  { g: 'community', name: 'Community', kind: 'community' },
+].map((x) => ({ ...x, total: sum(f3.e_governmentActions.data.filter((d) => d.group === x.g)) }));
+const govKind = Object.fromEntries(govGroups.map((x) => [x.g, x]));
+const govItems: Bar[] = sortDesc(f3.e_governmentActions.data).map((d) => ({
+  ...d,
+  kind: govKind[d.group].kind,
+  tag: govKind[d.group].name,
+}));
+const GOV_MAX = Math.max(...govItems.map((d) => d.pct));
+
+// ── 6. Building changes ────────────────────────────────────────────────────
+const buildItems = withUnlabeledLast(f3.f_buildingChanges.data).map((d) =>
+  d.label === 'Nothing' ? { ...d, kind: 'neutral' } : d,
+);
+const BUILD_MAX = Math.max(...buildItems.map((d) => d.pct));
+
+// ── 7. Zones ───────────────────────────────────────────────────────────────
+const zones = ['B', 'C', 'D'] as const;
+const RR_MAX = 0.5;
+const rw = (v: number) => `${(v / RR_MAX) * 82}%`;
+const rrSummary =
+  'Grouped bars: survey response rate by former HOLC zone. ' +
+  zones
+    .map((z) => `Zone ${z}: childcare centers ${fmtRate(rr.childcareCenters[z])}, family childcare homes ${fmtRate(rr.familyChildcareHomes[z])}`)
+    .join('; ') +
+  '. Zone A excluded from analysis (too few facilities).';
+---
+
+<section class="xd" id="explore" aria-labelledby="explore-heading">
+  <!-- Fill patterns, shared by every chart below. Not display:none, which
+       stops some browsers painting patterns referenced from elsewhere. -->
+  <svg class="xd-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="xd-pat-mid-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#1a8c8a"></rect>
+        <rect width="3" height="8" fill="#ffffff" fill-opacity="0.5"></rect>
+      </pattern>
+      <pattern id="xd-pat-amber-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="8" height="8" fill="#f2a93b"></rect>
+        <rect width="3" height="8" fill="#0e4f5a" fill-opacity="0.38"></rect>
+      </pattern>
+      <pattern id="xd-pat-neutral-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <rect width="7" height="7" fill="#e4ebec"></rect>
+        <rect width="2.5" height="7" fill="#3d5c62" fill-opacity="0.45"></rect>
+      </pattern>
+      <pattern id="xd-pat-mid-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+        <rect width="7" height="7" fill="#1a8c8a"></rect>
+        <circle cx="3.5" cy="3.5" r="1.6" fill="#ffffff" fill-opacity="0.8"></circle>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="cac-section cac-section--alt xd-intro">
+    <div class="cac-container split">
+      <header class="split__head xd-intro__head">
+        <span class="eyebrow">Survey results</span>
+        <h2 class="cac-h2" id="explore-heading">Explore the data</h2>
+      </header>
+      <div class="split__body">
+        <p class="cac-body">
+          Every number here comes from our published paper. Switch views, focus a row for exact values, or open the
+          data table under any chart. Unless noted, percentages are shares of answers from {study.responses} survey
+          responses.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <nav class="xd-nav" aria-label="Explore the data sections">
+    <div class="cac-container">
+      <ul class="xd-nav__list" role="list" data-xd-navlist>
+        {
+          nav.map((n) => (
+            <li>
+              <a class="xd-nav__link" href={`#${n.id}`} data-xd-spy={n.id}>
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 1. AT A GLANCE ------------------------------------------------------ -->
+  <section class="cac-section cac-section--deep on-dark xd-sec xd-glance" id="xd-glance" aria-labelledby="xd-glance-h">
+    <div class="cac-container">
+      <h3 class="sr-only" id="xd-glance-h">At a glance</h3>
+      <ul class="xd-glance__list" role="list">
+        {
+          glance.map((s) => (
+            <li class="xd-glance__item">
+              <p class="xd-glance__num">
+                <span class="sr-only">{s.parts.map((p) => `${p.to}${p.suffix}`).join(' vs ')}</span>
+                <span aria-hidden="true">
+                  {s.parts.map((p, i) => (
+                    <>
+                      {i > 0 && <span class="xd-glance__vs">vs</span>}
+                      {/* One line: whitespace here would render as "74 %". */}
+                      <span class="xd-glance__part"><span data-count-to={p.to}>{p.to}</span>{p.suffix && <span class="xd-glance__pct">{p.suffix}</span>}</span>
+                    </>
+                  ))}
+                </span>
+              </p>
+              <p class="xd-glance__text">{s.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="cac-fine xd-glance__src">
+        Sources: Table 1, Sections 5.2 and 5.4, Fig. 3e.
+        <a href={DOI} target="_blank" rel="noopener noreferrer">{cite('IJDRR')}<span class="sr-only"> (opens in new tab)</span></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. HOW PROVIDERS FIND OUT vs HOW THEY WANT TO ---------------------- -->
+  <ChartFrame
+    id="xd-channels"
+    eyebrow="Smoke alerts"
+    takeaway="Providers want phone alerts and their own monitors, but TV and radio still do most of the work."
+    n={`${N}. Shares of answers; the 3b question allowed two choices.`}
+    source={cite('Fig. 3a and 3b')}
+  >
+    <Fragment slot="question">
+      <div>
+        <dt>Now (3a)</dt>
+        <dd>“{f3.a_howTheyFindOut.question}”</dd>
+      </div>
+      <div>
+        <dt>Preferred (3b)</dt>
+        <dd>“{f3.b_bestWaysToBeInformed.question}”</dd>
+      </div>
+    </Fragment>
+
+    <div class="xd-db" data-xd-dumbbell>
+      <div class="xd-controls" role="group" aria-label="Show channels" data-xd-dbfilter hidden>
+        <button type="button" class="cac-chip" aria-pressed="true" data-filter="all">All channels</button>
+        <button type="button" class="cac-chip" aria-pressed="false" data-filter="media">Media &amp; devices</button>
+        <button type="button" class="cac-chip" aria-pressed="false" data-filter="interpersonal">People (interpersonal)</button>
+      </div>
+
+      <p class="xd-status" aria-live="polite" data-xd-dbstatus>
+        {groupTotals.map((t) => `${t.name}: ${t.now}% of answers now vs ${t.pref}% preferred.`).join(' ')}
+      </p>
+      {
+        groupTotals.map((t) => (
+          <template data-xd-total={t.g}>
+            {`${t.name}, all channels combined: ${t.now}% of answers now vs ${t.pref}% preferred (sum of the shares below).`}
+          </template>
+        ))
+      }
+
+      <ul class="xd-legend" role="list" aria-label="Key">
+        <li>
+          <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="7" class="xd-mk-now"></circle></svg>
+          How they find out now (3a)
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -8 L8 0 L0 8 L-8 0Z" class="xd-mk-pref"></path></svg>
+          Best way to be informed (3b)
+        </li>
+        <li>
+          <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="6.5" class="xd-mk-na"></circle></svg>
+          Not asked in that question
+        </li>
+      </ul>
+
+      <div role="group" aria-label={channelSummary}>
+        <div class="xd-db__axis" aria-hidden="true">
+          <span></span>
+          <svg width="100%" height="22">
+            {
+              ticks.map((t) => (
+                <text x={dx(t)} y="16" text-anchor={t === 0 ? 'start' : t === DB_MAX ? 'end' : 'middle'}>
+                  {t}%
+                </text>
+              ))
+            }
+          </svg>
+        </div>
+        <ul class="xd-db__rows" role="list">
+          {
+            channels.map((r, i) => {
+              const missingNow = r.now === null;
+              const missingPref = r.pref === null;
+              const present = (missingNow ? r.pref : r.now) as number;
+              return (
+                <li
+                  class:list={['xd-db__row', i === complete.length && 'xd-db__row--sep']}
+                  tabindex="0"
+                  data-group={r.group}
+                >
+                  <span class="xd-db__label">
+                    <span class="xd-db__name">{r.label}</span>
+                    <span class="xd-db__read">
+                      Now {fmtOrNA(r.now)}, preferred {fmtOrNA(r.pref)}
+                    </span>
+                  </span>
+                  <svg class="xd-db__svg" width="100%" height="36" aria-hidden="true" focusable="false">
+                    {ticks.map((t) => (
+                      <line class="xd-grid" x1={dx(t)} x2={dx(t)} y1="0" y2="36" />
+                    ))}
+                    {!missingNow && !missingPref && (
+                      <line class="xd-db__link" x1={dx(r.now!)} x2={dx(r.pref!)} y1="18" y2="18" />
+                    )}
+                    {!missingNow && (
+                      <svg class="xd-mk" x={dx(r.now!)} y="18">
+                        <circle r="8" class="xd-mk-now" />
+                      </svg>
+                    )}
+                    {!missingPref && (
+                      <svg class="xd-mk" x={dx(r.pref!)} y="18">
+                        <path d="M0 -9 L9 0 L0 9 L-9 0Z" class="xd-mk-pref" />
+                      </svg>
+                    )}
+                    {(missingNow || missingPref) && (
+                      <svg class="xd-mk" x={dx(present)} y="18">
+                        <circle cx="28" r="7" class="xd-mk-na" />
+                        <text class="xd-mk-natext" x="42" y="0" dominant-baseline="central">
+                          {missingNow ? 'not asked in 3a' : 'not asked in 3b'}
+                        </text>
+                      </svg>
+                    )}
+                  </svg>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+      <p class="cac-fine xd-note">
+        Sorted by the size of the gap between the two questions. "Air quality monitor" was only offered in 3b and "Do
+        not always find out" only in 3a, so each has one dot.
+      </p>
+    </div>
+
+    <DataTable
+      caption="How providers find out about smoke now (Fig. 3a) and the best ways to be informed (Fig. 3b), share of answers"
+      head={['Channel', 'Now (3a)', 'Preferred (3b)', 'Group']}
+      rows={channels.map((r) => [r.label, fmtOrNA(r.now), fmtOrNA(r.pref), groupName[r.group]])}
+      foot={groupTotals.map((t) => [`${t.name} (sum)`, `${t.now}%`, `${t.pref}%`, ''])}
+    />
+  </ChartFrame>
+
+  <!-- 3. WHAT THEY DO vs WHAT THEY THINK WORKS --------------------------- -->
+  <ChartFrame
+    id="xd-actions"
+    alt
+    eyebrow="Protective actions"
+    takeaway="Most providers bring kids inside, but few use the indoor protections experts recommend."
+    n={`${N}. Shares of answers.`}
+    source={cite('Fig. 3d, Section 5.5 and Fig. 3c')}
+  >
+    <div class="xd-tabs" data-xd-tabs>
+      <div class="xd-controls" role="tablist" aria-label="Protective actions" hidden>
+        {
+          actionTabs.map((t, i) => (
+            <button
+              type="button"
+              class="xd-tab"
+              role="tab"
+              id={`xd-tab-${t.id}`}
+              aria-controls={`xd-panel-${t.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? '0' : '-1'}
+            >
+              {t.tab}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        actionTabs.map((t) => (
+          <div class="xd-panel" role="tabpanel" id={`xd-panel-${t.id}`} aria-labelledby={`xd-tab-${t.id}`} tabindex="0">
+            <h4 class="xd-panel__h">{t.tab}</h4>
+            <p class="xd-q">
+              <span class="xd-q__k">Question</span> “{t.question}”
+              {t.qnote && <span class="xd-q__note"> {t.qnote}</span>}
+              <span class="xd-q__src"> Source: {t.source}.</span>
+            </p>
+
+            {t.id === 'indoors' && (
+              <ul class="xd-legend" role="list" aria-label="Key">
+                <li>
+                  <span class="xd-swatch xd-swatch--em" aria-hidden="true" /> Recommended best practice
+                </li>
+                <li>
+                  <span class="xd-swatch xd-swatch--building" aria-hidden="true" /> Building feature
+                </li>
+                <li>
+                  <span class="xd-swatch xd-swatch--base" aria-hidden="true" /> Other action
+                </li>
+              </ul>
+            )}
+
+            <BarList items={t.items} max={ACT_MAX} label={`${t.tab}, share of answers: ${listValues(t.items)}.`} />
+
+            {t.id === 'indoors' && (
+              <p class="xd-callout">
+                <strong>Close windows 27%</strong> and <strong>Portable air cleaners 22%</strong>: recommended best
+                practices, used by a minority of providers.
+              </p>
+            )}
+            {t.id === 'outdoors' && <p class="cac-fine xd-note">"Nothing" was 0% of answers.</p>}
+            {t.id === 'works' && (
+              <p class="cac-fine xd-note">
+                The published figure labels seven options (87% of answers). The remaining 13% are slices the figure
+                doesn't label, shown last.
+              </p>
+            )}
+
+            <DataTable
+              caption={`${t.tab}: “${t.question}” (${t.source}), share of answers`}
+              head={['Answer', 'Share of answers']}
+              rows={t.items.map((d) => [d.tag ? `${d.label} (${d.tag.toLowerCase()})` : d.label, `${d.pct}%`])}
+            />
+          </div>
+        ))
+      }
+    </div>
+  </ChartFrame>
+
+  <!-- 4. THE INDOOR BLIND SPOT ------------------------------------------ -->
+  <ChartFrame
+    id="xd-indoor"
+    eyebrow="Indoor blind spot"
+    takeaway="Providers see the harm outside, but smoke indoors is harder to notice and measure."
+    n={`${N}. The “find it useful” shares are among providers who have that monitor.`}
+    source={cite('Table 1, Sections 5.2 and 5.4')}
+  >
+    <Fragment slot="question">
+      <div>
+        <dt>Questions</dt>
+        <dd>
+          “{harmQuestion}”, “{haveMonitorQ}”, “{indoorUsefulQ}” and “{outdoorUsefulQ}” (wording as listed in Table 2)
+        </dd>
+      </div>
+    </Fragment>
+
+    <h4 class="xd-sub">Providers reporting 10% or more of children negatively affected</h4>
+    <div
+      class="xd-cols"
+      role="img"
+      aria-label={`Two bars: ${harm.tenPctOrMoreAffectedOutdoors}% of providers report 10% or more of children negatively affected outdoors, ${harm.tenPctOrMoreAffectedIndoors}% indoors.`}
+      data-xd-anim
+    >
+      {
+        [
+          { label: 'Outdoors', pct: harm.tenPctOrMoreAffectedOutdoors, kind: 'info' },
+          { label: 'Indoors', pct: harm.tenPctOrMoreAffectedIndoors, kind: 'building' },
+        ].map((c) => (
+          <div class="xd-col">
+            <svg width="100%" height="220" aria-hidden="true" focusable="false">
+              <line class="xd-grid xd-grid--dash" x1="0" x2="100%" y1="0.5" y2="0.5" />
+              <text class="xd-ref" x="100%" y="-8" text-anchor="end">100%</text>
+              <line class="xd-grid" x1="0" x2="100%" y1="219.5" y2="219.5" />
+              <rect class:list={['xd-fill', 'xd-fill--v', `xd-fill--${c.kind}`]} x="18%" width="64%" y={`${100 - c.pct}%`} height={`${c.pct}%`} rx="2" />
+              <text class="xd-val xd-val--big" x="50%" y={`${100 - c.pct}%`} dy="-12" text-anchor="middle">
+                {c.pct}%
+              </text>
+            </svg>
+            <p class="xd-col__label">{c.label}</p>
+          </div>
+        ))
+      }
+    </div>
+    <p class="cac-fine xd-note">Bars are on a 0–100% scale.</p>
+
+    <h4 class="xd-sub">Monitors, and whether their information helps</h4>
+    <div
+      class="xd-funnels"
+      role="img"
+      aria-label={funnels
+        .map((f) => `${f.have}% of providers have an ${f.key.toLowerCase()} monitor; of those, ${f.useful}% find its information useful`)
+        .join('. ') + '.'}
+      data-xd-anim
+    >
+      {
+        funnels.map((f) => (
+          <div class="xd-funnel">
+            <p class="xd-funnel__label">{f.key} monitor</p>
+            <svg class="xd-funnel__svg" width="100%" height="86" aria-hidden="true" focusable="false">
+              <rect class="xd-track" x="0" y="0" width="100%" height="36" rx="2" />
+              <rect class="xd-fill xd-fill--info" x="0" y="0" width={`${f.have}%`} height="36" rx="2" />
+              <text class="xd-val" x={`${f.have}%`} dx="10" y="18" dominant-baseline="central">
+                {f.have}% have one
+              </text>
+              <svg class="xd-mk" x="0" y="0" width={`${f.have}%`} height="86">
+                <rect class="xd-fill xd-fill--em" x="0" y="8" width={`${f.useful}%`} height="20" rx="1" />
+                <line class="xd-bracket xd-val" x1="1" x2={`${f.useful}%`} y1="46" y2="46" />
+                <line class="xd-bracket xd-val" x1="1" x2="1" y1="40" y2="52" />
+                <text class="xd-val xd-val--sub" x="0" y="72">
+                  {f.useful}% of those find it useful
+                </text>
+              </svg>
+            </svg>
+          </div>
+        ))
+      }
+    </div>
+    <ul class="xd-legend" role="list" aria-label="Key">
+      <li><span class="xd-swatch xd-swatch--info" aria-hidden="true"></span> Share of all providers with this monitor</li>
+      <li>
+        <span class="xd-swatch xd-swatch--em" aria-hidden="true"></span> Share of those monitor owners who find its information
+        useful
+      </li>
+    </ul>
+    <p class="cac-fine xd-note">
+      Correction: Table 1 of the paper prints 88% for providers without an outdoor monitor. With 22% saying yes, the
+      correct figure is {outdoorNo}%, which we use here.
+    </p>
+
+    <DataTable
+      caption="Children affected, and air quality monitors (Table 1, Sections 5.2 and 5.4)"
+      head={['Measure', 'Share']}
+      rows={[
+        ['Providers reporting 10%+ of children negatively affected outdoors', `${harm.tenPctOrMoreAffectedOutdoors}%`],
+        ['Providers reporting 10%+ of children negatively affected indoors', `${harm.tenPctOrMoreAffectedIndoors}%`],
+        ['Have an indoor monitor', `${monitors.haveIndoorMonitor}%`],
+        ['Of those, find indoor information useful', `${monitors.findIndoorInfoUseful}%`],
+        ['Have an outdoor monitor', `${monitors.haveOutdoorMonitor}%`],
+        ['Do not have an outdoor monitor', `${outdoorNo}% (Table 1 prints 88%; corrected)`],
+        ['Of those with one, find outdoor information useful', `${monitors.findOutdoorInfoUseful}%`],
+      ]}
+    />
+  </ChartFrame>
+
+  <!-- 5. WHAT PROVIDERS ASK GOVERNMENT FOR ------------------------------- -->
+  <ChartFrame
+    id="xd-government"
+    alt
+    eyebrow="Asks of government"
+    takeaway={`${infoShare}% of answers asked for information: alerts, monitors, or guidance.`}
+    question={f3.e_governmentActions.question}
+    n={`${N}. Shares of answers; providers could choose two.`}
+    source={cite('Fig. 3e')}
+  >
+    <div data-xd-govfilter>
+      <div class="xd-controls xd-controls--legend" role="group" aria-label="Filter by group">
+        <button type="button" class="cac-chip" aria-pressed="true" data-filter="all" hidden>All groups</button>
+        {
+          govGroups.map((g) => (
+            <button type="button" class="cac-chip xd-legchip" aria-pressed="false" data-filter={g.g} data-name={g.name} data-total={`${g.total}%`} disabled>
+              <span class={`xd-swatch xd-swatch--${g.kind}`} aria-hidden="true" />
+              {g.name}
+              <span class="cac-chip__count">{g.total}%</span>
+            </button>
+          ))
+        }
+      </div>
+      <p class="xd-status" aria-live="polite" data-xd-govstatus>
+        Group totals are sums of the answers in each group. Select a group to show only its answers.
+      </p>
+      <BarList items={govItems} max={GOV_MAX} label={`Most important government actions, share of answers: ${listValues(govItems)}.`} />
+    </div>
+
+    <DataTable
+      caption={`“${f3.e_governmentActions.question}” (Fig. 3e), share of answers`}
+      head={['Action', 'Group', 'Share of answers']}
+      rows={govItems.map((d) => [d.label, d.tag!, `${d.pct}%`])}
+      foot={govGroups.map((g) => [`${g.name} (sum)`, '', `${g.total}%`])}
+    />
+  </ChartFrame>
+
+  <!-- 6. BUILDING CHANGES ------------------------------------------------ -->
+  <ChartFrame
+    id="xd-building"
+    eyebrow="Building changes"
+    takeaway="1 in 6 providers have done nothing to their building, and the most common upgrade is windows and doors."
+    question={f3.f_buildingChanges.question}
+    n={`${N}. Shares of answers.`}
+    source={cite('Fig. 3f')}
+  >
+    <BarList items={buildItems} max={BUILD_MAX} label={`Building changes done or planned, share of answers: ${listValues(buildItems)}.`} />
+    <p class="cac-fine xd-note">
+      "Nothing" is shown in grey. One 10% slice isn't labeled in the published figure; it's shown last, hatched.
+    </p>
+    <DataTable
+      caption={`“${f3.f_buildingChanges.question}” (Fig. 3f), share of answers`}
+      head={['Change', 'Share of answers']}
+      rows={buildItems.map((d) => [d.label, `${d.pct}%`])}
+    />
+  </ChartFrame>
+
+  <!-- 7. DOES NEIGHBORHOOD HISTORY MATTER? ------------------------------- -->
+  <ChartFrame
+    id="xd-zones"
+    alt
+    eyebrow="Neighborhood history"
+    takeaway="Across former redlining zones, providers mostly respond the same way, with a few important differences."
+    n={`${N} from zones B, C and D. Response rates use every facility surveyed in each zone (see the data table).`}
+    source={cite('Fig. 2, Section 4.1 and Table 2')}
+  >
+    <Fragment slot="head">
+      <p class="xd-explainer">
+        HOLC zones are the A to D grades the federal Home Owners' Loan Corporation gave neighborhoods in the 1930s; D
+        areas were "redlined" as hazardous for lending, often because of who lived there.
+        <a class="xd-src" href="https://dsl.richmond.edu/panorama/redlining/" target="_blank" rel="noopener noreferrer">
+          Learn more at Mapping Inequality<span class="sr-only"> (opens in new tab)</span>
+        </a>
+      </p>
+    </Fragment>
+
+    <h4 class="xd-sub">Survey response rate by zone</h4>
+    <ul class="xd-legend" role="list" aria-label="Key">
+      <li><span class="xd-swatch xd-swatch--info" aria-hidden="true"></span> Childcare centers</li>
+      <li><span class="xd-swatch xd-swatch--build" aria-hidden="true"></span> Family childcare homes</li>
+    </ul>
+    <div class="xd-zones" role="img" aria-label={rrSummary} data-xd-anim>
+      <div class="xd-zone xd-zone--excluded">
+        <p class="xd-zone__name">Zone A</p>
+        <p class="xd-zone__excl">
+          Excluded from analysis (too few facilities: {fz.childcareCenters.A} centers, {fz.familyChildcareHomes.A} family
+          homes)
+        </p>
+      </div>
+      {
+        zones.map((z) => (
+          <div class="xd-zone">
+            <p class="xd-zone__name">Zone {z}</p>
+            <div class="xd-zone__bars">
+              {[
+                { label: 'Centers', v: rr.childcareCenters[z], kind: 'info' },
+                { label: 'Family homes', v: rr.familyChildcareHomes[z], kind: 'build' },
+              ].map((b) => (
+                <div class="xd-bar xd-bar--tight">
+                  <span class="xd-bar__label">{b.label}</span>
+                  <svg class="xd-bar__svg" width="100%" height="26" aria-hidden="true" focusable="false">
+                    <line class="xd-axis0" x1="0.5" x2="0.5" y1="0" y2="26" />
+                    <rect class:list={['xd-fill', `xd-fill--${b.kind}`]} x="0" y="2" width={rw(b.v)} height="22" rx="2" />
+                    <text class="xd-val" x={rw(b.v)} dx="10" y="13" dominant-baseline="central">
+                      {fmtRate(b.v)}
+                    </text>
+                  </svg>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="cac-fine xd-note">
+      The paper's Fig. 2 map legend shows 33% for family homes in zone A, but Section 4.1 reports no family homes in
+      zone A, and zone A was left out of the analysis.
+    </p>
+    <DataTable
+      caption="Survey response rate by former HOLC zone (Fig. 2) and facilities surveyed (Section 4.1)"
+      head={['Zone', 'Centers: response rate', 'Family homes: response rate', 'Centers surveyed', 'Family homes surveyed']}
+      rows={[
+        ['A', 'Excluded', 'Excluded', fz.childcareCenters.A, fz.familyChildcareHomes.A],
+        ...zones.map((z) => [
+          z,
+          fmtRate(rr.childcareCenters[z]),
+          fmtRate(rr.familyChildcareHomes[z]),
+          fz.childcareCenters[z],
+          fz.familyChildcareHomes[z],
+        ]),
+        ['Outside zones A to D', 'Not reported', 'Not reported', fz.childcareCenters.Other, fz.familyChildcareHomes.Other],
+      ]}
+    />
+
+    <h4 class="xd-sub">Where zones differed</h4>
+    <p class="xd-starkey cac-fine">
+      <span><b aria-hidden="true">***</b> p &lt; 0.01</span>
+      <span><b aria-hidden="true">**</b> p &lt; 0.05</span>
+      <span><b aria-hidden="true">*</b> p &lt; 0.1</span>
+      <span>Select a finding to see the question.</span>
+    </p>
+    <ul class="xd-findings" role="list">
+      {
+        zd.significant.map((s) => (
+          <li>
+            <details class="cac-disclosure xd-finding">
+              <summary>
+                <span class="xd-finding__main">
+                  <span class="xd-finding__plain">{s.plain}</span>
+                  <span class="xd-finding__meta">
+                    <span>Zones compared: {s.zones}</span>
+                    <span class="xd-pill">
+                      p = {s.p}
+                      {stars(s.p) ? (
+                        <>
+                          <b aria-hidden="true"> {stars(s.p)}</b>
+                          <span class="sr-only">, {starsText(s.p)}</span>
+                        </>
+                      ) : (
+                        <>
+                          <b aria-hidden="true"> †</b>
+                          <span class="sr-only">, see note on borderline result</span>
+                        </>
+                      )}
+                    </span>
+                  </span>
+                </span>
+              </summary>
+              <p class="xd-finding__q">
+                <span class="xd-q__k">Question</span> “{s.question}” <span class="xd-q__note">(as listed in Table 2)</span>
+              </p>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="cac-fine xd-note">
+      † The paper treats p ≤ 0.1 as significant and lists this result as a difference; at p = 0.1007 it sits just above
+      that line, so it gets no star.
+    </p>
+
+    <details class="cac-disclosure xd-nosig">
+      <summary>No significant difference between zones ({zd.notSignificant.length})</summary>
+      <ul class="hairlist" role="list">
+        {zd.notSignificant.map((s) => <li>{s}</li>)}
+      </ul>
+    </details>
+
+    <p class="cac-fine xd-caveat">
+      The paper reports which zone comparisons were statistically significant, not zone-by-zone percentages, so we
+      don't show bars by zone for these findings.
+    </p>
+  </ChartFrame>
+
+  <!-- 8. ABOUT THIS DATA ------------------------------------------------- -->
+  <section class="cac-section xd-sec" id="xd-about" aria-labelledby="xd-about-h">
+    <div class="cac-container split">
+      <header class="split__head">
+        <span class="eyebrow">Fine print</span>
+        <h3 class="xd-takeaway" id="xd-about-h">About this data</h3>
+      </header>
+      <div class="split__body">
+        <details class="cac-disclosure xd-about">
+          <summary>Survey dates, languages, sample, methods and license</summary>
+          <dl class="xd-about__list">
+            <div>
+              <dt>Survey dates</dt>
+              <dd>{study.fieldDates}</dd>
+            </div>
+            <div>
+              <dt>Languages</dt>
+              <dd>{study.languages.join(', ')} ({study.languages.length} languages)</dd>
+            </div>
+            <div>
+              <dt>Sample frame</dt>
+              <dd>
+                {study.surveyed} licensed Seattle facilities: {study.sampleFrame.childcareCenters} childcare centers and{' '}
+                {study.sampleFrame.familyChildcareHomes} family childcare homes. {study.responses} responses.
+              </dd>
+            </div>
+            <div>
+              <dt>Response rates</dt>
+              <dd>
+                In former HOLC zones: childcare centers {fmtRate(study.responseRateInHolcZones.childcareCenters)}, family
+                childcare homes {fmtRate(study.responseRateInHolcZones.familyChildcareHomes)}. By zone: see "Neighborhood
+                history" above.
+              </dd>
+            </div>
+            <div>
+              <dt>Statistical tests</dt>
+              <dd>{study.analysis}.</dd>
+            </div>
+            <div>
+              <dt>How to read the percentages</dt>
+              <dd>
+                Percentages are shares of answers, as published, not shares of providers. Some questions (the best ways
+                to be informed, the best ways to protect children, and the most important government actions) allowed two
+                choices, so one provider can count twice. Figures may not add to exactly 100% because of rounding in the
+                paper. Group totals shown on this page are sums of the published shares.
+              </dd>
+            </div>
+            <div>
+              <dt>Source and license</dt>
+              <dd>
+                Dittrich, Jones, Yusuf, Hunter, Bierwirth &amp; Lins (2026). Wildfire smoke and childcare: How do licensed
+                providers adapt? <cite>International Journal of Disaster Risk Reduction</cite> 144, 106362.{' '}
+                <a class="xd-src" href={DOI} target="_blank" rel="noopener noreferrer">
+                  doi.org/10.1016/j.ijdrr.2026.106362<span class="sr-only"> (opens in new tab)</span>
+                </a>
+                . Published open access under a CC BY license.
+              </dd>
+            </div>
+            <div>
+              <dt>Corrigendum</dt>
+              <dd>
+                <a class="xd-src" href={CORRIGENDUM} target="_blank" rel="noopener noreferrer">
+                  doi.org/10.1016/j.ijdrr.2026.106432<span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Corrections on this page</dt>
+              <dd>
+                Outdoor monitor "No" shown as 78% (Table 1 prints 88%). Zone A excluded, although Fig. 2 shows a rate for
+                it. Slices the published figures don't label are shown as "not labeled in figure".
+              </dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+</section>
+
+<script>
+  const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  const hasIO = 'IntersectionObserver' in window;
+  const root = document.querySelector<HTMLElement>('#explore');
+
+  if (root) {
+    root.classList.add('xd--js');
+
+    // Replays a chart's grow-in: snap to empty (no transition), then let the
+    // bars grow on the next frame. With reduced motion nothing happens.
+    const replay = (el: Element | null) => {
+      if (!el || !motionOK) return;
+      el.classList.add('xd-pending');
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('xd-pending')));
+    };
+
+    // ── Bars grow once as they come into view ──────────────────────────────
+    if (motionOK && hasIO) {
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            e.target.classList.remove('xd-pending');
+          }),
+        { threshold: 0.25 },
+      );
+      root.querySelectorAll('[data-xd-anim]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.height === 0 || (r.top < window.innerHeight && r.bottom > 0)) return;
+        el.classList.add('xd-pending');
+        io.observe(el);
+      });
+    }
+
+    // ── Count up once (final values are already in the HTML) ──────────────
+    const counters = Array.from(root.querySelectorAll<HTMLElement>('[data-count-to]'));
+    if (motionOK && hasIO && counters.length) {
+      const run = (el: HTMLElement) => {
+        const to = Number(el.dataset.countTo);
+        const t0 = performance.now();
+        const tick = (t: number) => {
+          const p = Math.min(1, (t - t0) / 1100);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = String(p < 1 ? Math.round(to * eased) : to);
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            run(e.target as HTMLElement);
+          }),
+        { threshold: 0.6 },
+      );
+      counters.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) return;
+        el.textContent = '0';
+        io.observe(el);
+      });
+    }
+
+    // ── Channels: All / Media & devices / People ──────────────────────────
+    const db = root.querySelector<HTMLElement>('[data-xd-dumbbell]');
+    if (db) {
+      const bar = db.querySelector<HTMLElement>('[data-xd-dbfilter]')!;
+      const btns = Array.from(bar.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+      const rows = Array.from(db.querySelectorAll<HTMLElement>('.xd-db__row'));
+      const status = db.querySelector<HTMLElement>('[data-xd-dbstatus]')!;
+      const totals = Object.fromEntries(
+        Array.from(db.querySelectorAll<HTMLTemplateElement>('template[data-xd-total]')).map((t) => [
+          t.dataset.xdTotal,
+          t.content.textContent?.trim() ?? '',
+        ]),
+      );
+      bar.hidden = false;
+      const apply = (f: string) => {
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+        let shown = 0;
+        rows.forEach((r) => {
+          const ok = f === 'all' || r.dataset.group === f;
+          r.hidden = !ok;
+          if (ok) shown++;
+        });
+        status.textContent = f === 'all' ? `Showing all ${rows.length} channels.` : `Showing ${shown} channels. ${totals[f]}`;
+        if (motionOK) {
+          db.classList.remove('xd-fade');
+          void db.offsetWidth;
+          db.classList.add('xd-fade');
+        }
+      };
+      btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+      status.textContent = `Showing all ${rows.length} channels.`;
+    }
+
+    // ── Tabs (arrow keys, Home, End) ──────────────────────────────────────
+    root.querySelectorAll<HTMLElement>('[data-xd-tabs]').forEach((wrap) => {
+      const list = wrap.querySelector<HTMLElement>('[role="tablist"]')!;
+      const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+      list.hidden = false;
+      wrap.classList.add('is-tabbed');
+      const select = (i: number, focus: boolean) => {
+        tabs.forEach((t, j) => {
+          const on = i === j;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          panels[j].hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+        replay(panels[i].querySelector('[data-xd-anim]'));
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => select(i, false));
+        t.addEventListener('keydown', (e) => {
+          const last = tabs.length - 1;
+          const to =
+            e.key === 'ArrowRight' ? (i === last ? 0 : i + 1)
+            : e.key === 'ArrowLeft' ? (i === 0 ? last : i - 1)
+            : e.key === 'Home' ? 0
+            : e.key === 'End' ? last
+            : -1;
+          if (to < 0) return;
+          e.preventDefault();
+          select(to, true);
+        });
+      });
+      tabs.forEach((t, j) => (panels[j].hidden = t.getAttribute('aria-selected') !== 'true'));
+    });
+
+    // ── Government: legend filters ────────────────────────────────────────
+    const gov = root.querySelector<HTMLElement>('[data-xd-govfilter]');
+    if (gov) {
+      const btns = Array.from(gov.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+      const allBtn = btns.find((b) => b.dataset.filter === 'all')!;
+      const rows = Array.from(gov.querySelectorAll<HTMLElement>('.xd-bar'));
+      const status = gov.querySelector<HTMLElement>('[data-xd-govstatus]')!;
+      btns.forEach((b) => (b.disabled = false));
+      allBtn.hidden = false;
+      const apply = (f: string) => {
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === f)));
+        let shown = 0;
+        rows.forEach((r) => {
+          const ok = f === 'all' || r.dataset.group === f;
+          r.hidden = !ok;
+          if (ok) shown++;
+        });
+        const btn = btns.find((b) => b.dataset.filter === f)!;
+        status.textContent =
+          f === 'all'
+            ? `Showing all ${rows.length} answers. Group totals are sums of the answers in each group.`
+            : `Showing ${shown} of ${rows.length} answers: ${btn.dataset.name}, ${btn.dataset.total} of answers in total (sum).`;
+        replay(gov.querySelector('[data-xd-anim]'));
+      };
+      // Clicking the selected group again goes back to all.
+      btns.forEach((b) =>
+        b.addEventListener('click', () =>
+          apply(b.getAttribute('aria-pressed') === 'true' && b !== allBtn ? 'all' : b.dataset.filter!),
+        ),
+      );
+    }
+
+    // ── Sub-nav scrollspy ─────────────────────────────────────────────────
+    const navList = root.querySelector<HTMLElement>('[data-xd-navlist]');
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-xd-spy]'));
+    const targets = links.map((a) => document.getElementById(a.dataset.xdSpy!)).filter((el): el is HTMLElement => !!el);
+    if (navList && hasIO && targets.length) {
+      const setCurrent = (id: string) =>
+        links.forEach((a) => {
+          const on = a.dataset.xdSpy === id;
+          a.classList.toggle('is-current', on);
+          if (on) {
+            a.setAttribute('aria-current', 'location');
+            // Phones: keep the current chip in view without moving the page.
+            if (navList.scrollWidth > navList.clientWidth) {
+              const left = a.offsetLeft - (navList.clientWidth - a.offsetWidth) / 2;
+              navList.scrollTo({ left, behavior: motionOK ? 'smooth' : 'auto' });
+            }
+          } else a.removeAttribute('aria-current');
+        });
+      const io = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting);
+          if (visible.length) setCurrent((visible[0].target as HTMLElement).id);
+        },
+        { rootMargin: '-40% 0px -55% 0px' },
+      );
+      targets.forEach((t) => io.observe(t));
+    }
+  }
+</script>

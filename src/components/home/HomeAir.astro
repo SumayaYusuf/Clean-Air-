@@ -1,0 +1,233 @@
+---
+// THE RISK — "Why air quality matters for young children". Split layout:
+// heading left (sticky), content right: the PM2.5 explainer with a
+// hair-vs-PM2.5 toggle, then four numbered facts. Copy is the original
+// homepage copy; do not alter numbers or add claims.
+const facts = [
+  { title: 'Smoke gets indoors fast', detail: 'Indoor smoke levels can rise almost as quickly as the air outside.' },
+  { title: 'Children take in more', detail: 'They breathe faster and play harder, so they inhale more smoke for their size.' },
+  { title: "You can't always see it", detail: 'Hazy — or even clear-looking — air can still be unhealthy.' },
+  { title: "Most facilities can't measure it", detail: 'Only about 30% of facilities have an indoor air monitor.' },
+];
+---
+
+<section class="cac-section" aria-labelledby="air-heading">
+  <div class="cac-container split">
+    <header class="split__head" data-reveal>
+      <span class="eyebrow">The risk</span>
+      <h2 class="cac-h2" id="air-heading">Why air quality matters for young children</h2>
+      <p class="lede">What wildfire smoke is, how it reaches children, and why it's easy to miss.</p>
+    </header>
+
+    <div class="split__body">
+      <div class="pm" data-reveal>
+        <div class="pm__text">
+          <h3 class="item-title">What is PM2.5?</h3>
+          <p class="item-text">
+            PM2.5 is fine particle pollution — specks smaller than 2.5 microns, about 30 times
+            thinner than a human hair. It's small enough to reach deep into the lungs and the
+            bloodstream, and it's the main reason wildfire smoke is harmful.
+          </p>
+        </div>
+
+        <!-- Without JS: the hair view with both labels. The toggle zooms in. -->
+        <figure class="pm__compare" data-pm data-view="hair">
+          <div class="pm__toggle" role="group" aria-label="Compare sizes" data-pm-toggle hidden>
+            <button type="button" class="cac-chip" aria-pressed="true" data-pm-view="hair">Human hair</button>
+            <button type="button" class="cac-chip" aria-pressed="false" data-pm-view="pm">PM2.5</button>
+          </div>
+          <div class="pm__stage" aria-hidden="true">
+            <!-- To scale: the speck's diameter is the hair's / 30. -->
+            <div class="pm__world">
+              <span class="pm__hair"></span>
+              <span class="pm__dot"></span>
+            </div>
+            <span class="pm__tag pm__tag--hair">Human hair</span>
+            <span class="pm__tag pm__tag--dot">PM2.5</span>
+            <span class="pm__tag pm__tag--zoom">Zoomed in 7×</span>
+          </div>
+          <figcaption class="pm__caption" aria-live="polite" data-pm-caption>
+            A human hair, seen end-on, next to a PM2.5 speck at the same scale: about 30 times smaller.
+          </figcaption>
+        </figure>
+      </div>
+
+      <ol class="hairgrid facts" role="list" style="--cols: 2">
+        {
+          facts.map((f, i) => (
+            <li data-reveal>
+              <span class="facts__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="item-title">{f.title}</h3>
+              <p class="item-text">{f.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('[data-pm]');
+  const toggle = fig?.querySelector<HTMLElement>('[data-pm-toggle]');
+  const caption = fig?.querySelector<HTMLElement>('[data-pm-caption]');
+  const captions: Record<string, string> = {
+    hair: 'A human hair, seen end-on, next to a PM2.5 speck at the same scale: about 30 times smaller.',
+    pm: 'Zoomed in 7× on the PM2.5 speck. At this zoom the hair is far off the edge: PM2.5 is about 30 times thinner.',
+  };
+
+  if (fig && toggle) {
+    toggle.hidden = false;
+    const buttons = toggle.querySelectorAll<HTMLButtonElement>('[data-pm-view]');
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.pmView!;
+        fig.dataset.view = view;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        if (caption) caption.textContent = captions[view];
+      }),
+    );
+  }
+</script>
+
+<style>
+  /* ----------------------------------------------------------- PM2.5 row */
+  .pm {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: center;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--cac-line);
+  }
+
+  @media screen and (max-width: 759px) {
+    .pm {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .pm__toggle {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pm__toggle[hidden] {
+    display: none;
+  }
+
+  .pm__stage {
+    --hair: 132px;
+    --dot-x: 230px;
+
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--cac-light);
+  }
+
+  .pm__world {
+    position: absolute;
+    inset: 0;
+    transform-origin: var(--dot-x) 50%;
+    transition: transform 650ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-view="pm"] .pm__world {
+    transform: scale(7);
+  }
+
+  .pm__hair,
+  .pm__dot {
+    position: absolute;
+    top: 50%;
+    border-radius: 50%;
+  }
+
+  .pm__hair {
+    left: 24px;
+    width: var(--hair);
+    height: var(--hair);
+    margin-top: calc(var(--hair) / -2);
+    background: var(--cac-haze);
+  }
+
+  .pm__dot {
+    left: calc(var(--dot-x) - var(--hair) / 60);
+    width: calc(var(--hair) / 30);
+    height: calc(var(--hair) / 30);
+    margin-top: calc(var(--hair) / -60);
+    background: var(--cac-deep);
+  }
+
+  .pm__tag {
+    position: absolute;
+    padding: 1px 8px;
+    border-radius: 6px;
+    background: var(--cac-white);
+    color: var(--cac-deep);
+    font-size: var(--fs-fine);
+    font-weight: 700;
+    transition: opacity 300ms ease;
+  }
+
+  .pm__tag--hair {
+    left: 12px;
+    top: 10px;
+  }
+
+  .pm__tag--dot {
+    left: calc(var(--dot-x) - 28px);
+    bottom: 10px;
+  }
+
+  .pm__tag--zoom {
+    right: 10px;
+    top: 10px;
+    opacity: 0;
+  }
+
+  [data-view="pm"] .pm__tag--hair {
+    opacity: 0;
+  }
+
+  [data-view="pm"] .pm__tag--zoom {
+    opacity: 1;
+  }
+
+  .pm__caption {
+    margin-top: 10px;
+    font-size: var(--fs-fine);
+    line-height: 1.45;
+    color: var(--cac-slate);
+  }
+
+  /* --------------------------------------------------------------- facts */
+  .facts {
+    margin-top: 8px;
+  }
+
+  .facts > li {
+    border-top: 0;
+    border-bottom: 1px solid var(--cac-line);
+  }
+
+  .facts__num {
+    display: block;
+    margin-bottom: 8px;
+    font-size: var(--fs-small);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--cac-orange);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pm__world,
+    .pm__tag {
+      transition: none;
+    }
+  }
+</style>

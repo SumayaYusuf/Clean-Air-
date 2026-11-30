@@ -1,41 +1,29 @@
 ---
-interface Props {
-  title: string;
-  description?: string;
-  ogImage?: string;
-  ogUrl?: string;
-}
-
+// The HTML shell for every page: <head> (title, description, link-preview
+// tags, icons, font) and the site-wide reveal.
 import { getLangFromUrl } from '../i18n/utils';
 
-const lang = getLangFromUrl(Astro.url);
-const {
-  title,
-  description = 'Research-based information and resources to help licensed childcare providers prepare for wildfire smoke.',
-  ogImage = '/og-image.png',
-  ogUrl,
-} = Astro.props;
-
-// Strip HTML tags from description for meta tags
-function stripHtml(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+interface Props {
+  title?: string;
+  description?: string;
 }
 
-const cleanDescription = stripHtml(description);
-const siteUrl = Astro.site || 'http://localhost:4321';
-// Construct full URL properly for SSR - use pathname + search + hash to ensure correct URL
-const pathname = Astro.url.pathname;
-const search = Astro.url.search;
-const hash = Astro.url.hash;
-const fullPath = `${pathname}${search}${hash}`;
-// Use ogUrl if provided, otherwise construct from site + pathname
-const currentUrl = ogUrl || `${siteUrl}${fullPath}`;
-const fullOgImage = ogImage.startsWith('http')
-  ? ogImage
-  : `${siteUrl}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+// Defaults are the home page's, used by any page that doesn't pass its own.
+const HOME_TITLE = 'Clear Air Childcare';
+const HOME_DESCRIPTION =
+  'Research and real resources to help licensed childcare providers protect children from wildfire smoke.';
+
+const { title = HOME_TITLE, description = HOME_DESCRIPTION } = Astro.props;
+
+const lang = getLangFromUrl(Astro.url);
+const cleanDescription = description.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+
+// `site` in astro.config.mjs is the public origin; link previews need
+// absolute URLs, so every URL here is built from it.
+const site = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL('/og-image.png', site).href;
+// "Resources | Clear Air Childcare" -> preview title "Resources"
 const ogTitle = title.includes('|') ? title.split('|')[0].trim() : title;
 ---
 
@@ -43,77 +31,84 @@ const ogTitle = title.includes('|') ? title.split('|')[0].trim() : title;
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={cleanDescription} />
-    <meta name="viewport" content="width=device-width" />
+    <link rel="canonical" href={canonical} />
+    <meta name="author" content="Clear Air Childcare" />
+    <meta name="robots" content="index, follow" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Icons: the "Safe cloud" mark -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0B3B43" />
-    <!-- Outfit: the site's sans for body, nav, buttons and hero headings -->
+
+    <!-- Link previews (Open Graph + Twitter/X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clear Air Childcare" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={cleanDescription} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Clear Air Childcare: Every child deserves clean air" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={cleanDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Outfit: the site's only typeface -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..800&display=swap"
     />
-    <meta
-      name="keywords"
-      content="wildfire smoke childcare, indoor air quality childcare, childcare provider wildfire smoke preparedness, protecting children from wildfire smoke, childcare air cleaners, Seattle childcare wildfire smoke"
-    />
-    <meta name="robots" content="index, follow" />
-    <!-- for sitemap -->
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={currentUrl} />
-    <meta property="og:title" content={ogTitle} />
-    <meta property="og:description" content={cleanDescription} />
-    <meta property="og:image" content={fullOgImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:site_name" content="Clear Air Childcare" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={currentUrl} />
-    <meta name="twitter:title" content={ogTitle} />
-    <meta name="twitter:description" content={cleanDescription} />
-    <meta name="twitter:image" content={fullOgImage} />
-
-    <link rel="canonical" href={currentUrl} />
-    <meta name="author" content="Clear Air Childcare" />
-    <title>{title}</title>
   </head>
   <body>
-    <div
-      id="global-loader"
-      style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:white;z-index:9999;"
-    >
-      <div class="spinner"></div>
-    </div>
     <slot />
+
     <script>
-      window.addEventListener("DOMContentLoaded", function () {
-        document.getElementById("global-loader")?.remove();
-      });
+      // Reveal (see "Reveal" in styles/global.css). Elements below the fold at
+      // load start hidden and rise in as they enter the screen; elements that
+      // enter together are staggered 70ms apart. When the animation ends the
+      // classes come off, so nothing can be left half-faded. A timer backs up
+      // animationend (which may not fire in a throttled background tab).
+      const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      if (motionOK && 'IntersectionObserver' in window) {
+        const done = (el: Element) => el.classList.remove('is-revealing', 'reveal-pending');
+        const io = new IntersectionObserver(
+          (entries) => {
+            let n = 0;
+            for (const e of entries) {
+              if (!e.isIntersecting) continue;
+              const el = e.target as HTMLElement;
+              io.unobserve(el);
+              const delay = Math.min(n++, 5) * 70;
+              el.style.setProperty('--reveal-delay', `${delay}ms`);
+              el.addEventListener('animationend', () => done(el), { once: true });
+              window.setTimeout(() => done(el), delay + 700);
+              el.classList.add('is-revealing');
+              el.classList.remove('reveal-pending');
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        const fold = window.innerHeight;
+        document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          // On screen (or not rendered) at load: never hidden.
+          if (r.height === 0 || r.top < fold) return;
+          el.classList.add('reveal-pending');
+          io.observe(el);
+        });
+        // Printing must show everything.
+        window.addEventListener('beforeprint', () =>
+          document.querySelectorAll('.reveal-pending, .is-revealing').forEach(done),
+        );
+      }
     </script>
-    <style>
-      .spinner {
-        border: 4px solid #f3f3f3;
-        border-top: 4px solid #0E5A66;
-        border-radius: 50%;
-        width: 36px;
-        height: 36px;
-        animation: spin 1s linear infinite;
-      }
-      @keyframes spin {
-        0% {
-          transform: rotate(0deg);
-        }
-        100% {
-          transform: rotate(360deg);
-        }
-      }
-    </style>
   </body>
 </html>

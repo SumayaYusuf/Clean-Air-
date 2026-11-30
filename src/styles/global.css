@@ -1,46 +1,91 @@
-/* Zilla Slab: the serif used for section headings. Outfit (sans, for
-   everything else) is loaded from the <head> in layouts/Layout.astro. */
-@import url("https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap");
+/* ── Clear Air Childcare: global system ───────────────────────────────────
+   Flat, editorial, dense. Items are separated by hairlines, not boxed in
+   cards; cards are used only where the whole thing is clickable.
+   Outfit (the only typeface) is loaded in layouts/Layout.astro.
 
-/* ── Clear Air Childcare palette ──────────────────────────────────────────
-   The only approved colours. Contrast notes (WCAG AA):
-     --cac-deep  on white / aqua .... 7.86 / 6.98  PASS normal text
-     white       on --cac-deep ...... 7.86         PASS normal text
-     white       on --cac-brand ..... 3.05         large text only
-     --cac-deep  on --cac-haze ...... 4.45         large text / non-text only
-   So: brand teal is for large graphics and accents, never small text;
-   haze teal is for borders and dividers, never a text background.        */
+   Contrast (WCAG AA):
+     --cac-deep   on white / --cac-alt ..... 9.4 / 8.8   normal text
+     white        on --cac-deep ............ 9.4         normal text
+     --cac-amber  on --cac-deep ............ 4.4         large text, bold UI
+     --cac-orange on white / --cac-alt ..... 5.4 / 5.0   normal text
+   #F2A93B on white is ~2:1 and fails even for large text, so orange TEXT on
+   light backgrounds uses --cac-orange (the same hue, darker).             */
 :root {
-  --cac-brand: #1FA2B5; /* logo bubble; large graphics + accents only */
-  --cac-deep:  #0E5A66; /* text, headings, links, buttons, header/footer bg */
-  --cac-aqua:  #E3F5F7; /* light section backgrounds and cards */
-  --cac-haze:  #9CCBD3; /* borders, dividers, decorative shapes */
-  --cac-white: #FFFFFF;
-  --cac-ink:   #0B3B43; /* darkest surface: sticky header, mobile menu */
-  --cac-slate: #3F5E64; /* secondary text only: 7.0 on white, 6.2 on aqua */
+  /* Palette */
+  --cac-deep: #0e4f5a; /* deep teal: text, headings, dark bands, header */
+  --cac-mid: #1a8c8a; /* mid teal: outlined numbers, accents */
+  --cac-amber: #f2a93b; /* orange: fills, and text on deep teal only */
+  --cac-amber-hover: #f5bb62;
+  --cac-orange: #a65500; /* orange text on white / --cac-alt */
+  --cac-light: #e6f4f3; /* light teal: tags, hover fills */
+  --cac-alt: #f3f8f7; /* alternate section background */
+  --cac-white: #ffffff;
+  --cac-ink: #0b2f36; /* body text */
+  --cac-slate: #3d5c62; /* secondary text: 6.9:1 on white */
+  --cac-line: rgb(14 79 90 / 0.15); /* hairlines */
+  --cac-line-strong: rgb(14 79 90 / 0.35);
+  --cac-line-dark: rgb(255 255 255 / 0.18); /* hairlines on deep teal */
 
-  /* Type scale: 1.25 ratio from a 17px base */
-  --step--1: 0.875rem;  /* 14 */
-  --step-0:  1.0625rem; /* 17 */
-  --step-1:  1.3125rem; /* 21 */
-  --step-2:  clamp(1.4rem, 1.2rem + 0.8vw, 1.6875rem);   /* 22 -> 27 */
-  --step-3:  clamp(1.75rem, 1.45rem + 1.2vw, 2.125rem);  /* 28 -> 34 */
-  --step-4:  clamp(2rem, 1.5rem + 2vw, 2.625rem);        /* 32 -> 42 */
+  /* Legacy names still used by the hero and /data */
+  --cac-brand: var(--cac-mid);
+  --cac-aqua: var(--cac-light);
+  --cac-haze: #9ccbd3;
 
+  /* Type. Nothing renders under 17px except fine print (16px). */
   --font-sans: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --fs-fine: 16px;
+  --fs-small: 17px;
+  --fs-body: 19px;
+  --fs-lead: 21px;
+  --fs-item: 22px; /* item titles in lists and grids */
+  --fs-eyebrow: 17px;
+  --fs-nav: 19px;
+  --fs-btn: 19px;
+  --fs-h2: clamp(36px, 3.8vw, 52px);
+  --fs-h1: clamp(40px, 4.4vw, 60px);
+  --fs-hero: clamp(56px, 7.2vw, 108px);
+  --lh-body: 1.55;
+  --measure: 68ch;
+
+  /* Legacy scale names (used by /data), mapped onto the tokens. */
+  --step--1: var(--fs-small);
+  --step-0: var(--fs-body);
+  --step-1: var(--fs-lead);
+  --step-2: var(--fs-item);
+  --step-3: var(--fs-h2);
+  --step-4: var(--fs-h1);
+  --fs-card-h: var(--fs-item);
+  --fs-card-body: var(--fs-body);
+
+  /* Layout */
+  --content-max: 1208px; /* 1320 container minus 2 x 56 padding */
+  --gutter: 56px;
+  --section-y: 72px;
+  --gap: 32px;
+  --radius: 12px; /* 14px is the maximum anywhere */
+  --radius-pill: 999px;
+  --btn-h: 56px;
+  --header-h: 76px; /* the header is not sticky; this is its height */
+  /* Where sticky things sit. The header scrolls away, so: the top. */
+  --header-off: 0px;
+  --sticky-top: calc(var(--header-off) + 16px);
 }
 
-body {
-  font-family: var(--font-sans);
+@media screen and (max-width: 1023px) {
+  :root {
+    --header-h: 64px;
+  }
 }
 
-/* Form controls don't inherit the page font by default. Family only, so
-   existing button and input sizes are left alone. */
-button,
-input,
-select,
-textarea {
-  font-family: inherit;
+@media screen and (max-width: 699px) {
+  :root {
+    --fs-body: 17px;
+    --fs-lead: 19px;
+    --fs-item: 20px;
+    --gutter: 20px;
+    --section-y: 48px;
+    --gap: 24px;
+  }
 }
 
 *,
@@ -51,137 +96,492 @@ textarea {
   box-sizing: border-box;
 }
 
-/* ── Shared layout for the rebuilt Home and Resources pages ──────────────
-   Section spacing lives only on .cac-section and the container only on
-   .cac-container, so component styles never need to fight over padding. */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--cac-white);
+  color: var(--cac-ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cac-deep);
+  outline-offset: 3px;
+}
+
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--cac-white);
+}
+
+.sr-only,
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-container > main {
+  flex: 1 0 auto;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
 .cac-container {
-  max-width: 1280px;
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 24px;
+  padding-inline: var(--gutter);
 }
 
+/* Sections alternate white and --cac-alt with no gaps. */
 .cac-section {
-  padding-block: clamp(56px, 7vw, 96px);
+  padding-block: var(--section-y);
+  background: var(--cac-white);
 }
 
+.cac-section--alt,
 .cac-section--aqua {
-  background: var(--cac-aqua);
+  background: var(--cac-alt);
 }
 
-/* For a section that continues straight on from the one above it */
-.cac-section--tight-top {
-  padding-top: clamp(40px, 5vw, 56px);
+.cac-section--deep {
+  background: var(--cac-deep);
+  color: var(--cac-white);
 }
 
-.cac-section--tight-bottom {
-  padding-bottom: clamp(40px, 5vw, 56px);
+/* Never stack two paddings: a section on the same background as the one
+   above it starts without its own top padding. */
+.cac-section:not(.cac-section--alt):not(.cac-section--aqua):not(.cac-section--deep) + .cac-section:not(.cac-section--alt):not(.cac-section--aqua):not(.cac-section--deep),
+.cac-section--alt + .cac-section--alt,
+.cac-section--deep + .cac-section--deep {
+  padding-top: 0;
+}
+
+/* The default section layout: 4 columns of heading, 8 of content. */
+.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+  row-gap: 32px;
+  align-items: start;
+}
+
+.split__head {
+  grid-column: 1 / span 4;
+}
+
+.split__body {
+  grid-column: 5 / span 8;
+  min-width: 0;
+}
+
+@media screen and (min-width: 1000px) {
+  .split__head {
+    position: sticky;
+    top: var(--sticky-top);
+    transition: top 250ms ease;
+  }
+}
+
+@media screen and (max-width: 999px) {
+  .split__head,
+  .split__body {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ── Type ───────────────────────────────────────────────────────────────── */
+.eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--cac-orange);
+}
+
+.on-dark .eyebrow,
+.cac-section--deep .eyebrow {
+  color: var(--cac-amber);
+}
+
+.cac-h1 {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: inherit;
 }
 
 .cac-h2 {
-  font-size: var(--step-3);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   color: var(--cac-deep);
-  max-width: 22ch;
 }
 
-.cac-intro {
+.cac-section--deep .cac-h2,
+.on-dark .cac-h2 {
+  color: var(--cac-white);
+}
+
+.lede {
   margin-top: 16px;
-  max-width: 60ch;
-  font-size: var(--step-1);
+  max-width: 40ch;
+  font-size: var(--fs-body);
   line-height: 1.5;
   color: var(--cac-slate);
 }
 
-/* Text link that sits after a section's content */
-.cac-textlink {
-  display: inline-block;
-  margin-top: 40px;
+.cac-section--deep .lede,
+.on-dark .lede {
+  color: rgb(255 255 255 / 0.82);
+}
+
+.cac-intro {
+  margin-top: 14px;
+  max-width: var(--measure);
+  font-size: var(--fs-lead);
+  line-height: 1.45;
+  color: var(--cac-slate);
+}
+
+.cac-body {
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--cac-slate);
+}
+
+.cac-fine {
+  font-size: var(--fs-fine);
+  line-height: 1.5;
+  color: var(--cac-slate);
+}
+
+.item-title {
+  font-size: var(--fs-item);
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--cac-deep);
-  font-size: var(--step-0);
-  font-weight: 600;
+}
+
+.item-text {
+  margin-top: 6px;
+  max-width: var(--measure);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--cac-slate);
+}
+
+/* Inline text link with an arrow */
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--cac-deep);
+  font-size: var(--fs-body);
+  font-weight: 700;
   text-decoration: underline;
-  text-decoration-color: var(--cac-brand);
+  text-decoration-color: var(--cac-amber);
   text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 150ms ease;
 }
 
-.cac-textlink:hover {
-  text-decoration-color: var(--cac-deep);
+.textlink:hover {
+  text-decoration-color: currentColor;
 }
 
-.cac-container :focus-visible {
-  outline: 2px solid var(--cac-deep);
-  outline-offset: 3px;
-  border-radius: 4px;
+.on-dark .textlink {
+  color: var(--cac-white);
 }
 
-@media screen and (min-width: 768px) {
-  .cac-container {
-    padding: 0 48px;
+/* ── Hairline lists and grids ───────────────────────────────────────────── */
+.rule-top {
+  border-top: 1px solid var(--cac-line);
+}
+
+.rule-bottom {
+  border-bottom: 1px solid var(--cac-line);
+}
+
+.hairlist {
+  list-style: none;
+}
+
+.hairlist > li {
+  padding-block: 20px;
+  border-top: 1px solid var(--cac-line);
+}
+
+.hairlist > li:last-child {
+  border-bottom: 1px solid var(--cac-line);
+}
+
+/* Grid of items, each with a hairline above it. */
+.hairgrid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  column-gap: var(--gap);
+  list-style: none;
+}
+
+.hairgrid > li {
+  padding: 22px 0 26px;
+  border-top: 1px solid var(--cac-line);
+}
+
+@media screen and (max-width: 699px) {
+  .hairgrid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* ── Scroll reveal (homepage) ────────────────────────────────────────────
-   The script in layouts/Page.astro tags targets with [data-reveal] and adds
-   .reveal-on to <html> only when motion is allowed, so without JS or with
-   reduced motion everything is simply visible. It animates `translate`, not
-   `transform`, so a card's own hover transform never fights it. */
-.reveal-on [data-reveal]:not(.is-revealed) {
-  opacity: 0;
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: var(--cac-light);
+  color: var(--cac-deep);
+  font-size: var(--fs-fine);
+  font-weight: 600;
+  line-height: 1.3;
 }
 
-.reveal-on [data-reveal].is-revealed {
-  animation: reveal 560ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both;
+.tag--closed {
+  background: var(--cac-deep);
+  color: var(--cac-white);
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: 0 14px;
+.tag--warn {
+  background: var(--cac-amber);
+  color: var(--cac-ink);
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.cac-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--btn-h);
+  padding: 0 28px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-btn);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.cac-btn--primary {
+  background: var(--cac-amber);
+  color: var(--cac-ink);
+}
+
+.cac-btn--primary:hover {
+  background: var(--cac-amber-hover);
+}
+
+.cac-btn--deep {
+  background: var(--cac-deep);
+  color: var(--cac-white);
+}
+
+.cac-btn--deep:hover {
+  background: var(--cac-ink);
+}
+
+.cac-btn--light {
+  background: var(--cac-white);
+  color: var(--cac-deep);
+}
+
+.cac-btn--light:hover {
+  background: var(--cac-light);
+}
+
+.cac-btn--ghost {
+  background: transparent;
+  color: var(--cac-deep);
+  box-shadow: inset 0 0 0 1.5px var(--cac-line-strong);
+}
+
+.cac-btn--ghost:hover {
+  background: var(--cac-light);
+  box-shadow: inset 0 0 0 1.5px var(--cac-deep);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cac-btn:hover,
+  .cac-btn:focus-visible {
+    transform: translateY(-2px);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .reveal-on [data-reveal] {
-    opacity: 1 !important;
-    animation: none !important;
-  }
+.cac-btn:active {
+  transform: translateY(1px) scale(0.98);
 }
 
-/* main container of entire page */
-.main-container {
+/* ── Chips and pill tabs ────────────────────────────────────────────────── */
+.cac-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--cac-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--cac-white);
+  color: var(--cac-deep);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease;
+}
+
+.cac-chip:hover {
+  border-color: var(--cac-deep);
+}
+
+.cac-chip[aria-pressed="true"] {
+  border-color: var(--cac-deep);
+  background: var(--cac-deep);
+  color: var(--cac-white);
+}
+
+.cac-chip:active {
+  transform: scale(0.97);
+}
+
+.cac-chip__count {
+  font-size: var(--fs-fine);
+  font-weight: 700;
+  color: var(--cac-slate);
+}
+
+.cac-chip[aria-pressed="true"] .cac-chip__count {
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* ── Disclosure (<details>) ─────────────────────────────────────────────── */
+.cac-disclosure > summary {
   display: flex;
-  flex-direction: column;
-  height: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
 }
 
-/* section container inside each section */
-.section-container {
-  max-width: 1280px;
-  margin: 0 auto;
+.cac-disclosure > summary::-webkit-details-marker {
+  display: none;
 }
 
-.mini-nav {
-  max-width: 1280px;
-  margin: -20px auto 12px;
-  margin-top: -20px;
+.cac-disclosure > summary::after {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-right: 4px;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 200ms ease;
 }
 
-.mini-nav a {
-  text-decoration: none;
-  font-size: 12px;
-  line-height: 14px;
-  color: #0E5A66;
+.cac-disclosure[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
 }
 
-a {
-  text-decoration: none;
+/* ── Reveal ─────────────────────────────────────────────────────────────── */
+/* Elements marked [data-reveal] rise 24px and fade in as they enter the
+   screen. layouts/Layout.astro manages it:
+   - only elements BELOW the fold at load get .reveal-pending (opacity 0);
+     anything on screen at load is never hidden;
+   - on entering view, .reveal-pending is swapped for .is-revealing: opacity
+     reaches 1 at 300ms, the rise settles at 500ms;
+   - when it ends, the class is removed, so the element is plain static
+     content and can never be left half-faded.
+   No JS or reduced motion: nothing is ever hidden. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-pending {
+    opacity: 0;
+  }
+
+  .is-revealing {
+    animation: cac-reveal 500ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms) both;
+  }
 }
 
-@media screen and (max-width: 768px) {
-  .mini-nav {
-    margin: -10px 24px 12px;
+@keyframes cac-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }

@@ -1,163 +1,459 @@
 ---
-// How-to: the EPA AQI scale. Levels and colours are EPA's; copy is verbatim.
-// Range text is ink on the three light levels and white on the three dark
-// ones, set at 20px bold (WCAG large text): ink is 5.4–7.5:1 on the light
-// ones, white is 3.6–7.6:1 on the dark ones.
-const levels = [
-  { range: '0–50', category: 'Good', color: '#7DC46A', ink: 'dark' },
-  { range: '51–100', category: 'Moderate', color: '#F6C43C', ink: 'dark' },
-  { range: '101–150', category: 'Unhealthy for Sensitive Groups', color: '#F0993C', ink: 'dark' },
-  { range: '151–200', category: 'Unhealthy', color: '#E8553C', ink: 'light' },
-  { range: '201–300', category: 'Very Unhealthy', color: '#A05EB5', ink: 'light' },
-  { range: '301+', category: 'Hazardous', color: '#8B3A3A', ink: 'light' },
-];
+// HOW TO READ THE AIR — a full-width deep-teal band. One segmented AQI bar;
+// clicking (or hovering) a segment, or moving the slider, updates the panel
+// below it: the AQI value and level on the left, what to do with kids on the
+// right. Levels and guidance come from src/data/aqi-levels.ts.
+// Without JS, every level's guidance is listed.
+import { AQI_MAX, aqiLevels, levelFor } from '../../data/aqi-levels';
+
+const START = 120; // opens on orange: the level where children's plans change
+const startLevel = levelFor(START);
 ---
 
-<section class="cac-section read" aria-labelledby="read-heading">
-  <div class="cac-container">
-    <h2 class="cac-h2" id="read-heading">How to read the air</h2>
-    <p class="cac-intro">
-      Air quality is reported as an AQI number from 0 to 500. Here's what the levels mean.
-    </p>
+<section class="cac-section cac-section--deep air on-dark" aria-labelledby="read-heading">
+  <div class="cac-container" data-aqi data-active={startLevel.id}>
+    <div class="air__top" data-reveal>
+      <div>
+        <span class="eyebrow">The AQI scale</span>
+        <h2 class="cac-h2" id="read-heading">How to read the air</h2>
+        <p class="lede">
+          Air quality is reported as an AQI number from 0 to 500. Here's what the levels mean.
+        </p>
+      </div>
 
-    <!-- TODO: optional future enhancement — show live Seattle AQI here via AirNow API (needs API key + caching). Static scale for now. -->
-    <ol class="aqi" role="list" aria-label="AQI levels">
+      <div class="try" data-aqi-try hidden>
+        <label class="try__label" for="aqi-try">Try an AQI number</label>
+        <input
+          class="try__range"
+          id="aqi-try"
+          type="range"
+          min="0"
+          max={AQI_MAX}
+          step="1"
+          value={START}
+          data-aqi-input
+        />
+        <div class="try__scale" aria-hidden="true"><span>0</span><span>100</span><span>200</span><span>300</span><span>500</span></div>
+      </div>
+    </div>
+
+    <ul class="bar" role="list" aria-label="AQI levels" data-reveal>
       {
-        levels.map((l) => (
-          <li class="aqi__level">
-            <span class={`aqi__seg aqi__seg--${l.ink}`} style={`--level: ${l.color}`}>
-              {l.range}
-            </span>
-            <span class="aqi__cat">{l.category}</span>
+        aqiLevels.map((l) => (
+          <li>
+            <button
+              type="button"
+              class:list={['seg', `seg--${l.ink}`]}
+              style={`--level: ${l.color}`}
+              data-level={l.id}
+              aria-controls="aqi-panel"
+              aria-pressed={l.id === startLevel.id ? 'true' : 'false'}
+            >
+              <span class="seg__num">{l.range}</span>
+              <span class="seg__label">{l.label}</span>
+            </button>
           </li>
         ))
       }
-    </ol>
+    </ul>
 
-    <p class="read__note">
-      Orange (101+) and above is unsafe for young children and other sensitive groups.
+    <div class="panel" id="aqi-panel" aria-live="polite" data-reveal>
+      {
+        aqiLevels.map((l) => (
+          <div class="panel__level" data-panel={l.id} style={`--level: ${l.color}`}>
+            <div class="panel__reading">
+              <p class="panel__value">
+                <span class="sr-only">AQI </span>
+                <span data-aqi-value={l.id}>{l.id === startLevel.id ? START : l.range}</span>
+              </p>
+              <p class="panel__name">
+                <span class="panel__dot" aria-hidden="true" />
+                {l.label}
+              </p>
+            </div>
+            <div class="panel__kids">
+              <h3 class="panel__title">What to do with kids</h3>
+              <ul class="panel__steps">
+                {l.kids.map((k) => (
+                  <li>{k}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="air__note" data-reveal>
+      Orange (101+) and above is unsafe for young children.
+      <a class="textlink" href="https://www.airnow.gov" target="_blank" rel="noopener noreferrer">
+        Check your local air at AirNow<span class="sr-only"> (opens in new tab)</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
     </p>
 
-    <a class="read__button" href="https://www.airnow.gov" target="_blank" rel="noopener">
-      Check your local air quality at AirNow&nbsp;→<span class="sr-only"> (opens in a new tab)</span>
-    </a>
-
-    <p class="read__fineprint">
-      This site shares general information, not medical advice. For current air quality and
-      health guidance, follow AirNow and the Washington State Department of Health.
+    <p class="air__fine">
+      Guidance is a plain-language summary of Washington State Department of Health and Public Health –
+      Seattle &amp; King County advice for child care. This site shares general information, not medical
+      advice. For current air quality and health guidance, follow AirNow and the Washington State
+      Department of Health.
     </p>
   </div>
 </section>
 
+<script>
+  import { aqiLevels, levelFor } from '../../data/aqi-levels';
+
+  const root = document.querySelector<HTMLElement>('[data-aqi]');
+  if (root) {
+    const segs = Array.from(root.querySelectorAll<HTMLButtonElement>('.seg'));
+    const input = root.querySelector<HTMLInputElement>('[data-aqi-input]');
+    const tryWrap = root.querySelector<HTMLElement>('[data-aqi-try]');
+
+    root.classList.add('is-enhanced'); // one panel at a time
+    if (tryWrap) tryWrap.hidden = false;
+
+    let selected = root.dataset.active ?? 'usg';
+
+    const show = (id: string) => {
+      root.dataset.active = id;
+      segs.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.level === id)));
+    };
+
+    const setValue = (v: number) => {
+      const lvl = levelFor(v);
+      const el = root.querySelector<HTMLElement>(`[data-aqi-value="${lvl.id}"]`);
+      if (el) el.textContent = String(v);
+      input?.setAttribute('aria-valuetext', `${v}, ${lvl.label}`);
+    };
+
+    const fromSlider = () => {
+      const v = Number(input!.value);
+      const lvl = levelFor(v);
+      selected = lvl.id;
+      show(lvl.id);
+      setValue(v);
+    };
+
+    segs.forEach((s) => {
+      s.addEventListener('click', () => {
+        const lvl = aqiLevels.find((l) => l.id === s.dataset.level)!;
+        const v = Math.round((lvl.min + Math.min(lvl.max, lvl.min + 100)) / 2);
+        if (input) input.value = String(v);
+        selected = lvl.id;
+        show(lvl.id);
+        setValue(v);
+      });
+      // Hover previews a level; leaving returns to the selected one.
+      s.addEventListener('mouseenter', () => show(s.dataset.level!));
+      s.addEventListener('mouseleave', () => show(selected));
+    });
+
+    input?.addEventListener('input', fromSlider);
+    if (input) setValue(Number(input.value));
+  }
+</script>
+
 <style>
-  .read {
+  /* ------------------------------------------------------------- top row */
+  .air__top {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 24px var(--gap);
+    align-items: end;
+  }
+
+  @media screen and (max-width: 899px) {
+    .air__top {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .try[hidden] {
+    display: none;
+  }
+
+  .try__label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    color: var(--cac-white);
+  }
+
+  /* Track shows the six colours in proportion to their AQI ranges. */
+  .try__range {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .try__range::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #7dc46a 0 10%, #f6c43c 10% 20%, #f0993c 20% 30%, #e8553c 30% 40%, #a05eb5 40% 60%, #8b3a3a 60% 100%);
+  }
+
+  .try__range::-moz-range-track {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #7dc46a 0 10%, #f6c43c 10% 20%, #f0993c 20% 30%, #e8553c 30% 40%, #a05eb5 40% 60%, #8b3a3a 60% 100%);
+  }
+
+  .try__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -9px;
+    border: 3px solid var(--cac-deep);
+    border-radius: 50%;
     background: var(--cac-white);
   }
 
-  /* Mobile first: one row per level, swatch carrying the range. */
-  .aqi {
-    display: grid;
-    gap: 6px;
-    margin-top: 40px;
-    list-style: none;
+  .try__range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--cac-deep);
+    border-radius: 50%;
+    background: var(--cac-white);
   }
 
-  .aqi__level {
-    display: grid;
-    grid-template-columns: 112px 1fr;
-    gap: 16px;
-    align-items: center;
+  .try__range:focus-visible {
+    outline: 3px solid var(--cac-white);
+    outline-offset: 4px;
+    border-radius: 6px;
   }
 
-  .aqi__seg {
-    display: grid;
-    place-items: center;
-    min-height: 48px;
-    border-radius: 10px;
-    background: var(--level);
-    font-size: 1.25rem;
-    font-weight: 700;
+  .try__scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--fs-fine);
+    color: rgb(255 255 255 / 0.7);
     font-variant-numeric: tabular-nums;
   }
 
-  .aqi__seg--dark {
+  /* --------------------------------------------------------------- the bar */
+  /* Six segments, flush. The active one lifts and gets a white outline. */
+  .bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 36px;
+    list-style: none;
+  }
+
+  .seg {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    height: 100%;
+    min-height: 92px;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: 0;
+    background: var(--level);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+
+  .bar li:first-child .seg {
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+
+  .bar li:last-child .seg {
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+
+  .seg--dark {
     color: var(--cac-ink);
   }
 
-  .aqi__seg--light {
+  .seg--light {
     color: var(--cac-white);
   }
 
-  .aqi__cat {
-    font-size: var(--step-0);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--cac-ink);
+  .seg__num {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
-  .read__note {
+  .seg__label {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .seg[aria-pressed="true"] {
+    z-index: 1;
+    box-shadow: 0 0 0 3px var(--cac-white);
+    transform: translateY(-6px);
+  }
+
+  .seg:focus-visible {
+    z-index: 2;
+    outline: 3px solid var(--cac-amber);
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 759px) {
+    .bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bar li .seg,
+    .bar li:first-child .seg,
+    .bar li:last-child .seg {
+      border-radius: 0;
+    }
+
+    .bar li:first-child .seg {
+      border-top-left-radius: var(--radius);
+    }
+
+    .bar li:nth-child(2) .seg {
+      border-top-right-radius: var(--radius);
+    }
+
+    .bar li:nth-child(5) .seg {
+      border-bottom-left-radius: var(--radius);
+    }
+
+    .bar li:last-child .seg {
+      border-bottom-right-radius: var(--radius);
+    }
+
+    .seg[aria-pressed="true"] {
+      transform: none;
+    }
+  }
+
+  /* ----------------------------------------------------------------- panel */
+  .panel {
     margin-top: 28px;
-    max-width: 60ch;
-    font-size: var(--step-1);
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--cac-deep);
+    border-top: 1px solid var(--cac-line-dark);
   }
 
-  .read__button {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 14px 24px;
-    border-radius: 999px;
-    background: var(--cac-deep);
+  .panel__level {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 16px var(--gap);
+    padding-block: 24px;
+    border-bottom: 1px solid var(--cac-line-dark);
+  }
+
+  /* With JS, only the active level. */
+  .is-enhanced .panel__level {
+    display: none;
+  }
+
+  .is-enhanced[data-active="good"] [data-panel="good"],
+  .is-enhanced[data-active="moderate"] [data-panel="moderate"],
+  .is-enhanced[data-active="usg"] [data-panel="usg"],
+  .is-enhanced[data-active="unhealthy"] [data-panel="unhealthy"],
+  .is-enhanced[data-active="very-unhealthy"] [data-panel="very-unhealthy"],
+  .is-enhanced[data-active="hazardous"] [data-panel="hazardous"] {
+    display: grid;
+  }
+
+  .panel__value {
+    font-size: clamp(56px, 6vw, 84px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
     color: var(--cac-white);
-    font-size: var(--step-0);
-    font-weight: 600;
-    text-decoration: none;
+    font-variant-numeric: tabular-nums;
   }
 
-  .read__button:hover {
-    background: var(--cac-ink);
+  .panel__name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: var(--fs-item);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--cac-white);
   }
 
-  .read__fineprint {
-    margin-top: 48px;
-    padding-top: 20px;
-    max-width: 72ch;
-    border-top: 1px solid var(--cac-haze);
-    font-size: var(--step--1);
-    line-height: 1.55;
-    color: var(--cac-slate);
+  .panel__dot {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--level);
+    box-shadow: 0 0 0 2px var(--cac-white);
   }
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+  .panel__title {
+    font-size: var(--fs-small);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cac-amber);
   }
 
-  /* Wide enough for six equal segments with their categories underneath. */
-  @media screen and (min-width: 900px) {
-    .aqi {
-      grid-template-columns: repeat(6, 1fr);
-      gap: 4px;
+  .panel__steps {
+    margin-top: 6px;
+    list-style: none;
+  }
+
+  .panel__steps li {
+    padding-block: 9px;
+    border-bottom: 1px solid var(--cac-line-dark);
+    font-size: var(--fs-body);
+    line-height: 1.45;
+    color: var(--cac-white);
+  }
+
+  .panel__steps li:last-child {
+    border-bottom: 0;
+  }
+
+  @media screen and (max-width: 759px) {
+    .panel__level {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ------------------------------------------------------------------ rest */
+  .air__note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 18px;
+    margin-top: 24px;
+    font-size: var(--fs-body);
+    font-weight: 700;
+    color: var(--cac-white);
+  }
+
+  .air__fine {
+    margin-top: 16px;
+    max-width: 100ch;
+    font-size: var(--fs-fine);
+    line-height: 1.5;
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seg {
+      transition: none;
     }
 
-    .aqi__level {
-      grid-template-columns: none;
-      align-content: start;
-      gap: 12px;
-    }
-
-    .aqi__seg {
-      min-height: 60px;
-    }
-
-    .aqi__cat {
-      padding-inline: 4px;
+    .seg[aria-pressed="true"] {
+      transform: none;
     }
   }
 </style>

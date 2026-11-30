@@ -46,10 +46,10 @@ function wrap(text: string, max: number): string[] {
 }
 
 function CategoryTick({ x, y, payload, width, narrow }: any) {
-  const lines = wrap(String(payload.value), narrow ? 16 : 28);
-  const lh = 17;
+  const lines = wrap(String(payload.value), narrow ? 14 : 26);
+  const lh = 19;
   return (
-    <text x={x - 10} y={y - ((lines.length - 1) * lh) / 2} textAnchor="end" fill={INK} fontSize={narrow ? 13 : 14}>
+    <text x={x - 10} y={y - ((lines.length - 1) * lh) / 2} textAnchor="end" fill={INK} fontSize={16}>
       {lines.map((l, i) => (
         <tspan key={i} x={x - 10} dy={i === 0 ? 4 : lh}>
           {l}
@@ -78,7 +78,7 @@ function makeLabel(seriesKey: string, rows: Row[]) {
         y={y + height / 2}
         dominantBaseline="central"
         fill={quiet ? MUTED : INK}
-        fontSize={13}
+        fontSize={16}
         fontStyle={quiet ? 'italic' : 'normal'}
         fontWeight={quiet ? 400 : 500}
       >
@@ -118,9 +118,9 @@ function ChartTooltip({ active, payload, label, series }: any) {
 
 export default function SurveyChart({ rows, series, narrow, animate, describedBy, title }: Props) {
   const barSize = series.length === 1 ? 20 : series.length === 2 ? 15 : 12;
-  const band = series.length * (barSize + 2) + (narrow ? 22 : 26);
+  const band = series.length * (barSize + 2) + (narrow ? 34 : 30);
   const height = rows.length * band + 36;
-  const yWidth = narrow ? 118 : 210;
+  const yWidth = narrow ? 132 : 240;
 
   return (
     <div className="sx-chart" role="img" aria-label={`${title}. Bar chart; the table below lists every value.`} aria-describedby={describedBy}>
@@ -128,7 +128,7 @@ export default function SurveyChart({ rows, series, narrow, animate, describedBy
         <BarChart
           data={rows}
           layout="vertical"
-          margin={{ top: 4, right: narrow ? 64 : 80, bottom: 4, left: 0 }}
+          margin={{ top: 4, right: narrow ? 72 : 88, bottom: 4, left: 0 }}
           barGap={2}
           barCategoryGap={narrow ? 11 : 13}
         >
@@ -138,7 +138,7 @@ export default function SurveyChart({ rows, series, narrow, animate, describedBy
             domain={[0, 100]}
             ticks={[0, 25, 50, 75, 100]}
             tickFormatter={(v) => `${v}%`}
-            tick={{ fill: MUTED, fontSize: 12 }}
+            tick={{ fill: MUTED, fontSize: 16 }}
             axisLine={false}
             tickLine={false}
           />

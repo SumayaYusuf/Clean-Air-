@@ -1,0 +1,168 @@
+{
+  "_source": "Dittrich, Jones, Yusuf, Hunter, Bierwirth & Lins (2026). Wildfire smoke and childcare: How do licensed providers adapt? International Journal of Disaster Risk Reduction 144, 106362. https://doi.org/10.1016/j.ijdrr.2026.106362 (CC BY). Corrigendum: https://doi.org/10.1016/j.ijdrr.2026.106432",
+  "_note": "All values are copied from the published paper (Table 1, Fig. 2, Fig. 3, Table 2, and Sections 5-6). Percentages are of answers as reported, not recomputed. Do not add values that are not in the paper.",
+
+  "study": {
+    "surveyed": 682,
+    "responses": 134,
+    "fieldDates": "October 5 - November 2, 2023",
+    "languages": ["English", "Spanish", "Somali", "Russian", "Vietnamese"],
+    "sampleFrame": { "childcareCenters": 235, "familyChildcareHomes": 447 },
+    "responseRateInHolcZones": { "childcareCenters": 0.369, "familyChildcareHomes": 0.463 },
+    "analysis": "Chi-square, Fisher's exact, and N-1 two-proportion tests across former HOLC zones B, C and D (p <= 0.1 treated as significant)"
+  },
+
+  "facilitiesByZone": {
+    "_source": "Section 4.1",
+    "childcareCenters": { "A": 3, "B": 59, "C": 54, "D": 33, "Other": 86 },
+    "familyChildcareHomes": { "A": 0, "B": 26, "C": 212, "D": 133, "Other": 76 }
+  },
+
+  "responseRateByZone": {
+    "_source": "Fig. 2 map legend",
+    "_flag": "Fig. 2 shows FCC zone A at 33%, but Section 4.1 says there are 0 FCCs in zone A and that zone A had 3 facilities. Zone A was excluded from analysis. Show A as 'excluded (too few facilities)'.",
+    "childcareCenters": { "B": 0.27, "C": 0.34, "D": 0.29 },
+    "familyChildcareHomes": { "B": 0.24, "C": 0.41, "D": 0.42 }
+  },
+
+  "profile": {
+    "_source": "Table 1",
+    "facilityType": [ { "label": "Family childcare home", "pct": 55 }, { "label": "Childcare center", "pct": 45 } ],
+    "responsesByZone": [ { "label": "Zone B", "pct": 19 }, { "label": "Zone C", "pct": 46 }, { "label": "Zone D", "pct": 35 } ],
+    "role": [ { "label": "Owner", "pct": 41 }, { "label": "Manager", "pct": 26 }, { "label": "Teacher", "pct": 21 }, { "label": "Other", "pct": 12 } ],
+    "yearsInRole": [ { "label": "5+ years", "pct": 87 }, { "label": "1-5 years", "pct": 10 }, { "label": "Less than a year", "pct": 3 } ],
+    "commute": [ { "label": "Five miles or less", "pct": 74 }, { "label": "More than five miles", "pct": 26 } ],
+    "atCapacity": [ { "label": "Yes", "pct": 66 }, { "label": "No", "pct": 34 } ],
+    "affectedOnSmokyDays": [ { "label": "Yes", "pct": 74 }, { "label": "No", "pct": 26 } ]
+  },
+
+  "harm": {
+    "_source": "Table 1 and Section 5.2",
+    "tenPctOrMoreAffectedOutdoors": 46,
+    "tenPctOrMoreAffectedIndoors": 18,
+    "childrenAffectedByLimitedOutdoorTime": 69
+  },
+
+  "monitors": {
+    "_source": "Table 1 and Section 5.4",
+    "_flag": "Table 1 prints outdoor monitor 'No' as 88%; with 'Yes' at 22% it should be 78%. Use 22% yes and 78% no, and note the correction.",
+    "haveIndoorMonitor": 30,
+    "haveOutdoorMonitor": 22,
+    "findIndoorInfoUseful": 44,
+    "findOutdoorInfoUseful": 66
+  },
+
+  "figure3": {
+    "_source": "Fig. 3, Key results from the survey",
+    "a_howTheyFindOut": {
+      "question": "How do you find out about wildfire smoke events?",
+      "data": [
+        { "label": "Television/radio", "pct": 31, "group": "media" },
+        { "label": "Cell phone alert", "pct": 25, "group": "media" },
+        { "label": "Computer alert", "pct": 20, "group": "media" },
+        { "label": "Friend/family", "pct": 8, "group": "interpersonal" },
+        { "label": "Supervisor", "pct": 8, "group": "interpersonal" },
+        { "label": "Child's parent/guardian", "pct": 4, "group": "interpersonal" },
+        { "label": "Do not always find out", "pct": 4, "group": "none" }
+      ]
+    },
+    "b_bestWaysToBeInformed": {
+      "question": "Two best ways to be informed about smoke?",
+      "data": [
+        { "label": "Cell phone alert", "pct": 33, "group": "media" },
+        { "label": "Television/radio", "pct": 22, "group": "media" },
+        { "label": "Computer alert", "pct": 19, "group": "media" },
+        { "label": "Air quality monitor", "pct": 16, "group": "media" },
+        { "label": "Friend/family", "pct": 5, "group": "interpersonal" },
+        { "label": "Child's parent/guardian", "pct": 3, "group": "interpersonal" },
+        { "label": "Supervisor", "pct": 2, "group": "interpersonal" }
+      ]
+    },
+    "c_bestWaysToProtect": {
+      "question": "Two best ways to protect children's health on smoky days",
+      "_flag": "The figure's legend labels 7 options (87% of answers). About 13% of slices are unlabeled in the published figure; show them as 'Other options (not labeled in figure)'.",
+      "data": [
+        { "label": "Bring children inside", "pct": 36 },
+        { "label": "Cancel outdoor time", "pct": 15 },
+        { "label": "Portable air cleaners", "pct": 15 },
+        { "label": "Close windows", "pct": 13 },
+        { "label": "Clean air room", "pct": 4 },
+        { "label": "Masks", "pct": 3 },
+        { "label": "Avoid stove hoods", "pct": 1 },
+        { "label": "Other options (not labeled in figure)", "pct": 13 }
+      ]
+    },
+    "d_whatTheyDoOutdoors": {
+      "question": "What do you do on smoky days when you are outdoors?",
+      "data": [
+        { "label": "Bring children inside", "pct": 44 },
+        { "label": "Cancel outdoor activity", "pct": 35 },
+        { "label": "Masks", "pct": 17 },
+        { "label": "Other", "pct": 4 },
+        { "label": "Nothing", "pct": 0 }
+      ]
+    },
+    "indoorActions": {
+      "_source": "Section 5.5 (current actions indoors; not a pie in Fig. 3)",
+      "data": [
+        { "label": "Close windows", "pct": 27 },
+        { "label": "Portable air cleaners", "pct": 22 },
+        { "label": "Masks", "pct": 7 },
+        { "label": "Clean indoor air room", "pct": 5 },
+        { "label": "Avoid stove hoods", "pct": 7 }
+      ],
+      "building": [
+        { "label": "AC with high-efficiency filter", "pct": 12 },
+        { "label": "Seal doors and windows", "pct": 8 },
+        { "label": "Other AC", "pct": 5 }
+      ]
+    },
+    "e_governmentActions": {
+      "question": "Two most important government actions to protect childcare during wildfire smoke events?",
+      "data": [
+        { "label": "General information", "pct": 24, "group": "information" },
+        { "label": "Funding for air quality monitors", "pct": 17, "group": "information" },
+        { "label": "Phone alerts", "pct": 12, "group": "information" },
+        { "label": "Funding clean indoor space", "pct": 17, "group": "building" },
+        { "label": "Funding portable air cleaners", "pct": 16, "group": "building" },
+        { "label": "Funding building improvements", "pct": 9, "group": "building" },
+        { "label": "Neighborhood clean air centers", "pct": 6, "group": "community" }
+      ],
+      "summary": "53% of answers asked for some form of information (general info, alerts, or monitors)."
+    },
+    "f_buildingChanges": {
+      "question": "What have you done, or are thinking about doing, to your building to reduce smoke exposure?",
+      "_flag": "One 10% slice is unlabeled in the published figure; show it as 'Not labeled in figure'.",
+      "data": [
+        { "label": "High-efficiency windows/doors", "pct": 24 },
+        { "label": "Central AC, high efficiency", "pct": 18 },
+        { "label": "Nothing", "pct": 16 },
+        { "label": "Clean air room", "pct": 10 },
+        { "label": "Other AC", "pct": 9 },
+        { "label": "Increase insulation", "pct": 7 },
+        { "label": "Ductwork", "pct": 6 },
+        { "label": "Not labeled in figure", "pct": 10 }
+      ]
+    }
+  },
+
+  "zoneDifferences": {
+    "_source": "Table 2 and Sections 5.3-5.5, 6.3. The paper reports which comparisons were significant, not zone-by-zone percentages. Show findings as statements with p-values; do not invent per-zone bars.",
+    "significant": [
+      { "question": "How far children commute to the facility", "zones": "B vs D", "p": 0.0174, "plain": "Children travel shorter distances to facilities in zone B than in C and D." },
+      { "question": "Share of kids negatively affected outdoors", "zones": "C vs D (overall chi-square p = 0.047)", "p": 0.0142, "plain": "Zone C providers reported more children negatively affected outdoors." },
+      { "question": "How providers find out a smoke event is affecting them", "zones": "C vs D", "p": 0.1007, "plain": "Zone D providers relied more on interpersonal sources (friends, family, parents) than other zones." },
+      { "question": "Is indoor air quality information useful?", "zones": "B vs D, C vs D", "p": 0.0003, "plain": "Zone D providers valued indoor monitor information more than zones B and C." },
+      { "question": "Is outdoor air quality information useful?", "zones": "B vs C, B vs D", "p": 0.0026, "plain": "Outdoor information usefulness differed between zone B and zones C and D (small counts)." },
+      { "question": "What you do indoors on smoky days", "zones": "C vs D", "p": 0.0499, "plain": "Zone D used more building features; zone C used more behavioral changes." },
+      { "question": "Building changes done or planned", "zones": "B vs C, B vs D", "p": 0.0164, "plain": "No zone B respondent had done or planned advanced building measures, unlike several in C and D." }
+    ],
+    "notSignificant": [
+      "How providers find out about general events",
+      "Having an indoor or outdoor monitor",
+      "Preferred ways to be informed",
+      "Preferred ways to protect children",
+      "Most important government actions"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+---
+// "Show data table": a native <details> (keyboard and screen-reader support
+// built in, works without JS) holding a real <table>.
+interface Props {
+  caption: string;
+  head: string[];
+  rows: (string | number)[][];
+  foot?: (string | number)[][];
+}
+
+const { caption, head, rows, foot = [] } = Astro.props;
+---
+
+<details class="xd-table">
+  <summary>
+    <span class="xd-table__show">Show data table</span>
+    <span class="xd-table__hide">Hide data table</span>
+  </summary>
+  <div class="xd-table__wrap">
+    <table>
+      <caption>{caption}</caption>
+      <thead>
+        <tr>{head.map((h) => <th scope="col">{h}</th>)}</tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((r) => (
+            <tr>
+              {r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}
+            </tr>
+          ))
+        }
+      </tbody>
+      {
+        foot.length > 0 && (
+          <tfoot>
+            {foot.map((r) => (
+              <tr>
+                {r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}
+              </tr>
+            ))}
+          </tfoot>
+        )
+      }
+    </table>
+  </div>
+</details>

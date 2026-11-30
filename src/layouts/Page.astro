@@ -1,103 +1,39 @@
 ---
 import Footer from '@components/Footer.astro';
 import Header from '@components/Header.astro';
-import HomeAirMatters from '@components/home/HomeAirMatters.astro';
-import HomeAsks from '@components/home/HomeAsks.astro';
+import HomeAir from '@components/home/HomeAir.astro';
+import HomeFindings from '@components/home/HomeFindings.astro';
 import HomeHero from '@components/home/HomeHero.astro';
 import HomeReadAir from '@components/home/HomeReadAir.astro';
-import HomeFindings from '@components/home/HomeFindings.astro';
 import HomeResourcesBand from '@components/home/HomeResourcesBand.astro';
-import HomeStart from '@components/home/HomeStart.astro';
 import HomeWho from '@components/home/HomeWho.astro';
 import '../styles/global.css';
 import BaseLayout from './Layout.astro';
 
 interface Props {
-  title: string;
+  title?: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
 ---
 
-<BaseLayout title={title}>
+<!-- Homepage: full-screen hero, then why air quality matters (PM2.5 + AQI),
+     what our research found, who is most affected, and one closing action. -->
+<BaseLayout title={title} description={description}>
   <div class="main-container">
-    <!-- Absolutely positioned, so it still lies over the hero from here,
-         and stays a top-level banner landmark rather than sitting in <main>. -->
+    <!-- Laid over the hero with a transparent bar; a top-level banner landmark. -->
     <Header variant="overlay" />
 
     <main>
       <HomeHero />
-
-      <!-- stakes -> how to read the air -> proof -> who -> what we want -> where to go -->
-      <HomeAirMatters />
+      <HomeAir />
       <HomeReadAir />
       <HomeFindings />
       <HomeWho />
-      <HomeAsks />
-      <HomeStart />
       <HomeResourcesBand />
     </main>
 
-    <section class="footer-section">
-      <Footer />
-    </section>
+    <Footer />
   </div>
 </BaseLayout>
-
-<script>
-  // Scroll reveal for every section below the hero (styles in global.css).
-  // Each item reveals once; items that come into view together stagger, so a
-  // row of cards arrives left to right.
-  const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
-
-  if (motionOK && 'IntersectionObserver' in window) {
-    const targets: Element[] = [];
-
-    // A container's children are the targets, except that lists contribute
-    // their items, and wrappers holding a list are opened up to reach it.
-    const collect = (el: Element) => {
-      for (const child of el.children) {
-        if (child.matches('ul, ol')) targets.push(...child.children);
-        else if (child.querySelector('ul, ol')) collect(child);
-        else targets.push(child);
-      }
-    };
-    document.querySelectorAll('main .cac-container').forEach(collect);
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries
-          .filter((e) => e.isIntersecting)
-          .forEach((e, i) => {
-            (e.target as HTMLElement).style.setProperty('--reveal-delay', `${Math.min(i, 5) * 80}ms`);
-            e.target.classList.add('is-revealed');
-            io.unobserve(e.target);
-          });
-      },
-      { rootMargin: '0px 0px -8% 0px' },
-    );
-
-    for (const t of targets) {
-      t.setAttribute('data-reveal', '');
-      io.observe(t);
-    }
-    document.documentElement.classList.add('reveal-on');
-  }
-</script>
-
-<style>
-  section {
-    padding: 0px 48px;
-  }
-
-  .footer-section {
-    background-color: #0E5A66;
-    color: white;
-  }
-
-  @media screen and (max-width: 768px) {
-    section {
-      padding: 0px;
-    }
-  }
-</style>

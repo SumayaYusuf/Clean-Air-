@@ -1,76 +1,196 @@
 ---
-// Who: themes from the paper. Wording is verbatim.
+// WHO — "Who is most affected". Split layout; three numbered items in a row.
+// Each item is a button that expands one protective tip (smooth height
+// transition). Without JS the tips are simply shown.
 const groups = [
-  { title: "Infants and toddlers", detail: "They breathe faster and their lungs are still developing." },
   {
-    title: "Children with asthma or breathing conditions",
-    detail: "Smoke can worsen symptoms that are already present.",
+    title: 'Infants and toddlers',
+    detail: 'They breathe faster and their lungs are still developing.',
+    tip: 'Keep them in your cleanest room on smoky days. Masks are not recommended for children under 2, so clean indoor air is their protection.',
   },
   {
-    title: "Under-resourced neighborhoods",
-    detail: "Providers in historically redlined areas often have the least support to respond.",
+    title: 'Children with asthma or breathing conditions',
+    detail: 'Smoke can worsen symptoms that are already present.',
+    tip: "Keep each child's asthma action plan and medicine close by, and watch for coughing, wheezing or trouble breathing.",
+  },
+  {
+    title: 'Under-resourced neighborhoods',
+    detail: 'Providers in historically redlined areas often have the least support to respond.',
+    tip: 'A low-cost box-fan filter can clean the air in one room.',
+    link: { href: '/resources?topic=monitors', label: 'Filtration resources' },
   },
 ];
 ---
 
 <section class="cac-section" aria-labelledby="who-heading">
-  <div class="cac-container who">
-    <div class="who__head">
+  <div class="cac-container split">
+    <header class="split__head" data-reveal>
+      <span class="eyebrow">Who</span>
       <h2 class="cac-h2" id="who-heading">Who is most affected</h2>
-      <p class="cac-intro">
-        Wildfire smoke doesn't affect every child — or every childcare setting — equally.
-      </p>
-    </div>
+      <p class="lede">Wildfire smoke doesn't affect every child — or every childcare setting — equally.</p>
+    </header>
 
-    <ul class="who__list" role="list">
+    <ol class="split__body who" role="list" data-who>
       {
-        groups.map((g) => (
-          <li class="who__item">
-            <h3 class="who__title">{g.title}</h3>
-            <p class="who__detail">{g.detail}</p>
+        groups.map((g, i) => (
+          <li class="who__item" data-reveal>
+            <span class="who__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="item-title">{g.title}</h3>
+            <p class="item-text">{g.detail}</p>
+            <button type="button" class="who__toggle" aria-expanded="true" aria-controls={`who-tip-${i}`} hidden>
+              How to protect them
+              <span class="who__chev" aria-hidden="true" />
+            </button>
+            <div class="who__tip" id={`who-tip-${i}`}>
+              <div class="who__tip-inner">
+                <p>
+                  {g.tip}
+                  {g.link && (
+                    <>
+                      {' '}
+                      <a href={g.link.href}>{g.link.label} →</a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
           </li>
         ))
       }
-    </ul>
+    </ol>
   </div>
 </section>
+
+<script>
+  // Collapse the tips and turn the buttons on. Clicking toggles one tip.
+  const root = document.querySelector<HTMLElement>('[data-who]');
+  if (root) {
+    root.classList.add('is-collapsible');
+    root.querySelectorAll<HTMLButtonElement>('.who__toggle').forEach((btn) => {
+      btn.hidden = false;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.addEventListener('click', () => {
+        btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+      });
+    });
+  }
+</script>
 
 <style>
   .who {
     display: grid;
-    gap: 32px;
-  }
-
-  .who__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap);
     list-style: none;
-    border-top: 1px solid var(--cac-haze);
   }
 
   .who__item {
-    padding: 22px 0;
-    border-bottom: 1px solid var(--cac-haze);
+    padding-top: 20px;
+    border-top: 1px solid var(--cac-line);
   }
 
-  .who__title {
-    font-size: var(--step-1);
-    font-weight: 600;
-    line-height: 1.3;
+  /* Large outlined number in mid teal. */
+  .who__num {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    /* Outline without the font's inner overlap lines: a 3px stroke painted
+       under a fill in the section's background colour leaves 1.5px outside. */
+    color: var(--cac-white);
+    -webkit-text-stroke: 3px var(--cac-mid);
+    paint-order: stroke fill;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .who__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--cac-deep);
+    font-size: var(--fs-small);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--cac-amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    cursor: pointer;
   }
 
-  .who__detail {
-    margin-top: 6px;
-    max-width: 52ch;
-    font-size: var(--step-0);
-    line-height: 1.55;
-    color: var(--cac-slate);
+  .who__toggle[hidden] {
+    display: none;
   }
 
-  @media screen and (min-width: 900px) {
+  .who__chev {
+    width: 9px;
+    height: 9px;
+    border-right: 2.5px solid currentColor;
+    border-bottom: 2.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 200ms ease;
+  }
+
+  .who__toggle[aria-expanded="true"] .who__chev {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  /* Smooth height: the grid row animates from 0fr to 1fr. */
+  .who__tip {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 280ms ease;
+  }
+
+  .is-collapsible .who__tip {
+    grid-template-rows: 0fr;
+  }
+
+  .is-collapsible .who__toggle[aria-expanded="true"] + .who__tip {
+    grid-template-rows: 1fr;
+  }
+
+  .who__tip-inner {
+    overflow: hidden;
+  }
+
+  .who__tip-inner p {
+    margin-top: 8px;
+    padding: 14px 0 4px;
+    border-top: 1px solid var(--cac-line);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--cac-ink);
+  }
+
+  .who__tip-inner a {
+    color: var(--cac-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  @media screen and (max-width: 759px) {
     .who {
-      grid-template-columns: 5fr 7fr;
-      gap: 48px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 8px;
+    }
+
+    .who__num {
+      font-size: 48px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .who__tip,
+    .who__chev {
+      transition: none;
     }
   }
 </style>

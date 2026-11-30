@@ -1,129 +1,618 @@
 ---
-// Homepage hero: quiet type on the left, the kids scene (brand/hero-kids.svg)
-// anchored to the lower right. The SVG brings its own blob, wind lines,
-// animation and reduced-motion freeze, so it is inlined, not an <img>.
+// Homepage hero: one screen (min 760px) on #0F5964.
+//  - Text block in the site container, ~88px under the header.
+//  - Wind: soft white gusts across the right half (and two faint ones on the
+//    left), flowing right to left, with two drifting leaves.
+//  - Bottom ~320px, edge to edge: three seamless wave layers, a still green
+//    hill, five kids jumping on it and a ball hopping between kids 3 and 4.
+//  - Scrolling through the hero fades the text and dims the scene (CSS
+//    scroll-driven animation, requestAnimationFrame fallback).
+// Layouts: 1280px+ the kids stand in the right ~43%, beside the text (which
+// keeps its lower rows within 620px); 700-1279px the scene sits under the
+// text; phones show three kids. The hero grows past one screen rather than
+// let text and kids overlap.
 import kidsSource from '../../../brand/hero-kids.svg?raw';
 
-// Inlined, the SVG's <style> applies to the whole page, and its names are
-// generic (drift, wind, ball, soft, ground...). Prefix every id, class and
-// keyframe it defines so nothing leaks out of it or into it.
-const svgNames = [
-  'bgrad', 'ground', 'soft',
-  'bobA', 'bobB', 'drift', 'wind',
-  'k0', 'k1', 'k2', 'k3', 'k4', 'blob1', 'blob2', 'ball', 'arm',
+// ---------------------------------------------------------------- the kids
+// Each child in hero-kids.svg is wrapped in <g transform="translate(...)">
+// and preceded by its ground shadow <ellipse>, whose cy is where its feet
+// are. Pull each child out so it can sit, scale and jump on its own. The
+// file itself is unchanged.
+const kidGroups = kidsSource
+  .split('<g transform="translate(')
+  .slice(1)
+  .map((seg) => '<g transform="translate(' + seg.split(/<ellipse|<\/svg>/)[0])
+  .map((g) => g.replace(/class="arm"/g, 'class="hk-arm"').replace(/class="k(\d)"/g, 'class="hk-k$1"'));
+
+const shadows = [...kidsSource.matchAll(/<ellipse cx="([\d.]+)" cy="([\d.]+)"/g)].map((m) => ({
+  cx: Number(m[1]),
+  feet: Number(m[2]),
+}));
+
+if (kidGroups.length !== 5 || shadows.length !== 5) {
+  throw new Error('HomeHero: expected 5 kids and 5 shadows in brand/hero-kids.svg');
+}
+
+// The tallest child (hair bun + raised arms) is ~110 units; 122 leaves headroom.
+const KID_W = 90;
+const KID_H = 122;
+
+// ---------------------------------------------------------------- the hill
+// Hill top as a function of x (0..1), in a 0..100 viewBox height (0 = top).
+// The same function places the kids' feet, so they always stand on it.
+const hillY = (f: number) =>
+  30 + 9 * Math.sin(2 * Math.PI * 1.15 * f + 0.9) + 4 * Math.sin(2 * Math.PI * 2.6 * f + 0.2);
+// The darker lower band follows the hill line ~20 units further down.
+const bandY = (f: number) => hillY(f) + 20 + 3 * Math.sin(2 * Math.PI * 1.7 * f + 1);
+
+const contour = (fn: (f: number) => number) =>
+  'M0,' +
+  fn(0).toFixed(2) +
+  Array.from({ length: 200 }, (_, i) => {
+    const x = (i + 1) * 5;
+    return ` L${x},${fn(x / 1000).toFixed(2)}`;
+  }).join('') +
+  ' V100 H0 Z';
+
+const hillPath = contour(hillY);
+const bandPath = contour(bandY);
+
+// Height of the hill top above the hill's bottom edge, as a % of the hill box.
+const standAt = (xPct: number) => `${(100 - hillY(xPct / 100)).toFixed(2)}%`;
+
+// Kid centres (% of the screen width) per layout:
+//   w: 1280px+, beside the text   s: 700-1279px, under the text
+//   m: phones, the middle three (null = hidden on phones)
+// Durations and delays differ so nobody jumps in sync; `depth` scales the
+// cursor parallax (nearer kids move a little more).
+const placements = [
+  { w: 57, s: 42, m: null, dur: 2.1, delay: 0, depth: 0.6 },
+  { w: 65.5, s: 53, m: 18, dur: 1.9, delay: 0.55, depth: 0.8 },
+  { w: 74, s: 64, m: 46, dur: 2.3, delay: 1.1, depth: 1 },
+  { w: 87, s: 81, m: 80, dur: 2.0, delay: 0.3, depth: 0.85 },
+  { w: 95.5, s: 92, m: null, dur: 2.2, delay: 0.85, depth: 0.7 },
 ];
-const kidsSvg = kidsSource
-  .replace(new RegExp(`\\b(${svgNames.join('|')})\\b`, 'g'), 'hk-$1')
-  .replace('<svg ', '<svg focusable="false" ');
+
+const kids = placements.map((p, i) => {
+  const { cx, feet } = shadows[i];
+  return {
+    svg: kidGroups[i],
+    viewBox: `${(cx - KID_W / 2).toFixed(1)} ${(feet - KID_H).toFixed(1)} ${KID_W} ${KID_H}`,
+    phone: p.m !== null,
+    style: [
+      `--xw: ${p.w}%`,
+      `--bw: ${standAt(p.w)}`,
+      `--xs: ${p.s}%`,
+      `--bs: ${standAt(p.s)}`,
+      p.m !== null ? `--xm: ${p.m}%` : '',
+      p.m !== null ? `--bm: ${standAt(p.m)}` : '',
+      `--dur: ${p.dur}s`,
+      `--depth: ${p.depth}`,
+      // Negative delay: already mid-loop on load, still staggered.
+      `--delay: -${p.delay}s`,
+    ]
+      .filter(Boolean)
+      .join('; '),
+  };
+});
+
+// ---------------------------------------------------------------- the ball
+// The ball hops back and forth in the open ground between kids 3 and 4
+// (index 2 and 3), taking off from and landing on the hill line, and never
+// crossing into either child.
+//
+// Measured in the browser: kid 3's painted right edge (arms and landing
+// squash included) sits 0.332 x kid height right of its centre, and kid 4's
+// left edge 0.308 x kid height left of its centre. The envelopes below add
+// the extra squash of a click "boost" landing on top of a normal one.
+const KID3_REACH = 0.37;
+const KID4_REACH = 0.34;
+const BALL_CLEAR = 4; // px each side; also covers the ~1px parallax difference
+
+// Each band is solved at its narrowest width, where the kids take up the
+// most of the screen (kid height / width is largest there); wider screens
+// only add room. kidH mirrors --kid-h in the CSS; ball mirrors --bs.
+type Band = { min: number; kidH: number; ball: number; a: number; b: number };
+const [k3, k4] = [placements[2], placements[3]];
+const bands: Band[] = [
+  { min: 320, kidH: 112, ball: 0.15, a: k3.m ?? 0, b: k4.m ?? 0 }, // phone, below 361px
+  { min: 361, kidH: 0.31 * 361, ball: 0.15, a: k3.m ?? 0, b: k4.m ?? 0 }, // phone
+  { min: 700, kidH: 140, ball: 0.08, a: k3.s, b: k4.s },
+  { min: 800, kidH: 140, ball: 0.1, a: k3.s, b: k4.s },
+  { min: 900, kidH: 140, ball: 0.15, a: k3.s, b: k4.s },
+  { min: 1280, kidH: 0.11 * 1280, ball: 0.15, a: k3.w, b: k4.w }, // --kid-h is 11vw from here
+];
+
+const ballStyle = bands
+  .flatMap((band, i) => {
+    const pct = (px: number) => (px / band.min) * 100;
+    const half = (band.kidH * band.ball * 1.14) / 2; // 1.14: landing squash
+    let l = band.a + pct(KID3_REACH * band.kidH + BALL_CLEAR + half);
+    let r = band.b - pct(KID4_REACH * band.kidH + BALL_CLEAR + half);
+    // Too tight to travel: hop in place in the middle of the gap.
+    if (r < l) l = r = (l + r) / 2;
+    const hl = 100 - hillY(l / 100);
+    const hr = 100 - hillY(r / 100);
+    // The ball starts at the box's top-left, so the hill must fall left to right.
+    if (hr > hl) throw new Error('HomeHero: the ball box assumes the hill falls from kid 3 to kid 4');
+    return [
+      `--bl${i}: ${l.toFixed(2)}%`,
+      `--bw${i}: ${(r - l).toFixed(2)}%`,
+      // The box spans both landing points; the ball travels corner to corner.
+      `--bb${i}: ${Math.min(hl, hr).toFixed(2)}%`,
+      `--bh${i}: ${Math.abs(hl - hr).toFixed(2)}%`,
+      `--bs${i}: ${band.ball}`,
+    ];
+  })
+  .join('; ');
+
+// ---------------------------------------------------------------- the waves
+// Each layer is one path, 2000 units wide, drawn at 200% of the screen. The
+// curve is a sum of two sines with a whole number of cycles per 1000 units,
+// and the second half is the first half's segments shifted by 1000, so the
+// two halves are identical and sliding left by 50% loops with no seam.
+//
+// The crest band is drawn 1:1 in pixels (viewBox height = CSS height), so
+// `height` is the real crest-to-trough height. Below the band the path keeps
+// going straight down; its layer clips it 40px below the hero's bottom edge.
+const WAVE_DEPTH = 3000;
+
+const wave = (c1: number, c2: number, mix: number, phase: number, height: number) => {
+  const band = height + 4;
+  const k1 = (2 * Math.PI * c1) / 1000;
+  const k2 = (2 * Math.PI * c2) / 1000;
+  const f = (x: number) => Math.sin(k1 * x + phase) + mix * Math.sin(k2 * x + 2 * phase);
+  const df = (x: number) => k1 * Math.cos(k1 * x + phase) + mix * k2 * Math.cos(k2 * x + 2 * phase);
+
+  // Scale so crest to trough is exactly `height` px, centred in the band.
+  const samples = Array.from({ length: 2001 }, (_, i) => f(i / 2));
+  const max = Math.max(...samples);
+  const min = Math.min(...samples);
+  const s = height / (max - min);
+  const y = (x: number) => band / 2 - (f(x) - (max + min) / 2) * s;
+  const dy = (x: number) => -df(x) * s;
+
+  // Cubic Hermite segments from the exact slope: smooth at any zoom.
+  const STEP = 25;
+  const n = (v: number) => String(Math.round(v * 100) / 100);
+  const half = (dx: number) => {
+    let d = '';
+    for (let x = 0; x < 1000; x += STEP) {
+      const x1 = x + STEP;
+      d +=
+        ` C${n(dx + x + STEP / 3)},${n(y(x) + (dy(x) * STEP) / 3)}` +
+        ` ${n(dx + x1 - STEP / 3)},${n(y(x1) - (dy(x1) * STEP) / 3)}` +
+        ` ${n(dx + x1)},${n(y(x1))}`;
+    }
+    return d;
+  };
+
+  return { band, d: `M0,${n(y(0))}${half(0)}${half(1000)} V${WAVE_DEPTH} H0 Z` };
+};
+
+// Back to front: taller and longer, then lower and shorter (20 / 16 / 12px).
+const waves = [
+  { cls: 'back', ...wave(2, 5, 0.3, 0.4, 20) },
+  { cls: 'mid', ...wave(3, 7, 0.25, 1.7, 16) },
+  { cls: 'front', ...wave(4, 9, 0.2, 2.9, 12) },
+];
+
+// ----------------------------------------------------------------- the wind
+// Drawn right to left (so the gusts flow toward the left, with the leaves) in
+// a 1000 x 600 box stretched over the hero. pathLength makes every line's
+// dash pattern the same size whatever its real length. `phone` lines stay on
+// small screens.
+const wind = [
+  { d: 'M1030,118 C940,96 860,150 770,130 S630,98 570,124', w: 2.5, o: 0.3, dur: 8, delay: -1, phone: true },
+  { d: 'M1030,196 C950,178 880,220 800,206 S690,176 630,200', w: 2, o: 0.22, dur: 10, delay: -6 },
+  {
+    d: 'M1020,262 C940,246 860,288 770,272 C710,262 668,252 660,226 C652,200 690,192 702,214 C712,232 690,246 674,236',
+    w: 3,
+    o: 0.26,
+    dur: 9,
+    delay: -3.5,
+    phone: true,
+  },
+  { d: 'M1030,322 C960,306 890,340 810,328 S710,302 650,320', w: 2, o: 0.18, dur: 11, delay: -8 },
+  {
+    d: 'M990,70 C930,58 866,86 806,78 C764,72 738,60 742,40 C746,22 772,24 774,42 C776,56 760,62 750,54',
+    w: 2.5,
+    o: 0.24,
+    dur: 7,
+    delay: -2,
+  },
+  // Faint, on the left, above the waves.
+  { d: 'M360,338 C290,324 220,352 140,340 S30,318 -30,334', w: 2, o: 0.18, dur: 10, delay: -4, left: true },
+  { d: 'M300,372 C240,364 170,386 90,378 S10,362 -30,370', w: 2, o: 0.18, dur: 8.5, delay: -7, left: true },
+];
+
+const AIRNOW = 'https://fire.airnow.gov';
+const DOI = 'https://doi.org/10.1016/j.ijdrr.2026.106362';
 ---
 
-<section class="hero" aria-labelledby="hero-heading" data-hero>
-  <div class="hero__inner">
-    <div class="hero__text">
-      <p class="hero__eyebrow">Smoke-ready childcare</p>
+<section class="hero on-dark" aria-labelledby="hero-heading" data-hero>
+  <!-- Wind and leaves: decorative, behind everything. -->
+  <div class="hero__air" aria-hidden="true">
+    <svg class="wind" viewBox="0 0 1000 600" preserveAspectRatio="none" focusable="false">
+      <g class="wind__sway">
+        {
+          wind.map((l) => (
+            <path
+              class:list={['wind__line', { 'wind__line--desk': !l.phone, 'wind__line--left': l.left }]}
+              d={l.d}
+              pathLength={600}
+              style={`--sw: ${l.w}px; --so: ${l.o}; --dur: ${l.dur}s; --delay: ${l.delay}s`}
+            />
+          ))
+        }
+      </g>
+    </svg>
+    <span class="leaf leaf--1" style="--top: 24%; --dur: 13s; --delay: -4s">
+      <span class="leaf__y"><svg class="leaf__svg" viewBox="0 0 24 14" width="22" height="13" focusable="false"><path d="M1 7C6 0 17 0 23 7C17 14 6 14 1 7Z" fill="#F2A93B"></path><path d="M3 7H20" stroke="#C9832A" stroke-width="1.2" stroke-linecap="round"></path></svg></span>
+    </span>
+    <span class="leaf leaf--2" style="--top: 46%; --dur: 15s; --delay: -11s">
+      <span class="leaf__y"><svg class="leaf__svg" viewBox="0 0 24 14" width="18" height="11" focusable="false"><path d="M1 7C6 0 17 0 23 7C17 14 6 14 1 7Z" fill="#7FD3C9"></path><path d="M3 7H20" stroke="#5BB3A8" stroke-width="1.2" stroke-linecap="round"></path></svg></span>
+    </span>
+  </div>
+
+  <div class="hero__text" data-hero-text>
+    <div class="hero__inner">
+      <p class="hero__eyebrow">Smoke-ready childcare · Seattle</p>
       <h1 class="hero__title" id="hero-heading">
-        <span class="hero__line">Every child deserves</span>
-        <span class="hero__accent">clean air</span>
+        Every child deserves <span class="hero__accent">clean air</span>
       </h1>
-      <p class="hero__sub">Know the risk. Take action. Find funding and tools.</p>
+      <p class="hero__sub">
+        Wildfire smoke is now part of Seattle summers. We help childcare providers know when the
+        air is unsafe for kids, what to do about it, and where to find funding for purifiers and
+        monitors.
+      </p>
       <div class="hero__actions">
-        <a class="hero__primary" href="/resources">Get resources</a>
-        <!-- TODO: point at the Research page once it exists -->
-        <a class="hero__link" href="#research">Read the research →</a>
+        <a class="hero__btn" href="/resources">Get resources</a>
+        <a class="hero__link" href="/research">Read the research →</a>
       </div>
+      <ul class="hero__pills" role="list">
+        <li>
+          <a class="hero__pill" href={AIRNOW} target="_blank" rel="noopener">
+            Check today’s air <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </li>
+        <li><a class="hero__pill" href="/resources?topic=take-action">What to do on smoky days</a></li>
+        <li><a class="hero__pill" href="/resources?topic=funding">Free filters &amp; funding</a></li>
+      </ul>
+      <p class="hero__cred">
+        Built from our survey of 134 licensed Seattle childcare providers, published in the
+        <a href={DOI}>International Journal of Disaster Risk Reduction</a> (2026).
+      </p>
     </div>
   </div>
 
-  <div class="hero__kids" set:html={kidsSvg} />
+  <div class="scene-wrap" data-hero-scene>
+    <!-- Decorative: hidden from assistive tech as a whole. -->
+    <div class="scene" aria-hidden="true" data-scene>
+      <div class="scene__waves">
+        {
+          waves.map((w) => (
+            <div class={`wave wave--${w.cls}`} style={`--band: ${w.band}px`}>
+              <svg
+                viewBox={`0 0 2000 ${w.band}`}
+                preserveAspectRatio="none"
+                overflow="visible"
+                focusable="false"
+              >
+                <path d={w.d} />
+              </svg>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="hill">
+        <svg class="hill__shape" viewBox="0 0 1000 100" preserveAspectRatio="none" focusable="false">
+          <path d={hillPath} fill="#3AA88B" />
+          <path d={bandPath} fill="#2F9479" />
+        </svg>
+
+        {
+          kids.map((k, i) => (
+            <div class:list={['kid', `kid--${i}`, { 'kid--desktop-only': !k.phone }]} style={k.style} data-kid>
+              <span class="kid__shadow" />
+              <div class="kid__px">
+                <div class="kid__boost">
+                  <svg class="kid__fig" viewBox={k.viewBox} focusable="false" set:html={k.svg} />
+                </div>
+              </div>
+            </div>
+          ))
+        }
+
+        <div class="ball" style={ballStyle}>
+          <div class="ball__x">
+            <div class="ball__y">
+              <svg class="ball__svg" viewBox="0 0 28 28" focusable="false">
+                <circle cx="14" cy="14" r="12" fill="#E3F5F7" />
+                <path d="M2 14 h24" stroke="#EC6A42" stroke-width="3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- One real control over the decorative scene. Click/tap near a child to
+         make that child jump; Enter or Space makes them all jump. Added by
+         the script, so it never appears without JS. -->
+    <button type="button" class="scene__button" aria-label="Make the kids jump" data-jump hidden></button>
+  </div>
 </section>
 
 <script>
-  // Only job: stop the scene's animation while the hero is off screen.
   const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const scene = document.querySelector<HTMLElement>('[data-scene]');
+  const button = document.querySelector<HTMLButtonElement>('[data-jump]');
+  const kids = Array.from(document.querySelectorAll<HTMLElement>('[data-kid]'));
+  const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)');
+
+  // ---- scroll fade ---------------------------------------------------------
+  // CSS scroll-driven animations do the fade where supported. Elsewhere this
+  // sets --hp (0 -> 1 over the first 60% of the hero) for the CSS fallback.
+  // Either way, once the text has faded it stops taking clicks.
+  if (hero) {
+    const sda = CSS.supports('animation-timeline: view()');
+    if (!sda) hero.classList.add('is-js-fade');
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const p = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.6)));
+      if (!sda && motionOK.matches) hero.style.setProperty('--hp', p.toFixed(3));
+      hero.classList.toggle('is-faded', motionOK.matches && p > 0.92);
+    };
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) requestAnimationFrame(update);
+        ticking = true;
+      },
+      { passive: true },
+    );
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+
+  // Stop the scene's animation while the hero is off screen.
   if (hero && 'IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       hero.classList.toggle('is-paused', !entry.isIntersecting);
     }).observe(hero);
   }
+
+  if (scene && button) {
+    button.hidden = false;
+
+    // ---- extra-high jump --------------------------------------------------
+    const boost = (kid: HTMLElement, delay = 0) => {
+      if (!motionOK.matches) return;
+      const el = kid.querySelector<HTMLElement>('.kid__boost');
+      if (!el) return;
+      window.setTimeout(() => {
+        el.classList.remove('is-boost');
+        void el.offsetWidth; // restart the animation if it is already running
+        el.classList.add('is-boost');
+      }, delay);
+    };
+    kids.forEach((k) =>
+      k.querySelector('.kid__boost')?.addEventListener('animationend', (e) => {
+        if ((e as AnimationEvent).animationName.includes('boost')) (e.currentTarget as HTMLElement).classList.remove('is-boost');
+      }),
+    );
+
+    const visibleKids = () => kids.filter((k) => k.offsetParent !== null);
+
+    button.addEventListener('click', (e) => {
+      const list = visibleKids();
+      // Keyboard activation has no pointer position: everyone jumps.
+      if (e.detail === 0) {
+        list.forEach((k, i) => boost(k, i * 90));
+        return;
+      }
+      // Pointer: the child nearest the click.
+      let nearest: HTMLElement | null = null;
+      let best = Infinity;
+      for (const k of list) {
+        const r = k.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+        if (d < best) {
+          best = d;
+          nearest = k;
+        }
+      }
+      if (nearest) boost(nearest);
+    });
+
+    // ---- cursor parallax ----------------------------------------------------
+    let frame = 0;
+    button.addEventListener('pointermove', (e) => {
+      if (!motionOK.matches || e.pointerType !== 'mouse') return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const r = scene.getBoundingClientRect();
+        const nx = ((e.clientX - r.left) / r.width - 0.5) * 2; // -1..1
+        const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+        scene.style.setProperty('--mx', nx.toFixed(3));
+        scene.style.setProperty('--my', ny.toFixed(3));
+      });
+    });
+    button.addEventListener('pointerleave', () => {
+      scene.style.setProperty('--mx', '0');
+      scene.style.setProperty('--my', '0');
+    });
+  }
 </script>
 
 <style>
+  /* ------------------------------------------------------------------ frame */
+  /* 1280px+: the text spans both rows (it may sit beside the kids); the
+     scene is the bottom 320px. Narrower: text, then the scene below it. */
   .hero {
+    --kid-h: clamp(140px, 11vw, 180px);
+    --scene-h: 320px;
+
     position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) var(--scene-h);
+    min-height: max(760px, 100vh);
+    min-height: max(760px, 100svh);
     overflow: hidden;
-    background: #0e5a66;
-    color: #ffffff;
+    background: #0f5964;
+    color: var(--cac-white);
   }
 
-  /* ------------------------------------------------------------- text side */
-  /* Sized by its content, not the viewport. The header is laid over the top
-     72px; the text block centres in the space below it as one group. */
-  .hero__inner {
+  /* ------------------------------------------------------------------ wind */
+  .hero__air {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .wind {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .wind__sway {
+    animation: hero-wind-sway 10s ease-in-out infinite alternate;
+  }
+
+  .wind__line {
+    fill: none;
+    stroke: #fff;
+    stroke-width: var(--sw);
+    stroke-opacity: var(--so);
+    stroke-linecap: round;
+    stroke-dasharray: 180 420;
+    vector-effect: non-scaling-stroke;
+    animation: hero-gust var(--dur) var(--delay) linear infinite;
+  }
+
+  @keyframes hero-gust {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -600;
+    }
+  }
+
+  @keyframes hero-wind-sway {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(-18px, 6px);
+    }
+  }
+
+  /* Leaves: drift right to left across the hero, bobbing and turning. */
+  .leaf {
+    position: absolute;
+    top: var(--top);
+    left: 0;
+    animation: hero-leaf-x var(--dur) var(--delay) linear infinite;
+  }
+
+  .leaf__y {
+    display: block;
+    animation: hero-leaf-y 3.4s ease-in-out infinite alternate;
+  }
+
+  .leaf__svg {
+    display: block;
+    animation: hero-leaf-spin 4.5s linear infinite;
+  }
+
+  .leaf--2 .leaf__svg {
+    animation-duration: 6s;
+    animation-direction: reverse;
+  }
+
+  @keyframes hero-leaf-x {
+    from {
+      transform: translateX(calc(100vw + 40px));
+    }
+    to {
+      transform: translateX(-60px);
+    }
+  }
+
+  @keyframes hero-leaf-y {
+    from {
+      transform: translateY(-14px);
+    }
+    to {
+      transform: translateY(18px);
+    }
+  }
+
+  @keyframes hero-leaf-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ------------------------------------------------------------------- text */
+  .hero__text {
     position: relative;
     z-index: 2;
-    display: flex;
-    align-items: center;
-    max-width: 1280px;
-    min-height: 500px;
+    grid-row: 1 / span 2;
+    grid-column: 1;
+    align-self: start;
+    /* 76px header + ~88px; the bottom keeps clear of the hill on the left. */
+    padding: 164px 0 145px;
+  }
+
+  .hero.is-faded .hero__text {
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    max-width: 1320px;
     margin: 0 auto;
-    padding: 96px 24px 64px;
+    padding-inline: var(--gutter);
   }
 
-  .hero__text {
-    max-width: 640px;
-  }
-
-  /* 18px at weight 600 would be 4.45:1 on deep teal, just under AA for
-     normal text. 19px at 700 counts as large text (3:1), so it passes. */
   .hero__eyebrow {
-    color: #9ccbd3;
-    font-size: 19px;
+    color: #9ed9d3;
+    font-size: 20px;
     font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 0.16em;
     line-height: 1.3;
     text-transform: uppercase;
   }
 
   .hero__title {
-    margin-top: 18px;
-    font-size: clamp(2.5rem, 4.5vw, 4.6rem);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    max-width: 820px;
+    margin-top: 14px;
+    font-size: clamp(56px, 6.8vw, 100px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
   }
 
-  /* Both spans are plain inline text on the headline's baseline grid: no
-     decoration, border or pseudo-element may draw through them. */
-  .hero__line,
   .hero__accent {
-    text-decoration: none;
-    border: 0;
-  }
-
-  .hero__line::before,
-  .hero__line::after,
-  .hero__accent::before,
-  .hero__accent::after {
-    content: none;
-  }
-
-  .hero__line {
-    display: block;
-  }
-
-  /* Amber on deep teal: 3.9:1, AA for text this large */
-  .hero__accent {
-    color: #f2a93b;
+    color: var(--cac-amber);
     white-space: nowrap;
   }
 
   .hero__sub {
-    margin-top: 22px;
-    max-width: 36ch;
-    color: #e3f5f7;
-    font-size: 1.35rem;
-    font-weight: 400;
-    line-height: 1.45;
+    max-width: 700px;
+    margin-top: 20px;
+    color: #e3f4f2;
+    font-size: 25px;
+    line-height: 1.5;
   }
 
   .hero__actions {
@@ -131,131 +620,698 @@ const kidsSvg = kidsSource
     flex-wrap: wrap;
     align-items: center;
     gap: 12px 28px;
-    margin-top: 34px;
+    margin-top: 28px;
   }
 
-  /* Ink teal on amber: 6.1:1 */
-  .hero__primary {
+  .hero__btn {
     display: inline-flex;
     align-items: center;
-    min-height: 48px;
-    padding: 0 26px;
+    padding: 18px 32px;
     border-radius: 999px;
-    background: #f2a93b;
-    color: #0b3b43;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 150ms ease;
+    background: var(--cac-amber);
+    color: #0b2e35;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.1;
+    transition:
+      background-color 150ms ease,
+      transform 150ms ease;
   }
 
-  .hero__primary:hover {
-    background: #f5bb62;
+  .hero__btn:hover {
+    background: var(--cac-amber-hover);
+  }
+
+  .hero__btn:active {
+    transform: scale(0.98);
   }
 
   .hero__link {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: #ffffff;
-    font-size: 1.0625rem;
-    font-weight: 600;
+    color: var(--cac-white);
+    font-size: 21px;
+    font-weight: 700;
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.45);
+    text-decoration-color: rgb(255 255 255 / 0.5);
     text-decoration-thickness: 2px;
-    text-underline-offset: 6px;
+    text-underline-offset: 7px;
+    transition: text-decoration-color 150ms ease;
   }
 
   .hero__link:hover {
-    text-decoration-color: #ffffff;
+    text-decoration-color: var(--cac-white);
   }
 
-  .hero__primary:focus-visible,
-  .hero__link:focus-visible {
-    outline: 2px solid #ffffff;
-    outline-offset: 3px;
+  .hero__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 760px;
+    margin-top: 20px;
+    list-style: none;
+  }
+
+  .hero__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 20px;
+    border: 1px solid rgb(255 255 255 / 0.35);
     border-radius: 999px;
+    color: var(--cac-white);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease;
   }
 
-  .hero__link:focus-visible {
-    border-radius: 4px;
+  .hero__pill:hover {
+    border-color: var(--cac-white);
+    background: rgb(255 255 255 / 0.1);
   }
 
-  /* ------------------------------------------------------------ kids scene */
-  /* Right 45%, sitting on the hero's bottom edge. Capped at the SVG's own
-     760px so on wide screens it stays shorter (460px) than the hero. */
-  .hero__kids {
+  .hero__cred {
+    max-width: 680px;
+    margin-top: 18px;
+    color: rgb(255 255 255 / 0.8);
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .hero__cred a {
+    color: var(--cac-white);
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0.5);
+    text-underline-offset: 3px;
+  }
+
+  .hero__cred a:hover {
+    text-decoration-color: var(--cac-white);
+  }
+
+  .hero__text :focus-visible {
+    outline: 3px solid var(--cac-white);
+    outline-offset: 3px;
+  }
+
+  /* ------------------------------------------------------------------ scene */
+  .scene-wrap {
+    position: relative;
+    z-index: 1;
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .scene {
+    --mx: 0;
+    --my: 0;
+
     position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Transparent control over the scene; its focus ring outlines the scene. */
+  .scene__button {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .scene__button[hidden] {
+    display: none;
+  }
+
+  .scene__button:focus-visible {
+    outline: 3px solid var(--cac-white);
+    outline-offset: -6px;
+    border-radius: 12px;
+  }
+
+  /* The wave strips are 200% wide, so they are clipped here; the kids are
+     not, so a jump can rise a little above the scene's top edge. */
+  .scene__waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  /* One layer per wave. Its top is the crest band (centred on --crest); it
+     runs 40px past the hero's bottom edge and clips the path there, so no
+     edge of the shape is ever on screen. The layer bobs; its path drifts. */
+  .wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--crest) - var(--band) / 2);
+    bottom: -40px;
+    overflow: hidden;
+    animation: hero-wave-bob ease-in-out infinite;
+  }
+
+  /* 200% of the layer at every width: the global `svg { max-width: 100% }`
+     reset would otherwise cap it at 100%, and the slide would leave the
+     right half of the screen empty. */
+  .wave svg {
+    display: block;
+    width: 200%;
+    min-width: 200%;
+    max-width: none;
+    height: var(--band);
+    animation: hero-wave-drift linear infinite;
+  }
+
+  .wave--back {
+    --crest: 20%;
+
+    opacity: 0.7;
+    animation-duration: 11s;
+    animation-delay: -3s;
+  }
+
+  .wave--back path {
+    fill: #1a7782;
+  }
+
+  .wave--back svg {
+    animation-duration: 45s;
+  }
+
+  .wave--mid {
+    --crest: 33%;
+
+    animation-duration: 9s;
+    animation-delay: -6.5s;
+  }
+
+  .wave--mid path {
+    fill: #146470;
+  }
+
+  .wave--mid svg {
+    animation-duration: 65s;
+  }
+
+  .wave--front {
+    --crest: 45%;
+
+    animation-duration: 7s;
+    animation-delay: -1.5s;
+  }
+
+  .wave--front path {
+    fill: #165f69;
+  }
+
+  .wave--front svg {
+    animation-duration: 90s;
+  }
+
+  @keyframes hero-wave-drift {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes hero-wave-bob {
+    0%,
+    100% {
+      transform: translateY(-4px);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  /* The hill box: kids and ball are positioned in it, so "bottom: X%" is
+     measured in the same units as the hill's own viewBox. It does not move. */
+  .hill {
+    position: absolute;
+    left: 0;
     right: 0;
     bottom: 0;
-    z-index: 1;
-    width: min(45%, 760px);
-    pointer-events: none;
-    /* The SVG's blob runs past its top edge and its wind lines (from 18% in)
-       and ground (from 8%) start abruptly on the left, so those edges would
-       cut hard into the teal. Mask = top fade ∩ (wide left fade ∪ the
-       bottom strip with the kids, which keeps a narrow left fade only).
-       The kids sit below 70% and right of 13%. */
-    --fade-top: linear-gradient(to bottom, transparent, #000 30%);
-    --fade-left: linear-gradient(to right, transparent 10%, #000 30%);
-    --kids-strip: linear-gradient(to bottom, transparent 68%, #000 72%);
-    --fade-ground: linear-gradient(to right, transparent 6%, #000 12%);
-    -webkit-mask-image: var(--fade-top), var(--fade-left), var(--kids-strip), var(--fade-ground);
-    -webkit-mask-composite: source-in, source-over, source-in;
-    mask-image: var(--fade-top), var(--fade-left), var(--kids-strip), var(--fade-ground);
-    mask-composite: intersect, add, intersect;
+    height: 56%;
   }
 
-  .hero__kids :global(svg) {
+  .hill__shape {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: auto;
+    max-width: none;
+    height: 100%;
   }
 
-  .hero.is-paused .hero__kids :global(*) {
+  /* ------------------------------------------------------------------- kids */
+  /* Layers, outermost first: .kid places the child on the hill; .kid__px
+     follows the cursor; .kid__boost does the extra-high jump; .kid__fig does
+     the looping jump. All transform-only. */
+  .kid {
+    --x: var(--xw);
+    --b: var(--bw);
+
+    position: absolute;
+    left: var(--x);
+    /* Feet sink 3px into the grass. */
+    bottom: calc(var(--b) - 3px);
+    width: calc(var(--kid-h) * 0.738);
+    height: var(--kid-h);
+    transform: translateX(-50%);
+  }
+
+  .kid__px,
+  .kid__boost {
+    width: 100%;
+    height: 100%;
+  }
+
+  .kid__px {
+    transform: translate(calc(var(--mx) * var(--depth) * 10px), calc(var(--my) * var(--depth) * 4px));
+    transition: transform 300ms ease-out;
+  }
+
+  .kid__boost {
+    transform-origin: 50% 100%;
+  }
+
+  .kid__boost.is-boost {
+    animation: hero-boost 900ms both;
+  }
+
+  .kid__fig {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform-origin: 50% 100%;
+    animation: hero-jump var(--dur) var(--delay) infinite;
+  }
+
+  /* Raised arms stretch up at the top of the jump (kids with an arm group). */
+  .kid :global(.hk-arm) {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: hero-arms var(--dur) var(--delay) infinite;
+  }
+
+  .kid__shadow {
+    position: absolute;
+    left: 20%;
+    bottom: -3px;
+    width: 60%;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cac-ink);
+    opacity: 0.35;
+    animation: hero-shadow var(--dur) var(--delay) infinite;
+  }
+
+  /* Crouch, rise ~30px (ease-out), fall (ease-in), squash on landing, settle,
+     then rest until the loop comes round. The jump itself is ~1.2s. */
+  @keyframes hero-jump {
+    0% {
+      transform: translateY(0) scale(1, 1);
+    }
+    6% {
+      transform: translateY(0) scale(1.05, 0.93);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    33% {
+      transform: translateY(-30px) scale(0.97, 1.04);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+    58% {
+      transform: translateY(0) scale(1, 1);
+    }
+    64% {
+      transform: translateY(0) scale(1.09, 0.9);
+    }
+    72%,
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+
+  /* Extra-high jump on click: on top of the loop, ~2.5x its height. */
+  @keyframes hero-boost {
+    0% {
+      transform: translateY(0) scale(1, 1);
+    }
+    10% {
+      transform: translateY(0) scale(1.08, 0.88);
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+    48% {
+      transform: translateY(-75px) scale(0.95, 1.06);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+    82% {
+      transform: translateY(0) scale(1.1, 0.88);
+    }
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+
+  @keyframes hero-arms {
+    0%,
+    6%,
+    64%,
+    100% {
+      transform: scaleY(0.82);
+    }
+    33% {
+      transform: scaleY(1.1);
+    }
+  }
+
+  @keyframes hero-shadow {
+    0%,
+    58%,
+    100% {
+      transform: scale(1);
+      opacity: 0.35;
+    }
+    33% {
+      transform: scale(0.6);
+      opacity: 0.15;
+    }
+  }
+
+  /* ------------------------------------------------------------------- ball */
+  /* The box runs from the take-off point (top-left corner, on the hill line
+     beside kid 3) to the landing point (bottom-right corner, on the hill line
+     beside kid 4); the frontmatter works both out per screen band. .ball__x
+     slides corner to corner, linear so the flight is a true parabola, and
+     comes back the other way; .ball__y adds the arc and a squash on each
+     landing. The ball follows the cursor parallax at a depth between the two
+     kids', so it never drifts toward either of them. */
+  .ball {
+    --depth: 0.925;
+    --bl: var(--bl5);
+    --bw: var(--bw5);
+    --bb: var(--bb5);
+    --bh: var(--bh5);
+    --bs: var(--bs5);
+    --ball: calc(var(--kid-h) * var(--bs));
+
+    position: absolute;
+    left: var(--bl);
+    width: var(--bw);
+    bottom: var(--bb);
+    height: var(--bh);
+    transform: translate(calc(var(--mx) * var(--depth) * 10px), calc(var(--my) * var(--depth) * 4px));
+    transition: transform 300ms ease-out;
+  }
+
+  .ball__x {
+    position: absolute;
+    inset: 0;
+    animation: hero-ball-x 1.5s linear infinite alternate;
+  }
+
+  /* Bottom centre of the ball sits on the box's top-left corner, 1px into
+     the grass. */
+  .ball__y {
+    position: absolute;
+    left: calc(var(--ball) / -2);
+    top: calc(1px - var(--ball));
+    width: var(--ball);
+    height: var(--ball);
+    transform-origin: 50% 100%;
+    animation: hero-ball-y 1.5s infinite;
+  }
+
+  .ball__svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    animation: hero-ball-spin 1.5s linear infinite alternate;
+  }
+
+  @keyframes hero-ball-x {
+    from {
+      transform: translate(0, 0);
+    }
+    to {
+      transform: translate(100%, 100%);
+    }
+  }
+
+  /* Squash on the ground, rise (ease-out), fall (ease-in), squash again. */
+  @keyframes hero-ball-y {
+    0%,
+    100% {
+      transform: translateY(0) scale(1.14, 0.84);
+    }
+    6% {
+      transform: translateY(0) scale(1, 1);
+      animation-timing-function: cubic-bezier(0.25, 0.6, 0.45, 1);
+    }
+    50% {
+      transform: translateY(calc(var(--kid-h) * -0.4)) scale(1, 1);
+      animation-timing-function: cubic-bezier(0.55, 0, 0.75, 0.4);
+    }
+    94% {
+      transform: translateY(0) scale(1, 1);
+    }
+  }
+
+  @keyframes hero-ball-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Off screen: pause the scene and the wind (not the scroll fade itself). */
+  .hero.is-paused .scene *,
+  .hero.is-paused .scene :global(*),
+  .hero.is-paused .hero__air * {
     animation-play-state: paused;
   }
 
-  /* ------------------------------------------------------------ responsive */
-  @media screen and (min-width: 768px) {
-    .hero__inner {
-      padding-left: 48px;
-      padding-right: 48px;
+  /* ------------------------------------------------------------ scroll fade */
+  /* Over the first 60% of the hero: the text fades out and rises 40px; the
+     scene (and the wind) dims to 0.3 and sinks 30px. The hero is its own
+     view timeline; exit-crossing 0% is the top of the page, 100% is the
+     hero's bottom edge reaching the top of the screen. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .hero {
+        view-timeline: --hero block;
+      }
+
+      .hero__text,
+      .scene-wrap,
+      .hero__air {
+        animation-timeline: --hero;
+        animation-range: exit-crossing 0% exit-crossing 60%;
+        animation-fill-mode: both;
+        animation-timing-function: linear;
+      }
+
+      .hero__text {
+        animation-name: hero-text-out;
+      }
+
+      .scene-wrap,
+      .hero__air {
+        animation-name: hero-scene-out;
+      }
+    }
+
+    /* Fallback: the script sets --hp from 0 to 1. */
+    .hero.is-js-fade .hero__text {
+      opacity: calc(1 - var(--hp, 0));
+      transform: translateY(calc(var(--hp, 0) * -40px));
+    }
+
+    .hero.is-js-fade .scene-wrap,
+    .hero.is-js-fade .hero__air {
+      opacity: calc(1 - var(--hp, 0) * 0.7);
+      transform: translateY(calc(var(--hp, 0) * 30px));
     }
   }
 
-  /* Stacked: text first, then the scene below it at full strength. Side by
-     side needs ~1000px: below that the scene's box reaches the subtext. */
-  @media screen and (max-width: 999px) {
-    .hero__inner {
-      min-height: 0;
-      align-items: flex-start;
-      padding-top: 96px;
-      padding-bottom: 8px;
+  @keyframes hero-text-out {
+    to {
+      opacity: 0;
+      transform: translateY(-40px);
+    }
+  }
+
+  @keyframes hero-scene-out {
+    to {
+      opacity: 0.3;
+      transform: translateY(30px);
+    }
+  }
+
+  /* -------------------------------------------------------------- responsive */
+  /* Ball bands: must match `bands` in the frontmatter (index = band). */
+  @media screen and (max-width: 1279px) {
+    .ball {
+      --bl: var(--bl4);
+      --bw: var(--bw4);
+      --bb: var(--bb4);
+      --bh: var(--bh4);
+      --bs: var(--bs4);
+    }
+  }
+
+  @media screen and (max-width: 899px) {
+    .ball {
+      --bl: var(--bl3);
+      --bw: var(--bw3);
+      --bb: var(--bb3);
+      --bh: var(--bh3);
+      --bs: var(--bs3);
+    }
+  }
+
+  @media screen and (max-width: 799px) {
+    .ball {
+      --bl: var(--bl2);
+      --bw: var(--bw2);
+      --bb: var(--bb2);
+      --bh: var(--bh2);
+      --bs: var(--bs2);
+    }
+  }
+
+  @media screen and (max-width: 699px) {
+    .ball {
+      --bl: var(--bl1);
+      --bw: var(--bw1);
+      --bb: var(--bb1);
+      --bh: var(--bh1);
+      --bs: var(--bs1);
+    }
+  }
+
+  @media screen and (max-width: 360px) {
+    .ball {
+      --bl: var(--bl0);
+      --bw: var(--bw0);
+      --bb: var(--bb0);
+      --bh: var(--bh0);
+      --bs: var(--bs0);
+    }
+  }
+
+  /* Under 1280px: the text on top, the scene in its own row below it. The
+     hero grows past one screen rather than let the two overlap. */
+  @media screen and (max-width: 1279px) {
+    .hero {
+      --scene-h: 340px;
+
+      grid-template-rows: auto minmax(var(--scene-h), 1fr);
+    }
+
+    .hero__text {
+      grid-row: 1;
+      padding-bottom: 40px;
+    }
+
+    .kid {
+      --x: var(--xs);
+      --b: var(--bs);
+    }
+  }
+
+  @media screen and (max-width: 1023px) {
+    .hero__text {
+      /* 64px header + 40px */
+      padding-top: 104px;
+    }
+  }
+
+  /* Phones: three kids, two wind lines, one leaf. */
+  @media screen and (max-width: 699px) {
+    .hero {
+      --kid-h: clamp(112px, 31vw, 132px);
+      --scene-h: 300px;
     }
 
     .hero__title {
-      margin-top: 14px;
+      font-size: clamp(46px, 13vw, 56px);
+    }
+
+    .hero__eyebrow {
+      font-size: 16px;
+      letter-spacing: 0.12em;
     }
 
     .hero__sub {
-      margin-top: 16px;
+      font-size: 19px;
     }
 
-    .hero__actions {
-      margin-top: 26px;
+    .hero__btn {
+      padding: 16px 28px;
     }
 
-    .hero__kids {
-      position: relative;
-      width: min(100%, 560px);
-      margin-left: auto;
+    .kid--desktop-only,
+    .wind__line--desk,
+    .leaf--2 {
+      display: none;
+    }
+
+    .kid {
+      --x: var(--xm);
+      --b: var(--bm);
     }
   }
 
-  /* The scene freezes itself under reduced motion; this covers the button. */
+  /* Reduced motion: a still scene. No waves, wind, leaves, jumps, ball,
+     parallax or scroll fade; the ball rests beside kid 3. */
   @media (prefers-reduced-motion: reduce) {
-    .hero__primary {
+    .wave,
+    .wave svg,
+    .wind__sway,
+    .wind__line,
+    .leaf,
+    .leaf__y,
+    .leaf__svg,
+    .kid__fig,
+    .kid :global(.hk-arm),
+    .kid__shadow,
+    .kid__boost.is-boost,
+    .ball__x,
+    .ball__y,
+    .ball__svg {
+      animation: none;
+    }
+
+    /* Leaves rest in place on the right. */
+    .leaf--1 {
+      transform: translateX(78vw);
+    }
+
+    .leaf--2 {
+      transform: translateX(64vw);
+    }
+
+    .kid__px,
+    .ball {
+      transform: none;
+      transition: none;
+    }
+
+    .hero__link,
+    .hero__btn,
+    .hero__pill {
       transition: none;
     }
   }

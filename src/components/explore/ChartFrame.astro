@@ -1,0 +1,56 @@
+---
+// One "Explore the data" section in the site's split layout: the takeaway
+// (as the heading), question wording, sample and source on the left; the
+// chart on the right.
+import { DOI } from './lib';
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  takeaway: string;
+  /** Exact question wording. Omit when the chart's panels carry their own. */
+  question?: string;
+  n: string;
+  source: string;
+  alt?: boolean;
+}
+
+const { id, eyebrow, takeaway, question, n, source, alt = false } = Astro.props;
+---
+
+<section class:list={['cac-section', alt && 'cac-section--alt', 'xd-sec']} id={id} aria-labelledby={`${id}-h`}>
+  <div class="cac-container split">
+    <header class="split__head">
+      <span class="eyebrow">{eyebrow}</span>
+      <h3 class="xd-takeaway" id={`${id}-h`}>{takeaway}</h3>
+      <dl class="xd-meta">
+        {
+          question && (
+            <div>
+              <dt>Question</dt>
+              <dd>“{question}”</dd>
+            </div>
+          )
+        }
+        <slot name="question" />
+        <div>
+          <dt>Sample</dt>
+          <dd>{n}</dd>
+        </div>
+        <div>
+          <dt>Source</dt>
+          <dd>
+            <a class="xd-src" href={DOI} target="_blank" rel="noopener noreferrer">
+              {source}<span class="sr-only"> (paper DOI, opens in new tab)</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+      <slot name="head" />
+    </header>
+
+    <div class="split__body xd-body">
+      <slot />
+    </div>
+  </div>
+</section>

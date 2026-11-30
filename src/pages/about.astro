@@ -1,95 +1,202 @@
 ---
 import '../styles/global.css';
-import AboutAcknowledgement from '@components/AboutAcknowledgement.astro';
-import AboutChallengeSection from '@components/AboutChallengeSection.astro';
-import AboutConnectCard from '@components/AboutConnectCard.astro';
-import AboutHeroSection from '@components/AboutHeroSection.astro';
-import AboutSolutionSection from '@components/AboutSolutionSection.astro';
-import AboutTeamSection from '@components/AboutTeamSection.astro';
-import AboutWhatWeOffer from '@components/AboutWhatWeOfferSection.astro';
-import Footer from '@components/Footer.astro';
-import Header from '@components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PageHeader from '../components/PageHeader.astro';
 import BaseLayout from '../layouts/Layout.astro';
+
+const sub =
+  'Clear Air Childcare shares research and real resources to help licensed childcare providers protect children from wildfire smoke.';
+
+const tabs = [
+  { id: 'project', label: 'The project' },
+  { id: 'team', label: 'Our team' },
+  { id: 'contact', label: 'Contact' },
+];
+
+// Built only from content already on the site. [PLACEHOLDER] / [CONTACT EMAIL]
+// mark what is still missing; replace them before launch.
+type Item = { q: string; a: string[]; link?: { href: string; label: string } };
+
+const project: Item[] = [
+  {
+    q: 'What is Clear Air Childcare?',
+    a: [
+      'A research project and resource guide about wildfire smoke and childcare. Wildfire smoke reaches young children quickly, and childcare providers often have to decide on their own whether it is safe to go outside.',
+      'This site brings our research together with the official guidance and tools that already exist, so providers can find them in one place.',
+    ],
+  },
+  {
+    q: 'Who is it for?',
+    a: [
+      'Licensed childcare providers, both family child care and child care centers, and the policymakers who support them. The resource guide can be filtered for each of these audiences.',
+    ],
+    link: { href: '/resources', label: 'Browse resources' },
+  },
+  {
+    q: 'What research is it based on?',
+    a: [
+      'We surveyed 682 licensed childcare facilities in Seattle, and 134 responded. Our study, “Wildfire Smoke and Childcare: How do Licensed Providers Adapt?”, was published in the International Journal of Disaster Risk Reduction in 2026.',
+    ],
+    link: { href: '/research', label: 'Read about our research' },
+  },
+  {
+    q: 'How do you choose resources?',
+    a: [
+      "We list tools and guidance from public agencies and established organizations, such as AirNow, the Washington State Department of Health, and Public Health – Seattle & King County. We build on these official sources; we don't replace them. Every resource shows when we last checked its link.",
+    ],
+  },
+];
+
+const team: Item[] = [
+  {
+    q: 'Who is behind the project?',
+    a: [
+      'Researchers at the University of Washington Bothell and the University of Portland.',
+      '[PLACEHOLDER: team names and roles.]',
+    ],
+  },
+];
+
+const contact: Item[] = [
+  {
+    q: 'Email',
+    a: [
+      'Questions about the research, a resource we should add, or a link that has stopped working: write to us at [CONTACT EMAIL].',
+    ],
+  },
+];
+
+const sections = [
+  {
+    id: 'project',
+    eyebrow: 'The project',
+    title: 'What this is, and who it’s for',
+    lede: 'A research project and a resource guide, in one place.',
+    items: project,
+    alt: false,
+  },
+  {
+    id: 'team',
+    eyebrow: 'Our team',
+    title: 'Who we are',
+    lede: 'UW Bothell and the University of Portland.',
+    items: team,
+    alt: true,
+  },
+  {
+    id: 'contact',
+    eyebrow: 'Contact',
+    title: 'Get in touch',
+    lede: 'Questions, corrections, or a resource we should list.',
+    items: contact,
+    alt: false,
+  },
+];
 ---
 
-<BaseLayout title="Clear Air Childcare">
-  <main class="main-container">
-    <!-- header section  -->
+<BaseLayout title="About | Clear Air Childcare" description={sub}>
+  <div class="main-container about">
+    <Header />
 
-    <section class="header-section">
-      <Header logoColor="#0E5A66" />
+    <main>
+      <PageHeader title="About" intro={sub} tabs={tabs} />
 
-      <!-- a mini navbar -->
-      <div class="mini-nav">
-        <a href="/">Home</a>
-      </div>
-    </section>
+      {
+        sections.map((s) => (
+          <section
+            class:list={['cac-section', { 'cac-section--alt': s.alt }]}
+            id={s.id}
+            aria-labelledby={`${s.id}-heading`}
+          >
+            <div class="cac-container split">
+              <header class="split__head" data-reveal>
+                <span class="eyebrow">{s.eyebrow}</span>
+                <h2 class="cac-h2" id={`${s.id}-heading`}>
+                  {s.title}
+                </h2>
+                <p class="lede">{s.lede}</p>
+              </header>
 
-    <section class="about-hero-section">
-      <AboutHeroSection />
-    </section>
+              <dl class="split__body qa">
+                {s.items.map((f) => (
+                  <div class="qa__row" data-reveal>
+                    <dt class="qa__q">{f.q}</dt>
+                    <dd class="qa__a">
+                      {f.a.map((p) => (
+                        <p>{p}</p>
+                      ))}
+                      {f.link && (
+                        <a class="textlink" href={f.link.href}>
+                          {f.link.label} →
+                        </a>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </section>
+        ))
+      }
+    </main>
 
-    <section class="about-connect-section">
-      <AboutConnectCard />
-    </section>
-
-    <section class="about-challenge-section">
-      <AboutChallengeSection />
-    </section>
-
-    <section class="about-solution-section">
-      <AboutSolutionSection />
-    </section>
-
-    <section class="about-whatweoffer-section">
-      <AboutWhatWeOffer />
-    </section>
-
-    <section class="team-section">
-      <AboutTeamSection />
-    </section>
-
-    <section class="about-acknowledgement-section">
-      <AboutAcknowledgement />
-    </section>
-
-    <section class="footer-section">
-      <Footer />
-    </section>
-  </main>
+    <Footer />
+  </div>
 </BaseLayout>
 
 <style>
-  .header-section {
-    padding: 0px 48px;
+  .about {
+    --tabs-h: 64px;
+    --sticky-top: calc(var(--header-off) + var(--tabs-h) + 24px);
   }
 
-  .about-connect-section {
-    background-color: #E3F5F7;
+  .about section[id] {
+    scroll-margin-top: var(--tabs-h);
   }
 
-  .about-challenge-section {
-    background-color: white;
+  /* Question on the left of the content column, answer on the right. */
+  .qa__row {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+    gap: 8px var(--gap);
+    padding-block: 24px;
+    border-top: 1px solid var(--cac-line);
   }
 
-  .about-solution-section,
-  .about-whatweoffer-section,
-  .about-acknowledgement-section {
-    background-color: #E3F5F7;
+  .qa__row:first-child {
+    padding-top: 6px;
+    border-top: 0;
   }
 
-  .team-section {
-    background-color: white;
+  .qa__row:last-child {
+    padding-bottom: 0;
   }
 
-  .footer-section {
-    background-color: #0E5A66;
-    color: white;
+  .qa__q {
+    font-size: var(--fs-item);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--cac-deep);
   }
 
-  @media screen and (max-width: 768px) {
-    .header-section {
-      padding: 0px;
+  .qa__a {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    max-width: var(--measure);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--cac-slate);
+  }
+
+  .qa__a .textlink {
+    min-height: 36px;
+  }
+
+  @media screen and (max-width: 759px) {
+    .qa__row {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

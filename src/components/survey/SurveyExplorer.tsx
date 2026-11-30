@@ -309,7 +309,8 @@ export default function SurveyExplorer() {
               title={q.label}
             />
 
-            <p className={`sx-takeaway${takeaway === PLACEHOLDER ? ' is-placeholder' : ''}`}>{takeaway}</p>
+            {/* Unagreed takeaways stay "[Placeholder]" in the data file but aren't shown publicly. */}
+            {takeaway !== PLACEHOLDER && <p className="sx-takeaway">{takeaway}</p>}
             {!comparing && q.note && <p className="sx-note">{q.note}</p>}
             {comparing && preferredQ!.note && <p className="sx-note">{preferredQ!.note}</p>}
             {activeView === 'zone' && (

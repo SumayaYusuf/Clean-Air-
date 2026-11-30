@@ -15,14 +15,15 @@ const isInsideProject = (p) => {
 
 // https://astro.build/config
 export default defineConfig({
-  // TODO: switch to 'https://clearairchildcare.org' once the domain is registered.
-  site: 'http://localhost:4321',
+  // Public origin of the site. Link previews (og:image, canonical URLs) are
+  // built from it, so it must be the real domain in production.
+  // PLACEHOLDER: change this once the domain is confirmed.
+  site: 'https://clearairchildcare.org',
   output: 'server',
   env: {
     schema: {
-      // `context: 'client'` because src/api/index.ts is isomorphic: it is pulled into
-      // the browser bundle via VolunteerOpenRoles.tsx (client:load). The value is
-      // inlined at build time from `.env` and is public anyway.
+      // CMS base URL. Not read by any page since the template pages were removed;
+      // kept so .env / deployment config stay valid if a CMS client is added back.
       API_BASE_URL: envField.string({
         context: 'client',
         access: 'public',
@@ -41,13 +42,7 @@ export default defineConfig({
   },
   integrations: [
     net0Integration,
-    sitemap({
-      customSitemaps: [
-        'http://localhost:4321/blogs/sitemap.xml',
-        'http://localhost:4321/opportunities/sitemap.xml',
-        'http://localhost:4321/events/sitemap.xml',
-      ],
-    }),
+    sitemap(),
     [icon()],
     react(),
   ],

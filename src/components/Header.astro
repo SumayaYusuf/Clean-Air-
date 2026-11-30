@@ -1,761 +1,825 @@
 ---
-import { Icon } from "astro-icon/components";
-// Final outlined lockup (icon + white wordmark). Used as-is: never recoloured,
-// stretched or rebuilt from live text.
-import logoDark from "../../brand/clear-air-childcare-logo-dark.svg";
+import Logo from "./Logo.astro";
 
 export interface Props {
   /**
-   * "overlay" floats a transparent bar over the homepage hero.
-   * "solid" is the default for every other page, where the bar sits above a
-   * white page and starts on the opaque ink teal so the white text stays readable.
+   * "overlay": the home page. Transparent, laid over the top of the hero.
+   * "solid": every other page. Deep teal, in the normal flow.
+   * Neither is sticky: the header scrolls away with the page.
    */
   variant?: "overlay" | "solid";
-  /** Legacy prop still passed by other pages; the lockup no longer takes a colour. */
-  logoColor?: string;
 }
 
 const { variant = "solid" } = Astro.props;
-
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 
-// Dropdown groups: none in the current nav. The dropdown markup and script
-// still support them if a group is added back here.
-const menu: { id: string; label: string; items: { href: string; title: string; desc: string }[] }[] = [];
+type Item = { title: string; desc?: string; href: string; external?: boolean };
+type Menu = {
+  id: string;
+  label: string;
+  /** Section paths that mark this trigger as current. */
+  match: string[];
+  width: number;
+  align: "start" | "end";
+  columns: { label?: string; items: Item[] }[];
+  footer?: Item;
+};
 
-const plainLinks = [
-  // TODO: no Learn page yet
-  { href: "#", label: "Learn" },
-  { href: "/action-steps", label: "Take Action" },
-  // TODO: no Research page yet
-  { href: "#research", label: "Research" },
-  { href: "/resources", label: "Resources" },
-  { href: "/about", label: "About" },
+// The one place the header's menus are defined (desktop and mobile).
+const menus: Menu[] = [
+  {
+    id: "research",
+    label: "Research",
+    match: ["/research", "/data"],
+    width: 340,
+    align: "start",
+    columns: [
+      {
+        items: [
+          { title: "Our published study", desc: "134 Seattle providers, IJDRR 2026", href: "/research#study" },
+          { title: "Explore the data", desc: "Interactive charts from the paper", href: "/research#explore" },
+          { title: "What already exists", desc: "Tools Seattle providers can use today", href: "/research#existing" },
+          { title: "Where the gaps are", desc: "What’s missing for childcare", href: "/research#gaps" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "resources",
+    label: "Resources",
+    match: ["/resources"],
+    width: 580,
+    align: "start",
+    columns: [
+      {
+        label: "By topic",
+        items: [
+          { title: "Understand the risk", href: "/resources?topic=understand" },
+          { title: "Take action", href: "/resources?topic=take-action" },
+          { title: "Monitors & filtration", href: "/resources?topic=monitors" },
+          { title: "Funding", href: "/resources?topic=funding" },
+          { title: "Alerts & air data", href: "/resources?topic=alerts" },
+        ],
+      },
+      {
+        label: "Quick links",
+        items: [
+          { title: "Check today’s air", desc: "AirNow Fire & Smoke Map", href: "https://fire.airnow.gov", external: true },
+          { title: "What to do on smoky days", desc: "Steps for indoors and outdoors", href: "/resources?topic=take-action" },
+          { title: "Free filters & funding", desc: "Programs and grants", href: "/resources?topic=funding" },
+        ],
+      },
+    ],
+    footer: { title: "Browse all resources →", href: "/resources" },
+  },
 ];
 
-const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
-const groupActive = (items: { href: string }[]) => items.some((i) => isActive(i.href));
+const isCurrent = (m: Menu) => m.match.some((p) => pathname === p || pathname.startsWith(p + "/"));
+const ext = (i: Item) => (i.external ? { target: "_blank", rel: "noopener" } : {});
 ---
 
-<header class={`cac-header cac-header--${variant}`} data-cac-header>
-  <div class="cac-shell">
-    <div class="cac-bar">
-      <a class="cac-logo" href="/">
-        <img
-          src={logoDark.src}
-          width={logoDark.width}
-          height={logoDark.height}
-          alt="Clear Air Childcare"
-          class="cac-logo__img"
-        />
-      </a>
+<header class={`hdr hdr--${variant} on-dark`} data-hdr>
+  <div class="hdr__bar">
+    <Logo variant="light" size={40} wordmark="inline" class="hdr__logo" />
 
-      <nav class="cac-nav" aria-label="Main">
-        <ul class="cac-nav__list">
-          {
-            menu.map((group) => (
-              <li class="cac-nav__item cac-nav__item--has-menu">
-                <button
-                  type="button"
-                  class={`cac-link cac-link--toggle${groupActive(group.items) ? " is-active" : ""}`}
-                  aria-expanded="false"
-                  aria-controls={`cac-menu-${group.id}`}
-                >
-                  <span class="cac-link__text">{group.label}</span>
-                  <Icon name="dropdown" class="cac-chev" aria-hidden="true" />
-                </button>
-                <div class="cac-menu" id={`cac-menu-${group.id}`}>
-                  <ul class="cac-menu__list">
-                    {group.items.map((item) => (
+    <!-- Desktop (1024px+): three disclosure menus and the call to action. -->
+    <nav class="hdr__nav" aria-label="Main">
+      <ul class="hdr__list" role="list">
+        {
+          menus.map((m) => (
+            <li class="dd" data-dd style={`--dd-w: ${m.width}px`} data-align={m.align}>
+              <button
+                type="button"
+                class:list={["dd__trigger", { "is-current": isCurrent(m) }]}
+                aria-expanded="false"
+                aria-controls={`dd-${m.id}`}
+                data-dd-trigger
+              >
+                {m.label}
+                <svg class="dd__chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+                  <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                {isCurrent(m) && <span class="sr-only"> (current section)</span>}
+              </button>
+              <div class="dd__panel" id={`dd-${m.id}`} data-dd-panel>
+                <div class:list={["dd__cols", { "dd__cols--2": m.columns.length > 1 }]}>
+                  {m.columns.map((c) => (
+                    <div class="dd__col">
+                      {c.label && <p class="dd__label">{c.label}</p>}
+                      <ul role="list">
+                        {c.items.map((i) => (
+                          <li>
+                            <a class="dd__item" href={i.href} {...ext(i)}>
+                              <span class="dd__title">
+                                {i.title}
+                                {i.external && (
+                                  <>
+                                    <span aria-hidden="true"> ↗</span>
+                                    <span class="sr-only"> (opens in new tab)</span>
+                                  </>
+                                )}
+                              </span>
+                              {i.desc && <span class="dd__desc">{i.desc}</span>}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                {m.footer && (
+                  <a class="dd__item dd__foot" href={m.footer.href}>
+                    <span class="dd__title">{m.footer.title}</span>
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+        <li><a class="hdr__cta" href="/resources">Get resources</a></li>
+      </ul>
+    </nav>
+
+    <!-- Phones and tablets: one menu button. -->
+    <button
+      type="button"
+      class="hdr__burger"
+      aria-expanded="false"
+      aria-controls="hdr-mobile"
+      aria-label="Open menu"
+      data-burger
+    >
+      <span class="hdr__burger-lines" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div class="mnav" id="hdr-mobile" role="dialog" aria-modal="true" aria-label="Menu" hidden data-mnav>
+    <nav class="mnav__inner" aria-label="Mobile">
+      {
+        menus.map((m) => (
+          <div class="mnav__group">
+            <button
+              type="button"
+              class:list={["mnav__trigger", { "is-current": isCurrent(m) }]}
+              aria-expanded="false"
+              aria-controls={`mnav-${m.id}`}
+              data-acc
+            >
+              {m.label}
+              <svg class="dd__chev" viewBox="0 0 12 12" width="14" height="14" aria-hidden="true">
+                <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div class="mnav__panel" id={`mnav-${m.id}`} hidden>
+              {m.columns.map((c) => (
+                <>
+                  {c.label && <p class="mnav__label">{c.label}</p>}
+                  <ul role="list">
+                    {c.items.map((i) => (
                       <li>
-                        <a
-                          class="cac-menu__item"
-                          href={item.href}
-                          aria-current={isActive(item.href) ? "page" : undefined}
-                        >
-                          <span class="cac-menu__title">{item.title}</span>
-                          <span class="cac-menu__desc">{item.desc}</span>
+                        <a class="mnav__item" href={i.href} {...ext(i)}>
+                          <span class="mnav__title">
+                            {i.title}
+                            {i.external && (
+                              <>
+                                <span aria-hidden="true"> ↗</span>
+                                <span class="sr-only"> (opens in new tab)</span>
+                              </>
+                            )}
+                          </span>
+                          {i.desc && <span class="mnav__desc">{i.desc}</span>}
                         </a>
                       </li>
                     ))}
                   </ul>
-                </div>
-              </li>
-            ))
-          }
-          {
-            plainLinks.map((link) => (
-              <li class="cac-nav__item">
-                <a
-                  class={`cac-link${isActive(link.href) ? " is-active" : ""}`}
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                >
-                  <span class="cac-link__text">{link.label}</span>
+                </>
+              ))}
+              {m.footer && (
+                <a class="mnav__item" href={m.footer.href}>
+                  <span class="mnav__title">{m.footer.title}</span>
                 </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <div class="cac-actions">
-        <a class="cac-cta" href="/resources">Get resources</a>
-        <button
-          type="button"
-          class="cac-burger"
-          aria-expanded="false"
-          aria-controls="cac-panel"
-          aria-label="Open menu"
-        >
-          <span class="cac-burger__lines" aria-hidden="true"></span>
-        </button>
-      </div>
-    </div>
+              )}
+            </div>
+          </div>
+        ))
+      }
+      <a class="mnav__cta" href="/resources">Get resources</a>
+    </nav>
   </div>
 </header>
 
-<div
-  class="cac-panel"
-  id="cac-panel"
-  role="dialog"
-  aria-modal="true"
-  aria-label="Menu"
-  hidden
->
-  <div class="cac-panel__head">
-    <a class="cac-logo" href="/">
-      <img
-        src={logoDark.src}
-        width={logoDark.width}
-        height={logoDark.height}
-        alt="Clear Air Childcare"
-        class="cac-logo__img"
-      />
-    </a>
-    <button type="button" class="cac-panel__close" aria-label="Close menu">
-      <Icon name="cross" aria-hidden="true" />
-    </button>
-  </div>
-  <nav class="cac-panel__nav" aria-label="Mobile">
-    {
-      menu.map((group) => (
-        <section class="cac-panel__group">
-          <h2 class="cac-panel__grouptitle">{group.label}</h2>
-          {group.items.map((item) => (
-            <a
-              class={`cac-panel__link${isActive(item.href) ? " is-active" : ""}`}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-            >
-              {item.title}
-            </a>
-          ))}
-        </section>
-      ))
-    }
-    <section class="cac-panel__group">
-      {
-        plainLinks.map((link) => (
-          <a
-            class={`cac-panel__link${isActive(link.href) ? " is-active" : ""}`}
-            href={link.href}
-            aria-current={isActive(link.href) ? "page" : undefined}
-          >
-            {link.label}
-          </a>
-        ))
-      }
-    </section>
-  </nav>
-  <div class="cac-panel__foot">
-    <a class="cac-panel__cta" href="/resources">Get resources</a>
-  </div>
-</div>
-
 <script>
-  const header = document.querySelector<HTMLElement>("[data-cac-header]");
-  const burger = document.querySelector<HTMLButtonElement>(".cac-burger");
-  const panel = document.getElementById("cac-panel");
-  const closeBtn = document.querySelector<HTMLButtonElement>(".cac-panel__close");
-  const toggles = document.querySelectorAll<HTMLButtonElement>(".cac-link--toggle");
+  const header = document.querySelector<HTMLElement>("[data-hdr]");
+  const desktop = window.matchMedia("(min-width: 1024px)");
 
-  // Sticky: past 40px the bar is pinned to the viewport on an opaque ink teal.
-  const onScroll = () => header?.classList.toggle("is-stuck", window.scrollY > 40);
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (header) {
+    // ======================================================== desktop menus
+    // Disclosure pattern: each trigger is a button with aria-expanded and
+    // aria-controls; its panel follows it in the DOM, so Tab walks into it.
+    const dds = Array.from(header.querySelectorAll<HTMLElement>("[data-dd]"));
+    type DD = { root: HTMLElement; trigger: HTMLButtonElement; panel: HTMLElement; byHover: boolean; t: number };
+    const all: DD[] = dds.map((root) => ({
+      root,
+      trigger: root.querySelector<HTMLButtonElement>("[data-dd-trigger]")!,
+      panel: root.querySelector<HTMLElement>("[data-dd-panel]")!,
+      byHover: false,
+      t: 0,
+    }));
 
-  // ---- mobile panel -------------------------------------------------------
-  const focusables = () =>
-    panel
-      ? Array.from(panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"))
-      : [];
+    const isOpen = (d: DD) => d.trigger.getAttribute("aria-expanded") === "true";
 
-  const setPanel = (open: boolean) => {
-    if (!panel || !burger) return;
-    if (panel.hidden === !open) return;
-    panel.hidden = !open;
-    burger.setAttribute("aria-expanded", String(open));
-    document.body.style.overflow = open ? "hidden" : "";
-    if (open) closeBtn?.focus();
-    else burger.focus();
-  };
+    // Keep a panel inside the viewport (16px margin), shifting it left.
+    // Worked out from the trigger's box and the panel's width, not the
+    // panel's on-screen box, which is mid-transition while it opens.
+    const fit = (d: DD) => {
+      const li = d.root.getBoundingClientRect();
+      const w = d.panel.offsetWidth;
+      const left = d.root.dataset.align === "end" ? li.right - w : li.left;
+      const over = left + w - (document.documentElement.clientWidth - 16);
+      const under = 16 - left;
+      d.panel.style.setProperty("--dd-shift", `${over > 0 ? -Math.ceil(over) : under > 0 ? Math.ceil(under) : 0}px`);
+    };
 
-  burger?.addEventListener("click", () => setPanel(true));
-  closeBtn?.addEventListener("click", () => setPanel(false));
-  panel?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setPanel(false)));
+    const close = (d: DD, focusTrigger = false) => {
+      window.clearTimeout(d.t);
+      if (!isOpen(d)) return;
+      d.trigger.setAttribute("aria-expanded", "false");
+      d.root.classList.remove("is-open");
+      d.byHover = false;
+      if (focusTrigger) d.trigger.focus();
+    };
 
-  // Keep Tab inside the panel while it is open.
-  panel?.addEventListener("keydown", (e) => {
-    if (e.key !== "Tab") return;
-    const items = focusables();
-    if (!items.length) return;
-    const first = items[0];
-    const last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  });
+    const open = (d: DD, byHover = false) => {
+      window.clearTimeout(d.t);
+      all.forEach((o) => o !== d && close(o)); // one at a time
+      if (isOpen(d)) return;
+      d.byHover = byHover;
+      d.trigger.setAttribute("aria-expanded", "true");
+      d.root.classList.add("is-open");
+      fit(d);
+    };
 
-  // The panel only exists below 900px; close it if the window grows past that.
-  window.matchMedia("(min-width: 900px)").addEventListener("change", (e) => {
-    if (e.matches) setPanel(false);
-  });
+    const items = (d: DD) => Array.from(d.panel.querySelectorAll<HTMLAnchorElement>("a"));
 
-  // ---- desktop dropdowns --------------------------------------------------
-  // Hover and focus-within open them through CSS; click and keyboard use aria-expanded.
-  const closeMenus = (except?: HTMLButtonElement) =>
-    toggles.forEach((b) => b !== except && b.setAttribute("aria-expanded", "false"));
+    all.forEach((d) => {
+      d.trigger.addEventListener("click", () => {
+        // A hover-opened menu stays open on click (the click "pins" it).
+        if (isOpen(d) && d.byHover) d.byHover = false;
+        else if (isOpen(d)) close(d);
+        else open(d);
+      });
 
-  toggles.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") === "true";
-      closeMenus(btn);
-      btn.setAttribute("aria-expanded", String(!open));
+      d.trigger.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          open(d);
+          items(d)[0]?.focus();
+        }
+      });
+
+      // Arrow keys also move between items once inside (Tab works too).
+      d.panel.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+        const list = items(d);
+        const i = list.indexOf(document.activeElement as HTMLAnchorElement);
+        if (i < 0) return;
+        e.preventDefault();
+        list[(i + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length].focus();
+      });
+
+      // Hover: open after 120ms, close 200ms after the pointer leaves.
+      d.root.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        window.clearTimeout(d.t);
+        if (!isOpen(d)) d.t = window.setTimeout(() => open(d, true), 120);
+      });
+      d.root.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
+        window.clearTimeout(d.t);
+        if (isOpen(d)) d.t = window.setTimeout(() => close(d), 200);
+      });
+
+      // Focus leaving the trigger + panel closes it.
+      d.root.addEventListener("focusout", (e) => {
+        const next = e.relatedTarget as Node | null;
+        if (next && !d.root.contains(next)) close(d);
+      });
     });
-  });
 
-  document.addEventListener("click", (e) => {
-    if (!(e.target as HTMLElement).closest(".cac-nav__item--has-menu")) closeMenus();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    if (panel && !panel.hidden) {
-      setPanel(false);
-      return;
-    }
-    const item = (document.activeElement as HTMLElement | null)?.closest(".cac-nav__item--has-menu");
-    closeMenus();
-    if (item) {
-      const btn = item.querySelector<HTMLButtonElement>(".cac-link--toggle");
-      btn?.focus();
-      // focus-within would reopen it; flag the item until the pointer/focus leaves.
-      item.classList.add("is-dismissed");
-    }
-  });
-
-  document.querySelectorAll(".cac-nav__item--has-menu").forEach((item) => {
-    const reset = () => item.classList.remove("is-dismissed");
-    item.addEventListener("mouseleave", reset);
-    item.addEventListener("focusout", (e) => {
-      if (!item.contains((e as FocusEvent).relatedTarget as Node)) reset();
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      const d = all.find(isOpen);
+      if (d) close(d, true);
     });
-  });
+    document.addEventListener("pointerdown", (e) => {
+      all.forEach((d) => !d.root.contains(e.target as Node) && close(d));
+    });
+    // Closed panels still take up layout space (they are only hidden), so
+    // fit them all up front too: none may poke past the right edge.
+    const fitAll = () => all.forEach(fit);
+    fitAll();
+    window.addEventListener("resize", fitAll);
+
+    // ========================================================== mobile menu
+    const burger = header.querySelector<HTMLButtonElement>("[data-burger]")!;
+    const mnav = header.querySelector<HTMLElement>("[data-mnav]")!;
+
+    const focusables = () =>
+      [burger, ...Array.from(mnav.querySelectorAll<HTMLElement>("a[href], button"))].filter(
+        (el) => el.offsetParent !== null,
+      );
+
+    const setMenu = (openIt: boolean, returnFocus = true) => {
+      if (mnav.hidden === !openIt) return;
+      mnav.hidden = !openIt;
+      header.classList.toggle("is-menu-open", openIt);
+      burger.setAttribute("aria-expanded", String(openIt));
+      burger.setAttribute("aria-label", openIt ? "Close menu" : "Open menu");
+      document.documentElement.classList.toggle("is-locked", openIt);
+      if (openIt) mnav.querySelector<HTMLElement>("[data-acc]")?.focus();
+      else if (returnFocus) burger.focus();
+    };
+
+    burger.addEventListener("click", () => setMenu(mnav.hidden));
+    mnav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false, false)));
+
+    mnav.querySelectorAll<HTMLButtonElement>("[data-acc]").forEach((btn) => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls")!)!;
+      btn.addEventListener("click", () => {
+        const openIt = btn.getAttribute("aria-expanded") !== "true";
+        btn.setAttribute("aria-expanded", String(openIt));
+        panel.hidden = !openIt;
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (mnav.hidden) return;
+      if (e.key === "Escape") {
+        setMenu(false);
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Crossing into desktop closes whichever menu doesn't belong there.
+    desktop.addEventListener("change", (e) => {
+      if (e.matches) setMenu(false, false);
+      else all.forEach((d) => close(d));
+    });
+
+  }
 </script>
 
 <style>
-  /* Tokens mirror the palette in global.css (--cac-*); ink teal is header-only. */
-  .cac-header,
-  .cac-panel {
-    --ink: #0b3b43;
-    --deep: #0e5a66;
-    --brand: #1fa2b5;
-    --aqua: #e3f5f7;
-    --haze: #9ccbd3;
-    --white: #ffffff;
-    --font-brand: "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  }
+  /* ------------------------------------------------------------------ bar */
+  .hdr {
+    --hdr-h: 76px;
 
-  /* ---------------------------------------------------------------- shell */
-  /* The outer element reserves the bar's space; .cac-shell is what gets pinned. */
-  .cac-header {
     position: relative;
-    z-index: 50;
-    height: 72px;
+    z-index: 60; /* above the hero scene */
+    color: var(--cac-white);
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
   }
 
-  /* Homepage: a transparent bar laid over the top of the hero. */
-  .cac-header--overlay {
+  .hdr--solid {
+    background: var(--cac-deep);
+  }
+
+  .hdr--overlay {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-  }
-
-  .cac-shell {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    background-color: transparent;
-    transition:
-      background-color 200ms ease,
-      box-shadow 200ms ease;
-  }
-
-  /* Other pages sit on white, so the bar is opaque from the start. Those pages
-     wrap the header in a padded section; leaving the placeholder static lets
-     the bar resolve against the page instead and run edge to edge. */
-  .cac-header--solid {
-    position: static;
-  }
-
-  .cac-header--solid .cac-shell {
-    z-index: 50;
-    background-color: var(--ink);
-  }
-
-  .cac-header.is-stuck .cac-shell {
-    position: fixed;
-    background-color: var(--ink);
-    box-shadow: 0 6px 20px rgba(11, 59, 67, 0.28);
-  }
-
-  .cac-bar {
-    max-width: 1280px;
-    height: 72px;
-    margin: 0 auto;
-    padding: 0 24px;
-    /* Equal side columns keep the links centred on the page, not between
-       the logo and the button. */
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 24px;
-  }
-
-  /* ----------------------------------------------------------------- logo */
-  .cac-logo {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    border-radius: 4px;
-    flex: none;
-  }
-
-  .cac-logo__img {
-    display: block;
-    height: 48px;
-    width: auto;
-  }
-
-  /* ------------------------------------------------------------------ nav */
-  .cac-nav__list {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .cac-nav__item {
-    position: relative;
-    list-style: none;
-  }
-
-  /* Every link is the same 40px box, with or without a chevron, so the text
-     shares one height and baseline. */
-  .cac-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    height: 40px;
-    padding: 0;
-    margin: 0;
-    border: 0;
-    border-radius: 4px;
     background: transparent;
-    color: var(--white);
-    font-family: var(--font-brand);
-    font-size: 17px;
-    font-weight: 500;
-    line-height: 1;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
   }
 
-  .cac-link__text {
-    position: relative;
-  }
-
-  /* Underline: grows in on hover, stays put on the active page. */
-  .cac-link__text::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -7px;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--brand);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 200ms ease;
-  }
-
-  .cac-link:hover .cac-link__text::after,
-  .cac-link[aria-expanded="true"] .cac-link__text::after,
-  .cac-link.is-active .cac-link__text::after {
-    transform: scaleX(1);
-  }
-
-  .cac-link.is-active {
-    font-weight: 600;
-  }
-
-  /* The chevron is smaller than the 40px box, so it can't change the link height. */
-  .cac-chev {
-    width: 18px;
-    height: 18px;
-    flex: none;
-    transition: transform 200ms ease;
-  }
-
-  .cac-nav__item--has-menu:hover .cac-chev,
-  .cac-link--toggle[aria-expanded="true"] .cac-chev {
-    transform: rotate(180deg);
-  }
-
-  .cac-logo:focus-visible,
-  .cac-link:focus-visible,
-  .cac-cta:focus-visible,
-  .cac-burger:focus-visible,
-  .cac-panel__close:focus-visible,
-  .cac-panel__link:focus-visible,
-  .cac-panel__cta:focus-visible {
-    outline: 2px solid var(--white);
-    outline-offset: 3px;
-  }
-
-  /* -------------------------------------------------------------- dropdown */
-  /* The link box is centred in the 72px bar, 16px above its bottom edge;
-     another 8px puts the card 8px below the bar. */
-  .cac-menu {
-    position: absolute;
-    top: calc(100% + 24px);
-    left: 50%;
-    min-width: 272px;
-    padding: 6px;
-    background: var(--white);
-    border-radius: 12px;
-    box-shadow:
-      0 12px 32px rgba(11, 59, 67, 0.18),
-      0 2px 6px rgba(11, 59, 67, 0.08);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translateX(-50%) translateY(-4px);
-    transition:
-      opacity 150ms ease,
-      transform 150ms ease,
-      visibility 150ms;
-  }
-
-  /* Hover bridge across the 24px gap between the link and the card. */
-  .cac-nav__item--has-menu::after {
-    content: "";
-    position: absolute;
-    left: -12px;
-    right: -12px;
-    top: 100%;
-    height: 26px;
-  }
-
-  .cac-nav__item--has-menu:not(.is-dismissed):hover .cac-menu,
-  .cac-nav__item--has-menu:not(.is-dismissed):focus-within .cac-menu,
-  .cac-link--toggle[aria-expanded="true"] + .cac-menu {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .cac-menu__list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .cac-menu__item {
-    display: block;
-    padding: 10px 14px;
-    border-radius: 8px;
-    text-decoration: none;
-    transition: background-color 150ms ease;
-  }
-
-  .cac-menu__item:hover,
-  .cac-menu__item:focus-visible {
-    background: var(--aqua);
-  }
-
-  .cac-menu__item:focus-visible {
-    outline: 2px solid var(--deep);
-    outline-offset: -2px;
-  }
-
-  .cac-menu__title {
-    display: block;
-    color: var(--deep);
-    font-family: var(--font-brand);
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.3;
-  }
-
-  /* Neutral grey: 5.6:1 on white, 5.0:1 on the aqua hover. */
-  .cac-menu__desc {
-    display: block;
-    margin-top: 2px;
-    color: #5b6a6d;
-    font-family: var(--font-brand);
-    font-size: 13px;
-    line-height: 1.35;
-  }
-
-  /* ------------------------------------------------------------------ cta */
-  .cac-actions {
-    justify-self: end;
-    display: flex;
-    align-items: center;
-  }
-
-  .cac-cta {
-    display: inline-flex;
-    align-items: center;
-    height: 44px;
-    padding: 0 22px;
-    border-radius: 999px;
-    background: var(--white);
-    color: var(--deep);
-    font-family: var(--font-brand);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1;
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-      background-color 200ms ease,
-      color 200ms ease,
-      box-shadow 200ms ease;
-  }
-
-  .cac-cta:hover {
-    background: var(--aqua);
-  }
-
-  /* Scrolled: white on brand teal is only 3.05:1, which fails AA for 16px
-     text, so the button uses deep teal (7.86:1). The haze ring keeps its
-     edge visible against the ink bar. */
-  .cac-header.is-stuck .cac-cta {
-    background: var(--deep);
-    color: var(--white);
-    box-shadow: inset 0 0 0 1px var(--haze);
-  }
-
-  .cac-header.is-stuck .cac-cta:hover {
-    background: var(--white);
-    color: var(--deep);
-  }
-
-  /* --------------------------------------------------------------- burger */
-  .cac-burger {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    margin-right: -10px;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--white);
-    cursor: pointer;
-  }
-
-  .cac-burger__lines,
-  .cac-burger__lines::before,
-  .cac-burger__lines::after {
-    display: block;
-    width: 24px;
-    height: 2px;
-    border-radius: 1px;
-    background: currentColor;
-  }
-
-  .cac-burger__lines {
-    position: relative;
-  }
-
-  .cac-burger__lines::before,
-  .cac-burger__lines::after {
-    content: "";
-    position: absolute;
-    left: 0;
-  }
-
-  .cac-burger__lines::before {
-    top: -7px;
-  }
-
-  .cac-burger__lines::after {
-    top: 7px;
-  }
-
-  /* ---------------------------------------------------------------- panel */
-  .cac-panel {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: flex;
-    flex-direction: column;
-    padding: 0 24px;
-    background: var(--ink);
-    overflow-y: auto;
-  }
-
-  .cac-panel[hidden] {
-    display: none;
-  }
-
-  .cac-panel__head {
+  .hdr__bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex: none;
-    height: 72px;
+    gap: 24px;
+    height: var(--hdr-h);
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-inline: var(--gutter); /* 56px, 20px on phones: same as the content */
   }
 
-  .cac-panel__close {
+  .hdr__list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+  }
+
+  /* --------------------------------------------------------------- triggers */
+  .dd {
+    position: relative;
+  }
+
+  .dd__trigger {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    margin-right: -10px;
+    gap: 6px;
+    padding: 10px 14px;
     border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--white);
-    font-size: 26px;
-    cursor: pointer;
-  }
-
-  .cac-panel__nav {
-    flex: 1 1 auto;
-  }
-
-  .cac-panel__group {
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(156, 203, 211, 0.35);
-  }
-
-  /* Sentence case, quieter than the links beneath it (haze on ink: 6.9:1). */
-  .cac-panel__grouptitle {
-    margin: 12px 0 0;
-    color: var(--haze);
-    font-family: var(--font-brand);
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .cac-panel__link {
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    color: var(--white);
-    font-family: var(--font-brand);
-    font-size: 18px;
-    font-weight: 500;
-    text-decoration: none;
-    text-underline-offset: 6px;
-    text-decoration-thickness: 2px;
-  }
-
-  .cac-panel__link.is-active {
-    font-weight: 600;
-    text-decoration: underline;
-    text-decoration-color: var(--brand);
-  }
-
-  /* Pinned to the bottom of the panel so the one action is always in reach. */
-  .cac-panel__foot {
-    position: sticky;
-    bottom: 0;
-    flex: none;
-    margin-top: auto;
-    padding: 16px 0 24px;
-    background: var(--ink);
-  }
-
-  .cac-panel__cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    min-height: 48px;
     border-radius: 999px;
-    background: var(--white);
-    color: var(--deep);
-    font-family: var(--font-brand);
+    background: transparent;
+    color: rgb(255 255 255 / 0.88);
     font-size: 17px;
     font-weight: 600;
-    text-decoration: none;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
   }
 
-  /* ----------------------------------------------------------- responsive */
-  @media screen and (min-width: 768px) {
-    .cac-bar {
-      padding: 0 48px;
-    }
+  .dd__trigger:hover,
+  .dd__trigger:focus-visible,
+  .dd__trigger[aria-expanded="true"] {
+    background: rgb(255 255 255 / 0.14);
+    color: var(--cac-white);
   }
 
-  @media screen and (max-width: 899px) {
-    .cac-bar {
-      grid-template-columns: 1fr auto;
-    }
-
-    .cac-nav,
-    .cac-cta {
-      display: none;
-    }
-
-    .cac-burger {
-      display: inline-flex;
-    }
+  .dd__trigger:focus-visible {
+    outline: 2px solid var(--cac-white);
+    outline-offset: 2px;
   }
 
-  @media screen and (min-width: 900px) {
-    .cac-panel {
-      display: none !important;
-    }
+  /* Current section: a 2px orange underline under the label. */
+  .dd__trigger.is-current::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 32px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cac-amber);
+  }
+
+  .dd__chev {
+    flex: none;
+    transition: transform 160ms ease;
+  }
+
+  [aria-expanded="true"] > .dd__chev {
+    transform: rotate(180deg);
+  }
+
+  .hdr__cta {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    margin-left: 12px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--cac-amber);
+    color: #0b2e35;
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 160ms ease;
+  }
+
+  .hdr__cta:hover {
+    background: var(--cac-amber-hover);
+  }
+
+  .hdr__cta:focus-visible {
+    outline: 2px solid var(--cac-white);
+    outline-offset: 3px;
+  }
+
+  /* ----------------------------------------------------------------- panels */
+  .dd__panel {
+    --dd-shift: 0px;
+
+    position: absolute;
+    top: 54px; /* from the trigger's top */
+    left: 0;
+    z-index: 70;
+    width: min(var(--dd-w), calc(100vw - 32px));
+    padding: 8px;
+    border-radius: 14px;
+    background: var(--cac-white);
+    color: #0e4f5a;
+    box-shadow: 0 12px 32px rgb(11 46 53 / 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(var(--dd-shift), 6px);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 0s linear 160ms;
+  }
+
+  .dd[data-align="end"] .dd__panel {
+    left: auto;
+    right: 0;
+  }
+
+  .dd.is-open .dd__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(var(--dd-shift), 0);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 0s;
+  }
+
+  .dd__panel ul {
+    list-style: none;
+  }
+
+  .dd__cols--2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .dd__label {
+    padding: 10px 14px 4px;
+    color: #1a6f70;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .dd__item {
+    display: block;
+    padding: 12px 14px;
+    border-radius: 10px;
+    transition: background-color 120ms ease;
+  }
+
+  .dd__item:hover,
+  .dd__item:focus-visible {
+    background: var(--cac-light);
+  }
+
+  .dd__item:focus-visible {
+    outline: 2px solid #0e4f5a;
+    outline-offset: -2px;
+  }
+
+  .dd__title {
+    display: block;
+    color: #0e4f5a;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .dd__desc {
+    display: block;
+    margin-top: 2px;
+    color: #4a6469;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .dd__foot {
+    margin-top: 8px;
+    border-top: 1px solid var(--cac-line);
+    border-radius: 0 0 10px 10px;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cac-shell,
-    .cac-link__text::after,
-    .cac-chev,
-    .cac-menu,
-    .cac-cta {
+    .dd__panel,
+    .dd.is-open .dd__panel,
+    .dd__chev,
+    .dd__trigger,
+    .hdr__burger-lines,
+    .hdr__burger-lines::before,
+    .hdr__burger-lines::after {
       transition: none;
     }
+
+    .dd__panel,
+    .dd.is-open .dd__panel {
+      transform: translate(var(--dd-shift), 0);
+    }
+  }
+
+  /* ----------------------------------------------------------------- mobile */
+  .hdr__burger,
+  .mnav {
+    display: none;
+  }
+
+  @media screen and (max-width: 1023px) {
+    .hdr {
+      --hdr-h: 64px;
+    }
+
+    .hdr__nav {
+      display: none;
+    }
+
+    .hdr__burger {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-right: -8px;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--cac-white);
+      cursor: pointer;
+    }
+
+    .hdr__burger:focus-visible {
+      outline: 2px solid var(--cac-white);
+      outline-offset: 0;
+    }
+
+    /* Three lines; the middle fades and the outer two cross into an X. */
+    .hdr__burger-lines,
+    .hdr__burger-lines::before,
+    .hdr__burger-lines::after {
+      display: block;
+      width: 24px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: currentColor;
+      transition:
+        transform 200ms ease,
+        background-color 200ms ease;
+    }
+
+    .hdr__burger-lines {
+      position: relative;
+    }
+
+    .hdr__burger-lines::before,
+    .hdr__burger-lines::after {
+      content: "";
+      position: absolute;
+      left: 0;
+    }
+
+    .hdr__burger-lines::before {
+      transform: translateY(-7px);
+    }
+
+    .hdr__burger-lines::after {
+      transform: translateY(7px);
+    }
+
+    [aria-expanded="true"] > .hdr__burger-lines {
+      background-color: transparent;
+    }
+
+    [aria-expanded="true"] > .hdr__burger-lines::before {
+      transform: rotate(45deg);
+    }
+
+    [aria-expanded="true"] > .hdr__burger-lines::after {
+      transform: rotate(-45deg);
+    }
+
+    /* Open: the bar pins to the top over a full-screen panel. */
+    .hdr.is-menu-open {
+      position: fixed;
+      inset: 0 0 auto;
+      background: var(--cac-deep);
+    }
+
+    .mnav:not([hidden]) {
+      position: fixed;
+      inset: var(--hdr-h) 0 0;
+      display: block;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--cac-deep);
+    }
+
+    .mnav__inner {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      padding: 8px 20px 24px;
+    }
+
+    .mnav__group {
+      border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    }
+
+    .mnav__trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 64px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--cac-white);
+      font-size: 20px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .mnav__trigger.is-current {
+      text-decoration: underline;
+      text-decoration-color: var(--cac-amber);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 8px;
+    }
+
+    .mnav__trigger:focus-visible,
+    .mnav__item:focus-visible,
+    .mnav__cta:focus-visible {
+      outline: 2px solid var(--cac-white);
+      outline-offset: 2px;
+    }
+
+    .mnav__panel {
+      padding-bottom: 12px;
+    }
+
+    .mnav__panel ul {
+      list-style: none;
+    }
+
+    .mnav__label {
+      padding: 10px 0 2px;
+      color: #9ed9d3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .mnav__item {
+      display: block;
+      padding: 10px 12px;
+      margin-inline: -12px;
+      border-radius: 10px;
+    }
+
+    .mnav__item:active {
+      background: rgb(255 255 255 / 0.1);
+    }
+
+    .mnav__title {
+      display: block;
+      color: var(--cac-white);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .mnav__desc {
+      display: block;
+      margin-top: 2px;
+      color: rgb(255 255 255 / 0.72);
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .mnav__cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 56px;
+      margin-top: auto;
+      padding-top: 0;
+      border-radius: 999px;
+      background: var(--cac-amber);
+      color: #0b2e35;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .mnav__group:last-of-type {
+      margin-bottom: 32px;
+    }
+  }
+</style>
+
+<style is:global>
+  /* Mobile menu open: the page behind does not scroll. */
+  html.is-locked,
+  html.is-locked body {
+    overflow: hidden;
   }
 </style>

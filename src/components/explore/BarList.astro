@@ -1,0 +1,40 @@
+---
+// Horizontal bars, largest first, value labelled at the end of each bar.
+// Rows are HTML (so labels wrap and stay full size on phones); each bar is a
+// small hand-written SVG sized in percentages of the row.
+//
+// The whole list is one image to assistive tech, described by `label`; the
+// "Show data table" under every chart carries the same values as a table.
+import type { Bar } from './lib';
+
+interface Props {
+  items: Bar[];
+  /** Value that fills the bar area. Shared across tabs so lengths compare. */
+  max: number;
+  label: string;
+}
+
+const { items, max, label } = Astro.props;
+// Bars use at most 82% of the row; the rest is room for the value label.
+const w = (p: number) => `${(p / max) * 82}%`;
+---
+
+<div class="xd-bars" role="img" aria-label={label} data-xd-anim>
+  {
+    items.map((it) => (
+      <div class:list={['xd-bar', it.sep && 'xd-bar--sep']} data-group={it.group}>
+        <span class="xd-bar__label">
+          {it.label}
+          {it.tag && <span class="xd-bar__tag">{it.tag}</span>}
+        </span>
+        <svg class="xd-bar__svg" width="100%" height="30" aria-hidden="true" focusable="false">
+          <line class="xd-axis0" x1="0.5" x2="0.5" y1="0" y2="30" />
+          <rect class:list={['xd-fill', `xd-fill--${it.kind ?? 'base'}`]} x="0" y="3" width={w(it.pct)} height="24" rx="2" />
+          <text class="xd-val" x={w(it.pct)} dx="10" y="15" dominant-baseline="central">
+            {it.pct}%
+          </text>
+        </svg>
+      </div>
+    ))
+  }
+</div>

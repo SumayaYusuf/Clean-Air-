@@ -126,9 +126,7 @@ const exploreHref = (f: (typeof findings)[number]) =>
       </section>
     </main>
 
-    <section class="footer-section">
-      <Footer />
-    </section>
+    <Footer />
   </div>
 </BaseLayout>
 
@@ -206,7 +204,7 @@ const exploreHref = (f: (typeof findings)[number]) =>
   }
 
   .about-data dd {
-    font-size: 0.9375rem;
+    font-size: var(--fs-fine);
     line-height: 1.45;
     color: var(--cac-ink);
   }

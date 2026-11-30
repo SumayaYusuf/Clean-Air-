@@ -1,0 +1,785 @@
+---
+import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ExploreData from '../components/explore/ExploreData.astro';
+import BaseLayout from '../layouts/Layout.astro';
+
+const title = 'Research | Clear Air Childcare';
+const sub =
+  'What Seattle childcare providers told us about wildfire smoke, what tools already exist, and where the gaps are.';
+
+const tabs = [
+  { id: 'study', label: 'Our published study' },
+  { id: 'explore', label: 'Explore the data' },
+  { id: 'existing', label: 'What already exists' },
+  { id: 'gaps', label: 'Where the gaps are' },
+];
+
+const study = {
+  title: 'Wildfire Smoke and Childcare: How do Licensed Providers Adapt?',
+  journal: 'International Journal of Disaster Risk Reduction',
+  year: 2026,
+  url: 'https://www.sciencedirect.com/science/article/pii/S2212420926003742',
+  doi: '10.1016/j.ijdrr.2026.106362',
+};
+
+// Key findings (as published on the site; do not alter numbers). The "why"
+// lines come from the paper's recommendations.
+const findings = [
+  {
+    text: 'Over 1 in 5 providers still rely on word of mouth for smoke alerts, even though most prefer tech-based alerts.',
+    why: 'Informal alerts can come late or not at all. Providers asked for alerts that reach them directly.',
+  },
+  {
+    text: "Real-time indoor air quality data is providers' most urgent need; only about 30% have an indoor monitor.",
+    why: 'Without a monitor, a provider cannot tell whether the air inside is safe for the children in their care.',
+  },
+  {
+    text: 'Fewer than half of providers with an indoor monitor found the readings useful.',
+    why: 'Equipment alone is not enough: providers need guidance on how to interpret and act on the data.',
+  },
+  {
+    text: 'Providers in historically redlined (HOLC C/D) areas rely more on informal networks and more often seek funding for facility upgrades.',
+    why: 'Support should reach the facilities with the least existing resources first.',
+  },
+  {
+    text: 'Nearly 40% ranked alerts and warnings as the most important government action, ahead of direct funding.',
+    why: 'Clear, timely alerts are the first thing providers asked government for.',
+  },
+];
+
+// What we're calling for: five recommendations from the paper. Verbatim.
+const asks = [
+  {
+    lead: 'Build smoke preparedness into childcare licensing.',
+    body: "State licensing agencies should make wildfire smoke response part of health and safety requirements, so protection doesn't depend on each provider acting alone.",
+  },
+  {
+    lead: 'Give providers real-time indoor air information.',
+    body: 'Nearly 40% of providers ranked air quality alerts and warnings as the most important government action — ahead of direct funding.',
+  },
+  {
+    lead: 'Fund monitors, air cleaners, and building upgrades.',
+    body: 'Providers most often asked for funding for indoor air quality monitors, portable air cleaners, and building improvements.',
+  },
+  {
+    lead: 'Pair equipment with training.',
+    body: 'Fewer than half of providers with an indoor monitor found the readings useful, so providers need guidance on how to interpret and act on the data.',
+  },
+  {
+    lead: 'Target support to under-resourced neighborhoods.',
+    body: 'Providers in historically redlined areas relied more on informal networks, so support should reach the facilities with the least existing resources first.',
+  },
+];
+
+const columns = [
+  { key: 'tool', label: 'Tool' },
+  { key: 'who', label: 'Who runs it' },
+  { key: 'what', label: 'What it does' },
+  { key: 'local', label: 'Local detail' },
+  { key: 'push', label: 'Push alerts?' },
+  { key: 'langs', label: 'Languages' },
+  { key: 'childcare', label: 'Made for childcare?' },
+] as const;
+
+type Tool = Record<(typeof columns)[number]['key'], string>;
+
+const tools: Tool[] = [
+  { tool: 'AirNow + EnviroFlash', who: 'EPA and state/local agencies', what: 'Current and forecast AQI; email alerts', local: 'Regional', push: 'Email', langs: 'English, Spanish', childcare: 'No' },
+  { tool: 'AirNow Fire and Smoke Map', who: 'EPA + US Forest Service', what: 'Monitors plus corrected PurpleAir sensors, fires, smoke plumes', local: 'Neighborhood where sensors exist', push: 'No', langs: 'English', childcare: 'No' },
+  { tool: 'PurpleAir map', who: 'PurpleAir (private)', what: 'Real-time readings from privately owned sensors', local: 'Block-level but uneven', push: 'Only for your own sensor', langs: 'English', childcare: 'No' },
+  { tool: 'Washington Smoke Blog', who: 'Ecology, DOH, local agencies, tribes, USFS', what: 'Statewide smoke outlooks and health info', local: 'Regional', push: 'No', langs: 'English, Spanish', childcare: 'No' },
+  { tool: 'Ecology air monitoring map (incl. SensWA sensors)', who: 'WA Dept. of Ecology', what: 'State network plus corrected low-cost sensors', local: 'Stations + some neighborhoods', push: 'No', langs: 'Guide in 14 languages', childcare: 'No' },
+  { tool: 'Puget Sound Clean Air Agency forecasts', who: 'PSCAA', what: 'Regional forecasts and updates', local: 'Regional', push: 'Email/text', langs: 'English', childcare: 'No' },
+  { tool: 'ALERT King County', who: 'King County Emergency Management', what: 'Address-based emergency alerts', local: 'Address-level', push: 'Yes', langs: '12+ incl. Somali, Amharic, Spanish, Vietnamese, Chinese (opt-in)', childcare: 'No' },
+  { tool: 'Child Care Health Program bulletins', who: 'Public Health – Seattle & King County', what: 'Air quality alert emails to child care partners', local: 'County-wide', push: 'Email', langs: 'English', childcare: 'Yes' },
+  { tool: 'DOH Children and Youth Activities Guide', who: 'WA Dept. of Health', what: 'Smoke thresholds for recess, PE, and child care', local: 'Decision guide', push: 'No', langs: 'English, Spanish, Somali, Russian', childcare: 'Yes' },
+];
+
+// Filter flags. "Push alerts": anything that reaches you without checking.
+const flags = (t: Tool) => ({
+  push: t.push !== 'No',
+  multi: t.langs !== 'English',
+  childcare: t.childcare === 'Yes',
+});
+
+const filters = [
+  { key: 'push', label: 'Push alerts' },
+  { key: 'multi', label: 'Multilingual' },
+  { key: 'childcare', label: 'Made for childcare' },
+] as const;
+
+const count = (k: 'push' | 'multi' | 'childcare') => tools.filter((t) => flags(t)[k]).length;
+
+const gaps = [
+  {
+    lead: 'Providers have to go and check.',
+    body: 'Good data exists, but most neighborhood-level tools make providers look it up. Nothing sends an alert based on the air near their site.',
+  },
+  {
+    lead: 'The one childcare alert is English-only and county-wide.',
+    body: "Public Health's email bulletin is the only alert made for childcare.",
+  },
+  {
+    lead: "Multilingual alerts don't cover air quality.",
+    body: "ALERT King County sends push alerts in many languages, but they don't trigger on air quality thresholds or tell providers what to do with kids.",
+  },
+  {
+    lead: 'Funding is hard to find.',
+    body: 'Money for purifiers and filters is scattered, often time-limited, and rarely aimed at childcare.',
+  },
+];
+
+---
+
+<BaseLayout title={title} description={sub}>
+  <div class="main-container research">
+    <Header />
+
+    <main>
+      <PageHeader title="Our research" intro={sub} tabs={tabs} />
+
+      <!-- Our published study -->
+      <section class="cac-section" id="study" aria-labelledby="study-heading">
+        <div class="cac-container split">
+          <header class="split__head" data-reveal>
+            <span class="eyebrow">Published study</span>
+            <h2 class="cac-h2" id="study-heading">Our published study</h2>
+            <p class="lede">We surveyed 682 licensed Seattle childcare facilities; 134 responded.</p>
+          </header>
+
+          <div class="split__body">
+            <article class="paper" data-reveal>
+              <p class="paper__meta">
+                Peer-reviewed · <cite>{study.journal}</cite> ({study.year})
+              </p>
+              <h3 class="paper__title">
+                <a href={study.url} target="_blank" rel="noopener noreferrer">
+                  {study.title}<span class="sr-only"> (opens in new tab)</span>
+                </a>
+              </h3>
+              <div class="paper__actions">
+                <a class="cac-btn cac-btn--deep" href={study.url} target="_blank" rel="noopener noreferrer">
+                  Read the paper
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span class="sr-only">(opens in new tab)</span>
+                </a>
+                <a class="cac-btn cac-btn--ghost" href="/data">Explore the survey data</a>
+                <span class="cac-fine paper__doi">DOI {study.doi}</span>
+              </div>
+            </article>
+
+            <h3 class="sub-h">Key findings</h3>
+            <ul class="hairlist findings" role="list">
+              {
+                findings.map((f) => (
+                  <li data-reveal>
+                    <details class="cac-disclosure">
+                      <summary>{f.text}</summary>
+                      <p class="findings__why">
+                        <span class="findings__why-label">Why it matters</span> {f.why}
+                      </p>
+                    </details>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <h3 class="sub-h">What we're calling for</h3>
+            <ol class="hairlist asks" role="list">
+              {
+                asks.map((a, i) => (
+                  <li data-reveal>
+                    <span class="asks__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    <p>
+                      <strong class="asks__lead">{a.lead}</strong> {a.body}
+                    </p>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explore the data: interactive charts of every number in the paper -->
+      <!-- #data: the header menu's link to this section (the section itself is #explore). -->
+      <span id="data" class="anchor-alias" aria-hidden="true"></span>
+      <ExploreData />
+
+      <!-- What already exists -->
+      <section class="cac-section cac-section--alt" id="existing" aria-labelledby="existing-heading">
+        <div class="cac-container" data-tools>
+          <div class="split existing__head">
+            <header class="split__head existing__heading" data-reveal>
+              <span class="eyebrow">Existing tools</span>
+              <h2 class="cac-h2" id="existing-heading">What already exists for Seattle providers</h2>
+            </header>
+            <div class="split__body existing__intro" data-reveal>
+              <p class="cac-body">
+                The air quality tools and alerts a Seattle childcare provider can use today, and how well
+                each one fits their needs. Filter the list, or sort by any column.
+              </p>
+              <!-- Added by the script; without JS the full table shows. -->
+              <div class="tools__bar" data-tools-bar hidden>
+                <div class="tools__chips" role="group" aria-label="Show only tools with">
+                  {
+                    filters.map((f) => (
+                      <button type="button" class="cac-chip" aria-pressed="false" data-filter={f.key}>
+                        {f.label}
+                        <span class="cac-chip__count" aria-hidden="true">{count(f.key)}</span>
+                      </button>
+                    ))
+                  }
+                </div>
+                <p class="tools__count" aria-live="polite" data-tools-count>
+                  Showing {tools.length} of {tools.length}
+                </p>
+                <label class="tools__sort">
+                  <span>Sort by</span>
+                  <select data-sort-select>
+                    {columns.map((c) => <option value={c.key}>{c.label}</option>)}
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <table class="tools__table" data-reveal>
+            <caption class="sr-only">Air quality tools available to Seattle childcare providers</caption>
+            <thead>
+              <tr>
+                {
+                  columns.map((c) => (
+                    <th scope="col" aria-sort="none" data-col={c.key}>
+                      <button type="button" class="tools__sortbtn" data-sort={c.key}>
+                        {c.label}
+                        <span class="tools__arrow" aria-hidden="true" />
+                      </button>
+                    </th>
+                  ))
+                }
+              </tr>
+            </thead>
+            <tbody data-tools-rows>
+              {
+                tools.map((t) => {
+                  const f = flags(t);
+                  return (
+                    <tr
+                      class:list={{ 'is-childcare': f.childcare }}
+                      data-push={String(f.push)}
+                      data-multi={String(f.multi)}
+                      data-childcare={String(f.childcare)}
+                      {...Object.fromEntries(columns.map((c) => [`data-v-${c.key}`, t[c.key]]))}
+                    >
+                      <th scope="row">{t.tool}</th>
+                      <td>{t.who}</td>
+                      <td>{t.what}</td>
+                      <td>{t.local}</td>
+                      <td>{t.push}</td>
+                      <td>{t.langs}</td>
+                      <td>{f.childcare ? <span class="tag tag--closed">Yes</span> : 'No'}</td>
+                    </tr>
+                  );
+                })
+              }
+            </tbody>
+          </table>
+
+          <!-- Phones: stacked rows, each expanding to its details. -->
+          <ul class="tools__rows" role="list" data-tools-cards>
+            {
+              tools.map((t) => {
+                const f = flags(t);
+                return (
+                  <li
+                    data-push={String(f.push)}
+                    data-multi={String(f.multi)}
+                    data-childcare={String(f.childcare)}
+                    {...Object.fromEntries(columns.map((c) => [`data-v-${c.key}`, t[c.key]]))}
+                  >
+                    <details class="cac-disclosure tool-row">
+                      <summary>
+                        <span>
+                          <span class="tool-row__name">{t.tool}</span>
+                          <span class="tool-row__who">{t.who}</span>
+                          {f.childcare && <span class="tag tag--closed">Made for childcare</span>}
+                        </span>
+                      </summary>
+                      <dl class="tool-row__list">
+                        {columns.slice(2).map((c) => (
+                          <div>
+                            <dt>{c.label}</dt>
+                            <dd>{t[c.key]}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </details>
+                  </li>
+                );
+              })
+            }
+          </ul>
+
+          <p class="tools__empty" data-tools-empty hidden>
+            No tool has all of those.
+            <button type="button" class="tools__clear" data-tools-clear>Clear filters</button>
+          </p>
+        </div>
+      </section>
+
+      <!-- Where the gaps are -->
+      <section class="cac-section" id="gaps" aria-labelledby="gaps-heading">
+        <div class="cac-container split">
+          <header class="split__head" data-reveal>
+            <span class="eyebrow">The gaps</span>
+            <h2 class="cac-h2" id="gaps-heading">Where the gaps are</h2>
+            <p class="lede">Good data exists. Getting it to providers, in their language, in time, is the problem.</p>
+          </header>
+          <ul class="split__body hairgrid" role="list" style="--cols: 2">
+            {
+              gaps.map((g) => (
+                <li data-reveal>
+                  <h3 class="item-title">{g.lead}</h3>
+                  <p class="item-text">{g.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </div>
+</BaseLayout>
+
+<script>
+  // Tools: filter chips and sorting (table on wide screens, rows on phones).
+  const root = document.querySelector<HTMLElement>('[data-tools]');
+  if (root) {
+    const bar = root.querySelector<HTMLElement>('[data-tools-bar]')!;
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const count = root.querySelector<HTMLElement>('[data-tools-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-tools-empty]')!;
+    const tbody = root.querySelector<HTMLElement>('[data-tools-rows]')!;
+    const rows = root.querySelector<HTMLElement>('[data-tools-cards]')!;
+    const ths = Array.from(root.querySelectorAll<HTMLTableCellElement>('th[data-col]'));
+    const select = root.querySelector<HTMLSelectElement>('[data-sort-select]')!;
+    const total = tbody.children.length;
+    bar.hidden = false;
+
+    const apply = () => {
+      const on = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.filter!);
+      let shown = 0;
+      for (const list of [tbody, rows]) {
+        Array.from(list.children).forEach((row) => {
+          const el = row as HTMLElement;
+          const ok = on.every((k) => el.dataset[k] === 'true');
+          el.hidden = !ok;
+          if (ok && list === tbody) shown++;
+        });
+      }
+      count.textContent = `Showing ${shown} of ${total}`;
+      empty.hidden = shown > 0;
+    };
+
+    chips.forEach((c) =>
+      c.addEventListener('click', () => {
+        c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true'));
+        apply();
+      }),
+    );
+    root.querySelector('[data-tools-clear]')?.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+      apply();
+      chips[0]?.focus();
+    });
+
+    // Clicking the same header again flips the direction.
+    let sortKey = '';
+    let dir: 1 | -1 = 1;
+    const sortBy = (key: string, toggle = true) => {
+      dir = toggle && key === sortKey ? (dir === 1 ? -1 : 1) : 1;
+      sortKey = key;
+      const attr = `v${key[0].toUpperCase()}${key.slice(1)}`;
+      for (const list of [tbody, rows]) {
+        Array.from(list.children)
+          .sort(
+            (a, b) =>
+              dir *
+              ((a as HTMLElement).dataset[attr] ?? '').localeCompare((b as HTMLElement).dataset[attr] ?? '', undefined, {
+                numeric: true,
+              }),
+          )
+          .forEach((el) => list.appendChild(el));
+      }
+      ths.forEach((th) =>
+        th.setAttribute('aria-sort', th.dataset.col === key ? (dir === 1 ? 'ascending' : 'descending') : 'none'),
+      );
+      select.value = key;
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-sort]').forEach((b) =>
+      b.addEventListener('click', () => sortBy(b.dataset.sort!)),
+    );
+    select.addEventListener('change', () => sortBy(select.value, false));
+  }
+</script>
+
+<style>
+  /* The sticky tabs sit under the site header, so sticky things clear both. */
+  .research {
+    --tabs-h: 64px;
+    --sticky-top: calc(var(--header-off) + var(--tabs-h) + 24px);
+  }
+
+  .research section[id] {
+    scroll-margin-top: var(--tabs-h);
+  }
+
+  .anchor-alias {
+    display: block;
+    scroll-margin-top: var(--tabs-h);
+  }
+
+  .sub-h {
+    margin-top: 48px;
+    margin-bottom: 4px;
+    font-size: var(--fs-small);
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cac-deep);
+  }
+
+  /* ---------------------------------------------------------------- paper */
+  .paper {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--cac-line);
+  }
+
+  .paper__meta {
+    font-size: var(--fs-small);
+    color: var(--cac-slate);
+  }
+
+  .paper__title {
+    margin-top: 8px;
+    max-width: 30ch;
+    font-size: clamp(26px, 2.4vw, 32px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .paper__title a {
+    color: var(--cac-deep);
+    text-decoration: underline;
+    text-decoration-color: var(--cac-amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+
+  .paper__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+    margin-top: 22px;
+  }
+
+  .paper__doi {
+    overflow-wrap: anywhere;
+  }
+
+  /* ------------------------------------------------------------- findings */
+  .findings > li {
+    padding-block: 6px;
+  }
+
+  .findings summary {
+    padding-block: 10px;
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--cac-ink);
+  }
+
+  .findings__why {
+    max-width: var(--measure);
+    padding: 0 0 12px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--cac-slate);
+  }
+
+  .findings__why-label {
+    margin-right: 6px;
+    font-size: var(--fs-fine);
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cac-orange);
+  }
+
+  /* ----------------------------------------------------------------- asks */
+  .asks > li {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 16px;
+  }
+
+  .asks__num {
+    font-size: var(--fs-small);
+    font-weight: 800;
+    color: var(--cac-orange);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.6;
+  }
+
+  .asks p {
+    max-width: var(--measure);
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--cac-slate);
+  }
+
+  .asks__lead {
+    color: var(--cac-deep);
+  }
+
+  /* ---------------------------------------------------------------- tools */
+  .existing__head {
+    margin-bottom: 28px;
+  }
+
+  /* This heading stays put: the table below is full width. */
+  .existing__heading {
+    position: static;
+  }
+
+  .tools__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-top: 18px;
+  }
+
+  .tools__bar[hidden] {
+    display: none;
+  }
+
+  .tools__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tools__count {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--cac-slate);
+  }
+
+  .tools__sort {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--cac-deep);
+  }
+
+  .tools__sort select {
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1.5px solid var(--cac-line-strong);
+    border-radius: 8px;
+    background: var(--cac-white);
+    color: var(--cac-ink);
+  }
+
+  .tools__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--fs-small);
+    line-height: 1.45;
+    color: var(--cac-slate);
+  }
+
+  /* Sticky header row (under the site header and the tabs). */
+  .tools__table thead th {
+    position: sticky;
+    top: calc(var(--header-off) + var(--tabs-h));
+    transition: top 250ms ease;
+    z-index: 2;
+    padding: 0;
+    background: var(--cac-alt);
+    border-bottom: 2px solid var(--cac-deep);
+    text-align: left;
+    vertical-align: bottom;
+  }
+
+  .tools__sortbtn {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px 10px 0;
+    border: 0;
+    background: transparent;
+    color: var(--cac-deep);
+    font-size: var(--fs-small);
+    font-weight: 800;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tools__sortbtn:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--cac-amber);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  .tools__sortbtn:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .tools__arrow {
+    flex: none;
+    width: 0;
+    height: 0;
+    margin-bottom: 6px;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--cac-line-strong);
+  }
+
+  th[aria-sort="ascending"] .tools__arrow {
+    border-top: 0;
+    border-bottom: 6px solid var(--cac-orange);
+  }
+
+  th[aria-sort="descending"] .tools__arrow {
+    border-top-color: var(--cac-orange);
+  }
+
+  .tools__table tbody th,
+  .tools__table td {
+    padding: 14px 14px 14px 0;
+    border-bottom: 1px solid var(--cac-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .tools__table tbody th {
+    color: var(--cac-deep);
+    font-weight: 700;
+  }
+
+  .tools__table tr.is-childcare > * {
+    background: var(--cac-light);
+  }
+
+  .tools__table tr.is-childcare > :first-child {
+    padding-left: 10px;
+  }
+
+  .tools__table tr[hidden],
+  .tools__rows > li[hidden] {
+    display: none;
+  }
+
+  .tools__rows {
+    display: none;
+    list-style: none;
+    border-top: 1px solid var(--cac-line);
+  }
+
+  .tools__rows > li {
+    border-bottom: 1px solid var(--cac-line);
+  }
+
+  .tool-row > summary {
+    padding-block: 14px;
+    color: var(--cac-deep);
+  }
+
+  .tool-row__name {
+    display: block;
+    font-size: var(--fs-item);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .tool-row__who {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--fs-small);
+    color: var(--cac-slate);
+  }
+
+  .tool-row .tag {
+    margin-top: 8px;
+  }
+
+  .tool-row__list {
+    display: grid;
+    padding-bottom: 14px;
+    font-size: var(--fs-small);
+  }
+
+  .tool-row__list div {
+    display: grid;
+    grid-template-columns: 9em minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 8px;
+    border-top: 1px solid var(--cac-line);
+  }
+
+  .tool-row__list dt {
+    font-weight: 700;
+    color: var(--cac-deep);
+  }
+
+  .tools__empty {
+    margin-top: 16px;
+    font-size: var(--fs-body);
+    color: var(--cac-slate);
+  }
+
+  .tools__clear {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--cac-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+
+  @media screen and (max-width: 899px) {
+    .tools__table {
+      display: none;
+    }
+
+    .tools__rows {
+      display: block;
+    }
+
+    .tools__sort {
+      display: inline-flex;
+    }
+  }
+</style>

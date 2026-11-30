@@ -2,11 +2,12 @@
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import ResourceAssistant from '../components/resources/ResourceAssistant.astro';
+import PageHeader from '../components/PageHeader.astro';
 import ResourceDirectory from '../components/resources/ResourceDirectory.astro';
 import BaseLayout from '../layouts/Layout.astro';
 
 const sub = 'Trusted guidance, funding, and tools to help you prepare your facility for wildfire smoke.';
+const intro = `${sub} Every link goes to the organization that runs it and opens in a new tab.`;
 ---
 
 <BaseLayout title="Resources | Clear Air Childcare" description={sub}>
@@ -14,97 +15,10 @@ const sub = 'Trusted guidance, funding, and tools to help you prepare your facil
     <Header />
 
     <main>
-      <!-- Leads with the assistant, then the directory: this is the page providers land on mid-smoke-event. -->
-      <section class="cac-section cac-section--aqua cac-section--tight-bottom page-head" aria-labelledby="resources-heading">
-        <div class="cac-container">
-          <h1 class="page-head__title" id="resources-heading">Resources</h1>
-          <p class="cac-intro">{sub}</p>
-          <ResourceAssistant />
-        </div>
-      </section>
-
+      <PageHeader title="Resources" intro={intro} />
       <ResourceDirectory />
-
-      <section class="cac-section cac-section--aqua" aria-labelledby="cantfind-heading">
-        <div class="cac-container cantfind">
-          <div>
-            <h2 class="cac-h2" id="cantfind-heading">Can't find it?</h2>
-            <p class="cantfind__line">Looking for something we don't list yet? Tell us what you need.</p>
-          </div>
-          <!-- TODO: point at the contact route once it exists -->
-          <a class="cantfind__button" href="#">Contact us</a>
-        </div>
-      </section>
     </main>
 
-    <section class="footer-section">
-      <Footer />
-    </section>
+    <Footer />
   </div>
 </BaseLayout>
-
-<style>
-  .page-head {
-    padding-top: clamp(40px, 5vw, 64px);
-  }
-
-  .page-head__title {
-    font-size: var(--step-4);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.015em;
-    color: var(--cac-deep);
-  }
-
-  .cantfind {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px 32px;
-  }
-
-  .cantfind__line {
-    margin-top: 10px;
-    font-size: var(--step-1);
-    line-height: 1.5;
-    color: var(--cac-slate);
-  }
-
-  .cantfind__button {
-    display: inline-flex;
-    align-items: center;
-    height: 48px;
-    padding: 0 24px;
-    border-radius: 10px;
-    background: var(--cac-deep);
-    color: var(--cac-white);
-    font-size: var(--step-0);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 150ms ease;
-  }
-
-  .cantfind__button:hover {
-    background: var(--cac-ink);
-  }
-
-  /* The footer component is unchanged; this is its page wrapper. */
-  .footer-section {
-    padding: 0 48px;
-    background-color: #0E5A66;
-    color: white;
-  }
-
-  @media screen and (max-width: 768px) {
-    .footer-section {
-      padding: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .cantfind__button {
-      transition: none;
-    }
-  }
-</style>

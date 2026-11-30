@@ -1,0 +1,140 @@
+---
+// Inner page header: a deep-teal band with the page title, a one-line intro
+// and (optionally) section links as pill tabs in one row. The tabs stick
+// under the site header and mark the section being read (scrollspy).
+interface Props {
+  title: string;
+  intro: string;
+  tabs?: { id: string; label: string }[];
+}
+
+const { title, intro, tabs = [] } = Astro.props;
+---
+
+<header class="ph on-dark" aria-labelledby="page-title">
+  <div class="cac-container">
+    <h1 class="cac-h1" id="page-title">{title}</h1>
+    <p class="ph__intro">{intro}</p>
+  </div>
+</header>
+
+{
+  tabs.length > 0 && (
+    <nav class="ph-tabs on-dark" aria-label="On this page">
+      <div class="cac-container">
+        <ul class="ph-tabs__list" role="list">
+          {tabs.map((t) => (
+            <li>
+              <a class="ph-tabs__link" href={`#${t.id}`} data-spy={t.id}>
+                {t.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  )
+}
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-spy]'));
+  const targets = links
+    .map((a) => document.getElementById(a.dataset.spy!))
+    .filter((el): el is HTMLElement => !!el);
+
+  if ('IntersectionObserver' in window && targets.length) {
+    const setCurrent = (id: string | null) =>
+      links.forEach((a) => {
+        const on = a.dataset.spy === id;
+        a.classList.toggle('is-current', on);
+        if (on) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setCurrent((visible[0].target as HTMLElement).id);
+      },
+      { rootMargin: '-35% 0px -60% 0px' },
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+</script>
+
+<style>
+  .ph {
+    padding-block: 56px 48px;
+    background: var(--cac-deep);
+    color: var(--cac-white);
+  }
+
+  .ph__intro {
+    margin-top: 12px;
+    max-width: var(--measure);
+    font-size: var(--fs-lead);
+    line-height: 1.45;
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  /* Directly under the band, same colour; sticks under the site header. */
+  .ph-tabs {
+    position: sticky;
+    top: var(--header-off);
+    transition: top 250ms ease;
+    z-index: 30;
+    margin-top: -24px;
+    padding-block: 0 16px;
+    background: var(--cac-deep);
+    border-bottom: 1px solid var(--cac-line-dark);
+  }
+
+  .ph-tabs__list {
+    display: flex;
+    gap: 8px;
+    padding-top: 8px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ph-tabs__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ph-tabs__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 1.5px solid rgb(255 255 255 / 0.35);
+    border-radius: var(--radius-pill);
+    color: var(--cac-white);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .ph-tabs__link:hover {
+    border-color: var(--cac-white);
+  }
+
+  .ph-tabs__link.is-current {
+    border-color: var(--cac-amber);
+    background: var(--cac-amber);
+    color: var(--cac-ink);
+  }
+
+  .ph-tabs__link:focus-visible {
+    outline-offset: 2px;
+  }
+
+  @media screen and (max-width: 699px) {
+    .ph {
+      padding-block: 40px 36px;
+    }
+  }
+</style>
